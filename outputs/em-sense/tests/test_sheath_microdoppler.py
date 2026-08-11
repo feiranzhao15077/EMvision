@@ -1,0 +1,63 @@
+# -*- coding: utf-8 -*-
+"""鞘套 × 旋翼微多普勒复合回波（方向 A）测试。"""
+
+import os
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from src.micro_doppler import estimate_flash_freq, rotor_echo
+from src.sheath_microdoppler import (
+    apply_sheath, round_trip_atten_db, slab_transmission,
+)
+from src.constants import C0
+
+FC = 10e9
+NU = 2.4e9
+THICK = 0.020
+FS = 200_000
+TS = np.arange(0.0, 0.05, 1.0 / FS)
+
+
+def test_vacuum_identity():
+    """fp=0 时鞘套透明：T=e^{+jk0d}（幅度 1，单程传播延迟）。"""
+    t = slab_transmission(FC, 0.0, NU, THICK)
+    k0 = 2.0 * np.pi * FC / C0
+    assert np.allclose(t, np.exp(1j * k0 * THICK), atol=1e-9)
+    s = rotor_echo(TS, 100.0, 0.060, 2, 100.0, np.pi / 2, 0.0, 0.0, FC)
+    s_sh = apply_sheath(s, FC, 0.0, NU, THICK)
+    assert np.max(np.abs(s_sh - np.exp(2j * k0 * THICK) * s)) < 1e-9
+
+
+def test_attenuation_increases_with_fp():
+    """fp 增大 → 往返衰减增大；高 fp 时严重衰减。"""
+    a_low = round_trip_atten_db(FC, 4e9, NU, THICK)
+    a_high = round_trip_atten_db(FC, 14e9, NU, THICK)
+    assert a_high > a_low + 20.0, (a_low, a_high)
+    assert a_high > 40.0
+
+
+def test_flash_freq_preserved():
+    """标量衰减不改变闪烁频率（包络 FFT 峰位稳健）。"""
+    s = rotor_echo(TS, 100.0, 0.060, 2, 100.0, np.pi / 2, 0.0, 0.0, FC)
+    s_sh = apply_sheath(s, FC, 12e9, NU, THICK)
+    f0 = estimate_flash_freq(s, FS)
+    f1 = estimate_flash_freq(s_sh, FS)
+    assert f0 == f1 == 200.0, (f0, f1)
+
+
+def test_transmission_bounded():
+    """单程透射幅度不超过 1（无源介质）。"""
+    for fp in (4e9, 8e9, 9.5e9, 12e9, 14e9):
+        t = slab_transmission(FC, fp, NU, THICK)
+        assert abs(t) <= 1.0 + 1e-9, (fp, abs(t))
+
+
+if __name__ == "__main__":
+    test_vacuum_identity()
+    test_attenuation_increases_with_fp()
+    test_flash_freq_preserved()
+    test_transmission_bounded()
+    print("sheath microdoppler tests passed")

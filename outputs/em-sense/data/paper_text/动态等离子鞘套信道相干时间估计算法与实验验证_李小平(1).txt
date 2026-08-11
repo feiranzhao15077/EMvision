@@ -1,0 +1,544 @@
+===== 第 1 页 =====
+航 空 学 报 Nov. 25 2025 Vol. 46 No. 22
+Acta Aeronautica et Astronautica Sinica ISSN 1000-6893 CN 11-1929/V
+http://hkxb.buaa.edu.cn hkxb@buaa.edu.cn
+引用格式：李小平， 杨敏， 刘浩岩， 等． 动态等离子鞘套信道相干时间估计算法与实验验证［J］． 航空学报， 2025， 46（22）：
+331613． LI X P， YANG M， LIU H Y， et al. Coherence time estimation algorithm and experimental verification for
+dynamic plasma sheath channe［lJ］. Acta Aeronautica et Astronautica Sinica， 2025， 46（22）： 331613（ in Chinese）.
+doi：10.7527/S1000-6893.2025. 331613
+动态等离子鞘套信道相干时间估计算法与
+实验验证
+李小平，杨敏*，刘浩岩，乔龙杰，李乘光，张琼杰
+西安电子科技大学 空间科学与技术学院，西安 710071
+摘 要：未来跨域飞行器面临多次重返大气层的过程，飞行器在大气层中以高超声速飞行时表面被等离子鞘套包覆，
+其带来的“黑障问题”将一直困扰着飞行器的可靠信息传输。等离子鞘套信道具有快时变特性，这种快时变特性导致通
+信符号经历随机深衰落，并且使得接收机难以实时跟踪信道系数的变化，对测控通信系统的可靠传输带来了巨大的挑
+战。针对上述问题，针对等离子鞘套信道时变特性中的相干时间进行了研究。首先分析了等离子鞘套信道动态特性的
+致变因素，并建立了动态等离子鞘套信道模型，然后设计了基于接收信号包络的信道相干时间计算方法，最后进行了仿
+真分析与实验验证。结果表明：信道相干时间与等离子体激励频率呈反比关系，且随载波频率增大呈现先减小后增大的
+趋势。通过调整码元速率与相干时间的相近程度，在电子密度值为1×1018 m−3条件下，根据计算所得的相干时间设定
+合适的码元速率可以为系统带来2个数量级的误码率性能提升。等离子鞘套信道相干时间的计算结果，可以为后续的
+通信方案设计提供一定的参考。
+关键词：跨域飞行器；等离子鞘套；相干时间；高超声速；黑障通信；快时变信道
+中图分类号：V19 文献标识码：A 文章编号：1000-6893 （ 2025 ） 22-331613-09
+跨域高效两级可重复飞行器在飞行中面临 波在穿过等离子鞘套时经历的磁场衰减显著降
+多次重返大气层的过程，飞行器与表面空气发生 低。然而，低频电磁波无法用于飞行器和地面测
+剧烈的摩擦，在飞行器表面形成强烈的激波，导 控站之间的下行链路传输，主要原因有 2点，
+致飞行器周围气体的温度和压力急剧上升，使气 第一是低频电磁波需要使用长波天线进行传输，
+体分子发生电离，产生一层包裹着飞行器的等离 巨大的天线尺寸使得其难以在飞行器上安装；其
+子鞘套。等离子鞘套会对飞行器的通信信号产 次是低频电磁波经历等离子鞘套的强电场衰减
+生干扰，严重时会造成通信的中断，也就是“黑 后，剩余电磁波能量无法克服长距离空间链路衰
+障”现象［1-5］。“黑障”问题对飞行器的可靠信息传 减。文献［8-9］研究了高频（
+HF
+）电磁波在等离
+输造成了严重影响。 子体鞘层中的传输特性。当电磁波的频率高于
+大量学者研究了电磁波在等离子鞘套中的 等离子体频率时，电子和离子相对静止，电磁波
+传播特性。低频（ LF ）传输被认为是缓解黑障的 穿过等离子鞘套时不会引起额外的碰撞，从而
+一种潜在方法［6-7］。与电场衰减相比，低频电磁 减少了能量损失。
+收稿日期：2024-12-04；退修日期：2025-01-06；录用日期：2025-07-22；网络出版时间：2025-07-31 13：34
+网络出版地址：https：//hkxb.buaa.edu.cn/CN/Y2025/V46/I22/331613
+基金项目：国家自然科学基金（62401427）
+* 通信作者．E-mail： merovingia1911@126.com
+331613-1
+
+===== 第 2 页 =====
+航 空 学 报
+2024年5月，中国月球探测计划进行了第6次 离子体产生装置进行了实验验证，实验中首先计
+月球探测任务。嫦娥六号卫星于2024年6月25日 算了动态等离子鞘套的相干时间，并根据相干时
+重返地球大气层。在重返大气层期间，使用深空 间调整不同调制体制的码元速率，从而验证所提
+跟踪和控制网络进行了遥测和遥控。测量结果 方法的可行性。
+表明，等离子鞘套表现出高动态特性［10］。该系统
+1 等离子鞘套信道模型
+利用Ka波段进行通信。根据高频电磁波在等离
+子鞘套中的传播理论，Ka波段的电磁波应该保证 在飞行器高速飞行时，速度、压力和温度剧
+通信链路的畅通，然而，嫦娥六号重返大气层期 烈波动，随时间变化，因此等离子鞘套的参数也
+间发生了2次无线电中断，认为这可能是由于目 随机变化。等离子鞘套的电子密度是影响电磁
+前的测控通信系统没有考虑等离子鞘套信道的 波在等离子鞘套中传播特性的关键因素［17-18］。电
+动态特性所导致的［11-12］。其中，等离子鞘套信道 子密度的变化频率导致不同尺度的信道衰落特
+的快时变特性是影响测控通信系统传输可靠性 性。当飞行器高速飞行时，高速气流的不稳定性
+的关键因素。 和飞行角度的实时变化是导致中等尺度电子密
+20世纪60年代，无线电衰减测量（
+RAM
+）项 度波动的主要因素。中尺度模型下电子密度的
+目进行了等离子鞘套测量实验［13］。文献［14］根 时变表达式可以表示为［14］
+据RAM测量结果和再入过程中的不同致突变因 Ne medium ( t ) =(1+A M φ(t))Ne mean (t) （ 1 ）
+素分析了等离子鞘套信道的快时变特性。快时 式中：φ(t)为时变攻角；Ne (t)为电子密度的平
+mean
+变特性导致符号经历随机深度衰落，并使接收机 均值；A
+M
+为电子密度随φ(t)的变化率。A
+M
+的典
+难以实时跟踪信道系数的变化。针对这一特性， 型值可以设置为每度0.1 ［13，19］。
+有学者研究了接收端检测算法。文献［15］介绍 等离子鞘套流体中湍流涡旋结构的演变过
+了一种基于谱聚类的检测算法，该算法可以准确 程、烧蚀材料引起的流体快速随机变化等是导致
+地检测通过时变等离子体鞘层的信号，而不需要 电子密度小尺度变化的主要因素。小尺度电子
+信道估计。然而，当等离子鞘套引起的动态衰落 密度模型可以表示为［14］
+超过一定阈值时，会出现严重的误判。文献［16］ Ne
+small
+( t ) =(1+Δ(t))Ne
+medium
+(t) （ 2 ）
+提出了一种基于离散长椭圆序列的线性组合检 式中：Δ （t）为波动系数。Δ （t）的概率密度函数是
+测方案。通过增加信号维度，提高了系统的性 高斯函数，可以表示为
+能。然而，在低信噪比条件下，其检测性能受到 PDF = 1 e - Δ 2 2 σ ( A 2 t) （ 3 ）
+严重影响。因此，仅设计接收端检测算法并不能 Δ 2π σ
+A
+从根本上消除动态特性对测控通信系统可靠传 式中：σ 为标准偏差。
+A
+输的影响。 电子密度小尺度扰动的变化频率在数千赫
+通过分析发现，等离子鞘套信道的快变特性 兹左右，这将导致等离子鞘套信道状态的快速变
+对测控通信系统的影响是相对的，即，当测控通 化。电子密度值的不同直接影响等离子鞘套对
+信系统的码元速率小于信道的变化速率时，传输 电磁波的截止频率值，即
+符号将受到快变衰落，反之，码元速率大于信道
+Ne(t)e2
+ω (t)= （ 4 ）
+的变化速率时，则可以认为传输符号经历平坦衰 p ε m
+0 e
+落。因此，研究等离子鞘套信道快时变特性对测 式中：e为电子电荷；ε 为真空介电常数；m 为电
+0 e
+控通信系统传输可靠性影响的前提是对信道快 子质量；Ne (t)为时变电子密度。
+small
+时变程度的定量描述。 进一步可以得到等离子鞘套的时变相对介
+针对上述需求，本文提出了基于接收包络的 电常数，可以表示为
+动态等离子鞘套信道相干时间计算方法。通过 ω2(t) ω2(t)υ
+ε (t)=1- p -j p e （ 5 ）
+数值仿真分析了算法的可行性，基于电感耦合等 r ω2+υ2 ω(ω2+υ2)
+e e
+331613-2
+
+===== 第 3 页 =====
+航 空 学 报
+式中：ω 为电磁波的频率；υ 为等离子体碰撞
+e
+频率。
+电磁波在等离子鞘套中的传播常数可以表
+示为
+k(t)=ω μ ε ε (t) =β(t)-jα(t) （ 6 ）
+0 0 r
+式中：c为光速；μ 为真空磁导率；α(t)和β(t)分
+0
+别为时变等离子鞘套信道对电磁波的衰减系数
+和相移系数。结合式（
+5
+），它们可以表示为
+■ |
+|
+| |
+|
+| α(t)=ω μ 0
+2
+ε 0 |ε r(t) | -Re(ε r(t))
+■ （ 7 ）
+|| μ ε
+| | | | β(t)=ω 0 0 |ε r(t) | +Re(ε r(t))
+■ 2
+然后，等离子鞘套信道中电磁波的传播函数可以
+不可忽略的，通过定量的调整码元速率与信道快
+表示为
+时变特性的相近程度，可以降低衰落的影响。首
+h(t)=e-jzkk(t)=e-α(t)zke-jβ(t)zk （
+8
+）
+先通过计算信道的相干时间来定量地表征信道
+式中：z k 为等离子鞘套的厚度。 的快变特性，随后分析了不同码元速率的调制体
+结合式（
+1
+） ~式（
+8
+）可知，等离子鞘套电子密
+制的通信性能。
+度的时变特性导致传播函数随机变化，其变化频
+2 动态等离子鞘套信道相干时间计算方法
+率可达数千赫兹，电磁波在其中传播时将会经历
+时间选择性衰落。仿真了动态等离子鞘套电子 在无线信道中，相干时间可以描述信道在时
+密度的时变曲线以及电磁波在其中传播受到的 域的频率色散特性［20］。相干时间是由于信道的
+衰落曲线，如图1所示。仿真过程中平均电子密 多普勒频移引起的，是信道冲激响应维持不变的
+度设置为1×1018 m−3，这与RAM-C实验测量数 时间间隔的统计平均值，其计算公式为
+据一致，其他参数设置为：σ=0.04，z k=8 cm， f = vf c cosθ=f cosθ （ 9 ）
+d c m
+ω=12 GHz，υ =1 GHz。观察图1，可以看到等
+e
+1
+离子鞘套信道对电磁波衰落表现出明显的快时 T = （ 10 ）
+c f
+变特性，计算可得信道衰落的最高频率达到 d
+式中：f 为载波频率；c为光速；f 为最大多普勒频
+6.2 kHz，这与传统测控通信系统的码元速率相 c m
+移；v为移动台的运动速度；θ为信号到达角；T 为
+当。这种快时变特性对测控通信系统的影响是 c
+相干时间。
+当基带信号的符号周期大于信道的相干时
+间时，在基带信号的传输过程中信道可能会发生
+改变，导致接收信号发生失真，产生时间选择性
+衰落，也称快衰落；如果基带信号的符号周期小
+于信道的相干时间，则在基带信号的传输过程中
+信道不会发生改变，也不会产生时间选择性衰
+落，也称慢衰落。在本文中，由于等离子鞘套信
+道本身并不具有多普勒频移，所以基于接收信号
+的包络来计算信道相干时间。
+0 1 2 3 一个单载波信号经过等离子鞘套信道后，若
+(a) 时变电子密度 接收电平在一个时间窗口内不变，则说明信道就
+331613-3
+)3-m
+8101(/度密子电
+(b) 时变衰落曲线
+(b) 时变衰落
+1.3
+1.2
+1.1
+1.0
+0.9
+0.8
+4 5
+t/ms
+落衰变时
+0.4
+0.3
+0.2
+0.1
+阈值
+0 1 2 3 4 5
+t/ms
+图 1 信道时变特性曲线
+Fig.1 Channel time-varying characteristic curves
+
+===== 第 4 页 =====
+航 空 学 报
+是时间相干的。如图2所示，若信道函数h（t，f） 隔时间Δt。因此，不相关性越大，自协方差函数
+满足以下条件，即 越小，其相干时间越短。
+T
+| h(t，f c ) | ≈V 0 ， |t c -t| ≤ c （ 11 ） 3 仿真分析
+2
+式中：V 0 为某一个幅度常数；T c 为时间窗口大 由前述分析可知，利用相干时间可以表征动
+小，满足式（ 11 ）的最大时宽T 就是相干时间，它 态等离子鞘套信道随时间变化的快慢程度。针
+c
+也是信道在一段时间内表现为静止的时间范围， 对不同动态程度的等离子鞘套进行了仿真分析。
+如图2所示。 仿真参数与美国航天局（
+NASA
+）公布的
+47 km
+处的电子密度分布规律一致，等离子体电子密度
+变化范围为1×1018~0.5×1018 m−3，碰撞频率大
+约为1.46 GHz。等离子体最大激励频率f 设置
+max
+为10~100 kHz，载波频率设置为12 GHz，仿真
+结果如图3所示。从图3中可以看出，自协方差
+系数C (Δt) 与间隔时间Δt呈反比关系，并且动
+R
+图 2 信道相干时间示意图
+态等离子体激励频率越大，自协方差系数C
+R
+(Δt)
+Fig.2 Schematic diagram of channel coherence time
+越小。
+当一个单频点信号穿过动态等离子体信道
+后，接收信号可以表示为［21］
+y(t，f )=x(t，f )H(t，f ) （ 12 ）
+0 0 0
+式中：x(t，f )为传输信号；H(t，f )为动态等离子
+0 0
+体鞘套信道在频率=f 时的连续时变响应。
+0
+接收端通过数据采集获取信号包络的时域
+序列 y(t，f )，然后求信号包络的自相关函数
+0
+C (Δt)，再取C (Δt)等于某一门限值时的Δt值
+R R
+作为相干时间。
+在本文中，由于输入信号是单频载波，接收
+图 3 单载波经过不同最大激励频率的等离子鞘套信道
+信号y(t，f )的包络与传输系数H(t，f )一致。自 后自协方差系数
+0 0
+相关函数可以表示为 Fig.3 Autocorrelation coefficient of a single carrier
+C (Δt)=E { H(t，f )H∗(t-Δt，f ) } （ 13 ） after passing through plasma sheath channels
+R 0 0
+with different maximum excitation frequencies
+然后，去除掉自相关函数的均值μ，获得归一化自
+协方差函数e
+R
+(Δt) 根据式（
+8
+）可知，不同频率的载波信号穿过动
+C (Δt)- | μ |2 态等离子鞘套后所受到的衰减动态性不同，图4
+e (Δt)= R （ 14 ）
+R | |2 计算了不同频率载波穿过动态等离子鞘套时的
+C (0)- μ
+R
+相干时间。仿真中的等离子体电子密度设置为
+{ }
+式中：μ=E H(t，f ) ，对于任意的Δt，e (Δt)满
+0 R 1×1018~0.5×1018 m−3，碰撞频率为1.46 GHz，
+足 条 件 |e
+R
+(Δt) | ≤1。 归 一 化 自 协 方 差 函 数
+等离子体的最大激励频率为40 kHz和100 kHz，
+e
+R
+(Δt)值可以反应等离子鞘套信道的时间相关 抖动幅度为0.5，等离子体厚度为8 cm；仿真时间
+性，e
+R
+(Δt)=1意味着完全相关，若为0则意味着 为2.5 ms。
+完全不相关。相干时间T 可以被定义为在一定 从图4中可以看出，信道的相干时间随载波
+c
+门限值条件下时变包络变得不相关所经历的间 频率的增大有先减小后增大的趋势，这是因为当
+331613-4
+
+===== 第 5 页 =====
+航 空 学 报
+4 实验验证与分析
+通过仿真分析，验证了所提相干时间计算方
+法的有效性。为了进一步验证相干时间与通信
+系统码元速率选择之间的相关性，基于电磁耦合
+等离子体发生装置（
+ICP
+）设计了电磁波传播
+实验。
+4. 1 实验原理
+动态等离子体由 ICP 产生，电源功率在
+图 4 信道相干时间随载波频率变化曲线
+50~500
+kW之间，如图5所示［21］。等离子体产
+Fig.4 Channel coherence time curves varying with car⁃
+生后，通过直径为150 mm的圆形喷口喷入直径
+rier frequency
+7 000 mm、长度3 000 mm的真空微波室，等离
+载波频率比较低时，等离子鞘套对信号的色散效 子体射流的直径约为150 mm，等离子体喷射柱
+应比较明显，但随着载波频率的增加，相干时间 的长度约为1 m。扩散器安装在真空室的后部，
+起伏范围变小，即信道时变特性的频率选择性变 用于抽走和冷却等离子体，以减少真空室中等离
+子体流的回流和涡流。等离子体传输实验装置
+弱。其次相同的等离子体激励频率对不同频率
+也放置在真空暗室内。
+信号造成的衰减抖动程度不同，在等离子体特征
+实验原理如图5所示。发射机和接收机使用
+频率附近抖动程度最大。这说明，当碰撞频率比
+两个通用软件无线电设备（ USRP-X310 ）。主机
+较低时，等离子体的时变特性具有频率选择性。
+应用程序的工作频带和最大传输速率分别为
+并且当电子密度最大激励频率为40 kHz时，相干
+DC∼6 GHz和50 MS/s。USRP生成的基带信号
+时间最小值为 3.4 μs，此时要求信号码速要>
+使用上变频器调制到RF频率。仪器通过同轴电
+300 kHz；当等离子体激励频率增大至100 kHz
+缆连接。USRP和上变频器放置在真空室外部。
+时，相干时间整体减小，最小值为1.5 μs，此时要
+同轴电缆中的射频信号通过密封法兰上的适配器
+求信号码速要>660 kHz，这说明动态等离子鞘 传输到真空室内的双极化天线。信号穿透真空室
+套信道的相干时间与其激励频率之间存在一定 中的圆柱形时变等离子体，然后由接收天线感应。
+的反比关系。 腔室的内表面覆盖有吸收材料。暗室中没有其他
+双极化天线 上变频器 USRP1
+发射终端
+真空暗室
+电源系统
+矢量
+进气系统 动态等离子体 网络 微波诊断系统
+分析仪
+等离子体产生系统
+下变频器 USRP2
+双极化天线
+接收终端
+图 5 等离子体发生装置与实验原理示意图［21］
+Fig.5 Schematic diagram of plasma generation device and experimental principle［21］
+331613-5
+
+===== 第 6 页 =====
+航 空 学 报
+发射源，因此天线几乎不受散射信号的影响。接 QPSK、BPSK和FSK这3种调制体制的码元速
+收到的信号通过密封法兰上的适配器分别传输 率，分别设定为1 T 、10×1 T 和100×1 T ，以
+C C C
+到下变频器和矢量网络分析仪。下变频器将RF
+此来验证相干时间对通信系统性能的影响。
+信号调制到基带，然后使用USRP收集和分析信
+号。矢量网络分析仪对信号做扫频分析后，使用 4. 2 实验结果与分析
+微波诊断系统测量实时的等离子体参数。
+图6所示是实验过程中等离子体实时喷流图
+利用该系统实现了电子密度范围为 1×
+像。微波诊断得到的电子密度时变曲线以及频
+1018~2.5×1018 m−3的通信实验。同时，利用微
+波干涉法对电子密度进行了诊断。 谱图如图7所示。由图可知，实验中电子密度动
+在搭建好实验设备后，进行实验，实验步骤
+如下所示：
+步骤1 实验状态标定，通过调整进气量、真
+空腔体气压等参数，使得等离子体激励频率达到
+10 kHz。最终标定的等离子体状态为：电子密度
+1×1018~2.5×1018 m−3，电源电压8 kV，进气量
+图 6 等离子体实时喷流图像
+18 g/s。
+Fig.6 Real-time jet image of plasma
+步骤2 将频率为6 GHz、9 GHz和12 GHz
+的单频点电磁波分别穿过等离子鞘套，并采集接
+3.0
+收端的包络数据。
+步骤3 初始化数据块长度值，记为T ，初 2.6
+c0
+始化信道起伏阈值，记为δ。
+2.2
+步骤4 从T ( f，t)的初始位置开始，截取
+p c
+长度为T 的数据块，找到其中电平的最大值V 1.8
+c0 max
+与最小值V ，然后以(V +V ) 2为基准，判
+min max min
+1.4
+断数据块中电平起伏范围是否大于信道起伏
+阈值δ。
+1.0
+0 0.2 0.4 0.6 0.8 1.0 1.2
+步骤5 若存在大于阈值δ的数据点，则说明 t/ms
+信道是非平稳的，则将数据起始点向后移动，重
+复步骤3，若最终遍历信道后，依然未能满足数据 1018
+块内电平起伏范围小于等于信道起伏阈值δ，停
+止计算，并记录此时的数据长度T 。
+c0
+步骤6 若数据块中所有点的起伏范围均小 1017
+于等于信道起伏阈值δ，则说明信道是平稳的，将
+数据块长度重置为 T =T +1，重复步骤 2~
+c0 c0
+步骤4。 1016
+步骤7 不断重复步骤3~步骤5，计算得到
+信道起伏阈值为δ时信道相干时间T =T -1。 0 5 10
+c c0
+f/kHz
+步骤8 改变阈值δ的值，并初始化数据块长
+度值T ，重复步骤3~步骤6，计算得到不同阈值
+c0
+下的信道相干时间曲线。
+步骤 9 根据计算得到的相干时间，调整
+331613-6
+)3-m
+8101(/度密子电
+3-m/度密子电
+(a) 时变曲线
+(b) 频谱图
+图 7 电子密度时变曲线与频谱图
+Fig.7 Electron density time-varying curve and frequency
+spectrum diagram
+
+===== 第 7 页 =====
+航 空 学 报
+态范围为1×1018~2.8×1018 m−3，电子密度最大
+变化频率为5 kHz。
+图8为不同频率的单载波通过等离子鞘套信
+道后的相干时间随阈值变化曲线。由图可以看
+出，在相同的阈值下，6 GHz与9 GHz的载波包络
+所求得的相干时间值相近且>12 GHz载波的相
+干时间值。根据式（
+4
+）可知，实验中等离子体的
+截止频率约为12 GHz左右，所以6 GHz与9 GHz
+的载波通过等离子鞘套信道时，电磁波能量被大
+幅度衰减，其接收信号的包络起伏变化较小，所
+图 9 不同码元速率条件下的误码率曲线
+以其相干时间值较大；而12 GHz的载波与等离
+Fig.9 Bit error rate curves under different symbol rate
+子体截止频率相当，其受到等离子鞘套信道快时
+conditions
+变特性的影响较为明显，此时接收信号包络也表
+现出明显的快时变特性，所以相干时间值较小， 干时间为测控通信系统选择合适的码元速率，可
+此结论与仿真结果一致。 以缓解信道快时变特性对系统性能的影响，从而
+提升测控通信系统的传输可靠性。
+5 结 论
+本文首先依据不同的致变因素建立了动态
+等离子鞘套信道模型，分析了等离子鞘套信道的
+快时变特性。设计了基于接收信号包络的相干
+时间计算方法来定量的表征等离子鞘套信道的
+快时变程度，并进行了数值仿真，仿真结果表明
+等离子鞘套信道的相干时间可以很好的表征其
+快时变特性，由于等离子鞘套对电磁波的衰落具
+有频选特性，所以相干时间随载波频率变化具有
+图 8 相干时间随阈值变化曲线
+Fig.8 Coherence time curves varying with threshold
+先减小后增大趋势。最后基于ICP动态等离子
+体产生装置进行了实验验证，实验中根据计算所
+图9为实验中不同调制体制的通信信号在不 得的等离子鞘套的相干时间调整传输体制的码
+同码元速率条件下的误码率曲线。从图中可以看 元速率，实验结果表明，根据信道相干时间选择
+出，在相同的码元速率和载波频率条件下，BPSK 合适的码元速率可以提升等离子鞘套信道下测
+调制体制的BER性能要优于QPSK调制体制，但 控通信系统的传输可靠性，在等离子鞘套电子密
+是BPSK的信息速率仅为QPSK的1/2。在相同 度值约为1018 m−3条件下，系统的误码率性能提
+的调制体制下，可以看出通信系统的BER性能随 升可达2个数量级。本文所得出的结论对缓解黑
+着载波频率的升高逐渐提升，这是由于载波频率 障现象具有一定的参考意义。
+提升后，等离子鞘套对电磁波的衰落减小；同时随
+参 考 文 献
+着码元速率的增大，BER性能也逐渐变好，这是
+由于提升码元速率后，电磁波受到的衰落由快变 ［1］ RYBAK J P， CHURCHILL R J. Progress in reentry
+communications［J］. IEEE Transactions on Aerospace
+衰落逐渐转化为平坦衰落，有利于接收机进行信
+and Electronic Systems， 1971， AES-7（5）： 879-894.
+道估计和解调。综上所述，通过接收信号包络计
+［2］ HARTUNIAN R， STEWART G， FERGASON S，
+算得到动态等离子鞘套信道的相干时间，根据相 et al. Causes and mitigation of radio frequency（ RF） black⁃
+331613-7
+
+===== 第 8 页 =====
+航 空 学 报
+out during reentry of reusable launch vehicles： ATR-2007 ［12］ ZHAN Y F， WAN P， JIANG C X， et al. Challenges
+（5309）-1［R］. El Segundo： Aerosp. Corporation. 2007. and solutions for the satellite tracking， telemetry， and
+［3］ POTTER D. Introduction of the PIRATE program for command system［J］. IEEE Wireless Communications，
+parametric reentry vehicle plasma effects studies［C］∥ 2020， 27（6）： 12-18.
+37th AIAA Plasmadynamics and Lasers Conference. Res⁃ ［13］ LINWOOD JONES JR W， CROSS A E. Electrostatic
+ton： AIAA， 2006. probe measurements of plasma surrounding three 25000
+［4］ 王柏懿. 再入飞行中等离子鞘的电磁效应［J］. 宇航学报， foot per second reentry flight experiments［J］. NASA
+1982，（ 2）： 17-21， 67. Special Publication， 1971， 252： 109.
+WANG B Y. Electromagnetic effects of plasma sheath ［14］ YAO B， LI X P， SHI L， et al. A geometric-stochastic
+during reentry flight［J］. Journal of Astronautics， 1982， integrated channel model for hypersonic vehicle： A physi⁃
+（2）： 17-21， 67（ in Chinese）. cal perspective［J］. IEEE Transactions on Vehicular
+［5］ 王柏懿．再入等离子体鞘的电波传播特性［J］. 宇航学 Technology， 2019， 68（5）： 4328-4341.
+报， 1982，4，（2）； 81-101. ［15］ YANG M， TANG J C， LIU H Y， et al. A novel de⁃
+WANG B Y. Radio wave propagation characteristics in modulation method based on spectral clustering for phase-
+reentry plasma sheath［J］. Journal of Astronautics， 1982， modulated signals interrupted by the plasma sheath chan⁃
+4，（2）； 81-101（ in Chinese）. ne［l J］. IEEE Transactions on Plasma Science， 2020， 48
+［6］ GAO Y X， YANG M， XIE K， et al. Parasitic modula⁃ （10）： 3544-3551.
+tion effect caused by dynamic plasma in low frequency ［16］ LYU X T， GE N. Symbol detection using discrete pro⁃
+［J］. Physics of Plasmas， 2024， 31（2）： 023505. late spheroidal sequences under the plasma sheath channel
+［7］ SUN B， XIE K， SHI L， et al. Experimental investiga⁃ ［C］∥2018 IEEE 3rd International Conference on Com⁃
+tion on electromagnetic waves transmitting through ex⁃ munication and Information Systems （ICCIS）. Piscat⁃
+haust plume： From propagation to channel characteristics away： IEEE Press， 2018： 34-38.
+［J］. IEEE Transactions on Antennas and Propagation， ［17］ ZHANG X， AGUIRRE E， THOMPSON D， et al. Pres⁃
+2020， 68（12）： 8021-8032. sure dependence of an ion beam accelerating structure in
+［8］ KUMAR D S， JAIN S. Ka band approach for mitigating an expanding Helicon plasma［J］. Physics of Plasmas，
+communication blackou［t C］∥2021 IEEE 18th India 2018， 25（2）： 023503.
+Council International Conference （INDICON）. Piscat⁃ ［18］ ZHANG X， ZANG Q， WANG Y-F， et al. The factors
+away： IEEE Press， 2021： 1-4. determining the evolution of edge-localized modes in plas⁃
+［9］ ZHAO C， ZHAO D， WANG Y， et al. Design and ex⁃ mas driven by lower hybrid currents［J］. Plasma Physics
+periment of a hollow beam electron optics system for Ka- and Controlled Fusion， 2020， 62（12）： 125013.
+band extended interaction klystrons［J］. IEEE Transac⁃ ［19］ TIAN D Y， QIAN K. Numerical simulation and analysis
+tions on Plasma Science， 2022， 50（3）： 678-683. of hypersonic vehicle plasma sheath［C］∥47th AIAA
+［10］ JIN L W. China’s Chang’e-6 lands on moon’s far side to Plasma dynamics and Lasers Conference. Reston：
+collect samples［EB/OL］. ［2024-06-02］. https：∥english. AIAA， 2016.
+news.cn/20240602/ee6d852c57624b069503e4e0bb8f1ef ［20］ MATTHIAS P. Mobile fading channels［M］. New York：
+5/c.html. John Wiley & Sons， Inc.， 2003.
+［11］ NEINAVAIE M， KASSAS Z M. Unveiling starlink ［21］ ZHAO C W， LI X P， LIU Y M， et al. A phase shift
+LEO satellite OFDM-like signal structure enabling pre⁃ group delay-based approach to resolving the phase ambi⁃
+cise positioning［J］. IEEE Transactions on Aerospace guity problem in plasma microwave diagnostics［J］. Jour⁃
+and Electronic Systems， 2024， 60（2）： 2486-2489. nal of Applied Physics， 2022， 132（21）： 213303.
+（责任编辑：李丹）
+331613-8
+
+===== 第 9 页 =====
+航 空 学 报
+Coherence time estimation algorithm and experimental verification
+for dynamic plasma sheath channel
+LI Xiaoping， YANG Min*， LIU Haoyan， QIAO Longjie， LI Chengguang， ZHANG Qiongjie
+School of Aerospace Science and Technology， Xidian University， Xi’an 710071， China
+Abstract：Future cross-domain aircraft will face multiple atmospheric reentry processes. During hypersonic flight
+through the atmosphere， the vehicle is enveloped by a plasma sheath， and the“ radio blackout” caused by this sheath
+will continue to hinder reliable information transmission. The plasma sheath channel exhibits fast time-varying charac⁃
+teristics， which result in communication symbols experiencing random deep fades， making it challenging for the re⁃
+ceiver to track the channel coefficients in real-time. This presents a significant challenge to the reliable transmission of
+telemetry and control communication systems. To address these issues， this paper investigates the coherence time of
+the plasma sheath channel’s time-varying characteristics. The paper first analyzes the factors contributing to the dy⁃
+namic characteristics of the plasma sheath channel and establishes a dynamic plasma sheath channel model. Then， a
+method for calculating the channel coherence time based on the received signal envelope is designed， followed by
+simulation analysis and experimental validation. The results show that the channel coherence time is inversely propor⁃
+tional to the plasma excitation frequency and exhibits a trend of decreasing and then increasing as the carrier fre⁃
+quency increases. By adjusting the symbol rate to match the coherence time， an appropriate symbol rate can be set
+based on the calculated coherence time under an electron density of 1×1018 m−3， resulting in a two-order-of-magnitude
+improvement in bit error rate performance. The calculation of the plasma sheath channel coherence time can provide
+valuable references for future communication scheme designs.
+Keywords：cross-domain aircraft；plasma sheath；coherence time；hypersonic；blackout communication；fast
+time-varying channel
+Received：2024-12-04；Revised：2025-01-06；Accepted：2025-07-22；Published online：2025-07-31 13：34
+URL：https：//hkxb.buaa.edu.cn/CN/Y2025/V46/I22/331613
+Foundation item：National Natural Science Foundation of China（ 62401427）
+* Corresponding author. E-mail： merovingia1911@126.com
+331613-9

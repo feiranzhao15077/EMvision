@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.pyc
+
+# matplotlib 缓存
+.mplcache/
+
+# 临时文件
+*.tmp

@@ -1,0 +1,434 @@
+===== 第 1 页 =====
+第 卷 第 期 系统工程与电子技术
+28 3 Vol .28 No.3
+年 月
+2006 3 Systems Engineering and Electronics Mar .2006
+文章编号：
+1001-506X(2006)03-0372-04
+基于旋翼微动雷达特征的空中目标识别
+陈行勇 黎 湘 郭桂蓉 姜 斌
+, , ,
+国防科技大学电子科学与工程学院空间电子信息技术研究所 湖南 长沙
+( , 410073)
+摘 要：详细分析了直升机目标回波信号的多普勒谱的构成 针对直升机目标和固定翼飞机目标多普勒谱的
+,
+差别 提取了两种微多普勒特征用于识别直升机目标和固定翼飞机目标 其中一种利用了直升机回波信号正负多
+, ,
+普勒频谱能量的不对称性 另外一种利用了机身回波信号能量与旋翼回波信号能量的对比 使用仿真数据和试验
+, ,
+测试录制的数据计算结果表明 该方法具有很好的识别效果
+, 。
+关键词：直升机目标；雷达目标识别；微多普勒；旋翼
+中图分类号： 文献标识码：
+TN59 A
+Identification of airtarget based on the micromotion radar signatures of blades
+CHEN Hang-yong ,LI Xiang ,GUO Gui-rong ,JI ANG Bin
+(ResearchInst .of Space Electronics Information Technology,
+National Univ .of Defense Technology,Changsha410073,China)
+Abstract：
+The composition of micro-Doppler spectrumis first analyzedfor echo-signals froma helicopter .Then
+Doppler spectrumsignatures areinvestigatedfor echo-signalsfroma helicopter andthosefromanimmobile-blade air-
+craft .Basedonthe differences of Doppler spectrumsignatures,two micro-Dopplerfeatures are presentedfor helicopter
+identification.Onefeature describestheasymmetry of Doppler spectrumdistribution,andtheother showsthecontrast
+betweentheenergy of echo-signalsfromfuselageandthat fromblades.Finallyasimulation withsyntheticdataandex-
+periment datais presented,andthe simulationresult shows the validity of the method.
+Key words： ； ； ；
+helicopter radar target recognition micro-doppler blade
+构和运动特征 为雷达目标特征抽取和目标识别提供了新
+0 引 言 ,
+的途径 文献 研究了使用 波段雷达 通过分析有大型
+。 [3] X ,
+武装直升机在现代战争中发挥着重要作用 探测和识 车辆通过时桥梁的微多普勒特征 获取桥梁的共振频率信
+, ,
+别武装直升机对于现代战争的战场侦察非常重要 武装直 息来预测桥梁寿命的方法 公司研究人员研究了微
+。 。Boeing
+升机的旋翼对雷达波有附加的调制 这种调制提供了识别 多普勒用于非合作目标的识别与分类[4] [5]使用改
+, 。Marple
+旋翼飞机目标的主要信息 进的无交叉项高分辨时频分析提取极弱信号的微多普勒特
+。
+目标或目标组成部分的振动或转动会对雷达回波的频 征 使用 波段信号照射 双引擎直升机 对回波信
+, X BO-105 ,
+谱产生调制 美国海军研究实验室的 将这 号使用改进的时频分析提取了主旋翼和尾旋翼的微多普勒
+, Victor C.Chen
+种现象称为微多普勒效应 [1,2] 将 成分 表明对信噪比相差 的动态信号的微多普勒成分
+(micro-Doppler effect ) 。 , 70dB
+的概念推广 可以将目标或目标组成部分 均可有效提取 国防科技大学电子科学与工程学院空间电
+Victor C.Chen , 。
+在径向相对雷达的小幅 相对于目标与雷达的径向距离 非 子信息技术研究所研究了利用直升机的旋翼对雷达波的调
+( )
+匀速运动统称为微动 微动对雷达波的调制称为微多普勒 制特征识别直升机和固定翼飞机的技术
+, 。
+现象 微动在自然界普遍存在 如人的行走 飞机的机动 目前 对于武装直升机和固定翼飞机的识别是雷达目
+。 , 、 、 ,
+桥梁的振动 电动机的转动 履带车履带的转动和直升机旋 标识别的一个难点 直升机区别于固定翼飞机的主要特征
+、 、 。
+翼的转动 弹道导弹弹头的进动 瞬时频率从时间上描述 在直升机具有旋翼 旋翼对雷达信号调制形成区别于固定
+, 。 ,
+了微多普勒现象 多普勒频谱从空间上描述了微多普勒现 翼飞机的直升机微多普勒特征 由于直升机旋翼的后向散
+, 。
+象 目标的微多普勒特征反映了目标的电磁特性 几何结 射截面较小 其产生的回波功率较小 易于淹没在机身回波
+。 、 , ,
+收稿日期： ；修回日期：
+2004 12 14 2005 07 20。
+基金项目：国家自然科学基金 ；国防预研基金 资助课题
+(60402032) (41303050203)
+作者简介：陈行勇 男 博士研究生 主要研究方向为自动目标识别 雷达信号处理等 ：
+(1978 ), , , , 。E-mail nudt -atr-chy@163.com
+
+===== 第 2 页 =====
+第 期 陈行勇等：基于旋翼微动雷达特征的空中目标识别
+3 ·373 ·
+和杂波中 并且不同直升机的机身和旋翼的散射截面 旋翼 离 v 直升机径向运动速度 N 叶片数 h 直升
+, 、 , --- , --- ,---
+长度 转速和叶片数等都不相同 因此时域检测的方法并不 机在雷达坐标系的高度
+、 , 。
+实用 而在频域 由于旋翼的微多普勒频谱与机身回波信 直升机的微多普勒频谱是时变的 设主旋翼正负多谱
+。 , 。
+号的频谱是分开的 即使其幅度较小也可以利用其形状特 勒瞬时谱宽分别为F 和F 以正多谱勒谱宽为例 当雷
+, m+ m- , ,
+征作为一个模式来识别直升机目标和固定翼飞机目标 文 达照射瞬间 若正好有一叶片垂直雷达波 并向靠近雷达的
+。 , ,
+献 对直升机旋翼回波信号进行了理论分析与计算 方向旋转 则此时正多谱勒谱最宽 即
+[6,7] 。 , ,
+文献 报告 美国陆军研究实验室
+[
+使
+8]
+用
+,
+连续毫米波雷达对
+(army re
+雌
+se
+鹿
+archl
+型
+ab
+直
+ora
+升
+- F
+m+ max
+=2 L
+λ
+Ω
+cos
+β
+(4)
+tory) 92GHz Mi-24“ ”D
+机的多普勒特征进行了测量 分析了直升机目标的多普勒 当雷达照射瞬间 若正好有两个叶片所成夹角的分角线垂
+, ,
+频谱构成 文献 提出了时 空级联自适应处理杂波抑制 直雷达波 且二叶片向靠近雷达的方向旋转 则此时正多谱
+。 [9] - , ,
+结合多多普勒通道联合检测方法 但文中未考虑 勒谱最窄 即
+, JEM(jet ,
+谱线和尾旋翼调制谱对检测的影响 实
+e 用 ng 中 ine 算 m 法 od 性 ula 能 tio 会 n 对 ) 雷达波照射角敏感 且由于主旋翼回 。 波 F m+ min =2 L λ Ω cos β cos 2π N =2 L λ Ω cos β cos π N =F m+ maxcos π N
+, , 2
+信号多普勒频谱正负区不对称 设置统一的检测门限会使
+, (5)
+检测率下降 本文研究利用直升机旋翼回波信号的微多普
+。
+负多普勒频谱的瞬时谱宽F
+m-
+与F
+m+
+的分析类似。若N
+勒谱幅值特征识别空中直升机目标的方法
+。
+为偶数,则任意时刻正负多普勒频谱等宽。若N 为奇数,则不
+1 直升机回波信号微多普勒特征分析 等宽。由式( 2 )知,旋翼调制的回波信号近似为 sin c 函数,其
+多普勒频谱正负区近似为矩形。由于旋翼横截面前沿为圆
+1.1 微多普勒的构成 形,而后沿为尖角形,前沿 相对后沿更大,故正多普勒频
+RCS
+直升机微多普勒由两部分组成： 离散谱线和由旋 谱区幅度高于负多普勒频谱区幅度。轮毂对雷达波调制很
+JEM
+翼及其转轴调制产生的连续多普勒谱 谱线由引擎 小,当悬停直升机被窄带雷达照射时,多谱勒频谱中心存在
+。JEM
+的转动部件后向散射调制产生 转动部件包括：压缩机 涡 一缺口,若为运动直升机,则多谱勒频谱中心存在一尖峰。设
+, ,
+轮和风扇叶片 且与直升机构造有关 谱线只在一定 某运动四叶片直升机参数为：L = ,Ω= . ,v =
+, 。JEM 9m 45rad/s
+的雷达波照射角比较明显 当雷达波对直升机正前方照射 ；发射信号参数为：λ= ,PRF = 。对回波
+。 60m/s 10mm 40kHz
+时 由引擎压缩机和油料冷却器产生的 谱线最明显 信号加入 的高斯白噪声,典型的运动直升机主旋翼和
+, JEM , 20dB
+并且出现在负多普勒频谱区 运动固定翼飞机回波信号 点 多普勒谱仿真结果如
+。 64 FFT
+连续多普勒频谱由主旋翼和尾旋翼调制形成 由于主 图 和图 所示。采用调频步进雷达对运动的某型直升机
+。 1 2 A
+旋翼雷达散射截面 相对尾旋翼 和 多普勒频谱进行实测,雷达波方向与直升机纵轴正向成
+(radar cross-section,RCS) B
+较大 而尾旋翼在一些照射角被机身遮挡 且只有当雷达从 °,实测某型直升机 和 的 点 多普勒谱如图 和
+, , 50 A B 64 FFT 3
+正后方及其附近的方位角照射时 尾旋翼才不被机身挡住 图 所示。
+, , 4
+且对雷达波的反射比较强 故通常连续多谱勒频谱主要由
+,
+主旋翼调制谱决定 而主旋翼前沿的 比后沿高 其调
+。 RCS ,
+制谱中 正多普勒频率更明显
+, 。
+1.2 主旋翼回波
+设直升机目标在雷达坐标系中的方位角和俯仰角分别
+为α和β 假定叶片是雷达远场区的刚性线目标 忽略叶片
+, ,
+和机身间的遮挡影响 设发射信号为
+,
+u = f t)
+s exp (j2π c (1)
+由文献 某时刻t 主旋翼回波信号为
+[7],
+N-1
+s(t)= L c(●(t))· ｛●(t)｝·
+∑k=0 sin k exp j k
+exp ｛ j2π f c t｝· exp j 4 λ π[R 0 +vt +h sin β] (2)
+L k
+● k (t)=4 λ π cos β sin Ωt +θ 0 + 2 N π (3)
+2
+式中：k = ,,,…N - ,f 雷达工作频率 λ 工
+012 1 c --- ,---
+作波长 Ω 旋翼转速 L 叶片长度 θ 某叶片在
+,--- ,--- ,0---
+旋翼坐标系的起始角 R 雷达至直升机转轴中心的距
+,0---
+
+===== 第 3 页 =====
+系统工程与电子技术 第 卷
+·374 · 28
+波 首先主旋翼回波信号由式 仿真 直升机回波信号由
+2 基于微多普勒特征的空中目标识别 , (2) ,
+机身单频信号和主旋翼回波信号组成 固定翼飞机回波信
+,
+2.1 数据预处理 号为单频信号 且与直升机机身单频回波信号功率相同
+, 。
+设俯仰角为零 对应 点 频谱幅值分布 由式 对回波信号加入一定信噪比的高斯白噪声 然后采样
+, 64 FFT , , 64
+和式 知 直升机瞬时微多谱勒频谱展宽随时间变化
+(4) (5) , , 点 采样开始时刻随机选取 计算采样点列的 点 选
+为获得稳定的微多谱勒频谱 对数据作去除静目标通道处 , , 64 FFT,
+, 取一定门限 采用蒙特 卡罗试验方法计算各模式特征的
+理 所有数据都去除 点中前P 点和后Q 点 得R = - , ·
+, 64 , 64 识别率 试验参数设置为 直升机参数：L = Ω
+P-Q 点 并将峰值移至中间 然后经过功率归一化处理得 。 (1) 9m, =
+, , N v R ； 发射信号参数：
+一R 点列x =(x ,x ,…x ) 4.5rad/s, =4,=60m/s,0=5km (2)
+1 2 R 。 λ= . ,PRF = ,β= 信号处理参数：P =
+2.2 特征提取 001m 40kHz 0(3)
+,Q = ,R = ,M = ,N = ,th = . 蒙特 卡洛
+对称性特征 7 4 53 9 22 008。 ·
+2.2.1 仿真次数为
+文献 指出 直升机金属叶片前后沿 相差约 5000。
+[10] , RCS 5 仿真计算结果
+倍 而对于奇数叶片直升机微多谱勒频谱还存在单边性[7]
+3.1.2
+, ,
+因此直升机微多谱勒频谱的正负区能量不对称；对固定翼 由于目标识别的复杂性 硬件性能 杂波环境和测量误
+, 、
+飞机回波信号多谱勒频谱分布 在对应机身运动的尖峰两 差等因素使得目标识别目前远未达到工程化的要求 目标
+, ,
+侧为对称的杂波和噪声频谱 正负区多普勒频谱分布的不 识别的门限选取只能通过理论预测结合试验修正的方法获
+。
+对称性 可作为识别直升机和固定翼飞机的一个特征 去 得 在此 通过理论计算和实测数据验证的方法 确定门限
+, 。 , , ,
+除点列 x 中心 M 点 负频区顺序前 N 点频谱点列记为 选取T . ,T .,表 给出了不同信噪比的两类目
+, 1=006 2=09 1
+x( 1 ),x( 1 )= x( 1 ),x( 1 ),…,x( N1 ) ,正频区逆序后N 点频谱点 标正确识别率的仿真结果 由于仿真数据没有考虑尾翼信
+1 2 。
+列记为x( 2 ),x( 2 )= x( 2 ),x( 2 ),…,x( N2 ) ,则对称性特征为 号和入射角的影响 当 大于 以后 目标识别率
+1 2 , SNR 10dB ,
+N
+将达到 即完全正确地识别
+F 1 = 1 N ‖ x( 1 )-x( 2 ) ‖1 = 1 N ∑i=1 | x i ( 1 )-x i ( 2 ) | (6) 100%, 表1 仿真数据识 。 别率/%
+设门限为T 判决准则为：如F T 判决为直升机 否则
+1, 1> 1, , 特征 F F
+判为固定翼飞机 由式 可知 旋翼的多普勒谱宽度与俯 1 2
+。 (4) ,
+仰角成反比 因此对直升机的识别率与俯仰角成反比
+, 。 SNR/dB -5 0 5 10 -5 0 5 10
+能量特征 直升机
+2.2.2 56.065.786.196.558.271.795.8 100
+对于直升机 由于存在频谱展宽 代表机身回波信号的
+, , 固定翼飞机
+多谱勒频谱峰值与峰值两侧微多普勒频谱的能量相对关系 53.266.983.898.552.366.293.499.9
+可以作为一个特征 用于识别直升机 令
+, 。 3.2 实测数据验证计算
+N
+σ 1 = 1 N ‖ x( 1 ) ‖ 2 2 = ∑i=1 x i ( 1 ) 2 (7) 执行试验任务的飞机为：直升机 A、 直升机 B 和固定翼
+N 飞机 雷达置于建筑物顶 发射调频步进信号 试验实测
+σ 2 = 1 N ‖ x( 2 ) ‖ 2 2 = ∑i=1 (x i ( 2 ))2 (8) 数据包 C。 括各种姿态录制的直 , 升机数据和固定翼 。 飞机数据 。
+σ max = maix ｛x2i ｝ (9) 取T 1 = 0 . 06 ,T 2 =
+表
+0
+2
+. 9
+实
+, 实
+测
+测
+数据
+数
+识
+据
+别
+试
+率
+验
+/%
+结果如表 2 所示 。
+由于奇数叶片直升机的微多谱勒频谱具有较明显的单边性
+和旋翼前后沿 的差异 令 特征 F F
+RCS , 1 2
+定义能量特征为 直升机
+A 85.6 85.0
+y( 1 )= (y1
+1
+,y1
+2
+,…,y1N
+1
+)
+|
+(y1i )2
+≥th·σmax
+,y1i
+∈x
+( 1 ) 直升机
+B 86.8 85.5
+y( 2 )= (y2
+1
+,y2
+2
+,…,y2N
+2
+)
+|
+(y2i )
+≥th·σmax
+,y2i
+∈x
+( 2 ) 飞机
+C 86.5 84.1
+N /N, σ>σ
+F = 1 1 2
+2 N /N, σ<σ (10) 3.3 实验结果分析
+2 1 2
+当叶片为奇数时 直升机微多普勒频谱具有较明
+式中：th 常数比值门限 一般取 设门限为T 识别判 (1) ,
+--- , 0.1。 2,
+决准则为：如F T 判决为直升机 否则判为固定翼飞机 显的单边性；当叶片数为偶数时 由于旋翼前后沿散射截面
+2> 2, , 。 ,
+差异 使得正频区能量高于负频区 而且不同直升机的机
+3 仿真实验 , 。
+身材料对对称性特征影响较小 对称性特征是旋翼固有的
+,
+3.1 仿真计算 特征 对仿真数据计算结果与实测数据计算结果较接近；能
+,
+仿真实验方案 量特征表征了直升机机身和旋翼回波信号功率的对比 从
+3.1.1 ,
+实验的重点考察微多谱勒频谱特征对直升机和固定翼 仿真数据和实测数据计算结果对比可以看出 它对机身和
+,
+飞机的分类效果 对直升机只考虑主旋翼回波和机身回 旋翼材料以及雷达波对旋翼旋转平面的入射角的稳定性不
+。
+
+===== 第 4 页 =====
+第 期 陈行勇等：基于旋翼微动雷达特征的空中目标识别
+3 ·375 ·
+如对称性特征 Proceedings of SPIE, ：
+。 view[J]. 2003,5102 240-249.
+直升机 和直升机 尾翼尺寸较大 转速为主旋
+(2) A B , [2]Chen VC,Li F,HoSS,et al.Analysisof micro-Dopplersignatures
+翼转速的 倍 当雷达从正侧面照射会产生宽度和主旋 [J]. IEE Proc.-Radar Sonar Navig., 2003,150(4) ： 271-276.
+4～5 ,
+翼相当的调制谱 即使能量较小 仍影响侧面照射录制的数 [3] Greneker G,Geisheimer J.Extraction of micro-Doppler data
+, , Proceedings of
+据的识别效果 同时直升机的频谱又是时变的 其微多谱勒 fromvehicle targets at x-band frequencies [J].
+, , SPIE, ：
+频谱宽度随时间变化 本文算法通过对数据的预处理 使 4374 1-9.
+。 , ：
+提取的特征受直升机类别和飞行姿态等因素的影响降低 [4]Otaguro W,Lovett A,Shen C,et al.Microdoppler Noncooperative
+,
+target classification/Identification[R].AD,2000,A375771.
+识别效果比较稳定
+。 [5] Lawrence M S.Large dynamic range time-frequency signal to
+4 结束语 helicopter Doppler radar data[J]. ISSPA Conference, 2001,1 ：
+260-263.
+对直升机和慢速固定翼飞机这两大类空中目标进行分
+[6]Pouliguen P,Lucas L,Muller F,et al.Calculationandanalysis
+类识别 是雷达目标识别非常有意义的课题 对两类目标回
+, , of electromagnetic scattering by helicopter rotating blades [J].
+波信息提取稳定特征是雷达目标识别的一个难点 目前唯 IEEE Transactions on Antennas and Propagation, 2002,50
+。
+：
+一具有实用意义的特征是直升机旋翼对雷达回波信号的调 (10)1396-1408.
+Proceedings of
+制 但直升机旋翼回波信号与直升机的型号 材料 旋翼的 [7]Chen V C.Radar signatures of rotor blades[J].
+, 、 、 SPIEon Radar Processing, ：
+尺寸和运动有关 这增加了分类识别的难度 本文提取回 2001,439163-70.
+, 。
+波信号微多谱勒频谱幅值分布的对称性特征和能量特征 [8] Wellman RJ,Silvious J L.Doppler signature measurements of
+, AD,
+an Mi-24 hind-D helicopter at 92 GHz [ R ].
+特征比较稳定且算法简单 是一种新的思路 在高分辨雷
+, 。 ADA351581,1998.
+达体制下 如何提取稳定的特征获得更好的分类效果 有待 汤子跃 王永良 蒋兴舟 相控阵机载预警雷达对悬停直升机的
+, , [9] , , .
+以后的研究 检测 电子学报 ：
+。 [J]. ,2002,29(9)1249-1252.
+参考文献： [10]Gini F,Farina A.Matched subspace CFARdetection of hove-
+IEEE Transcations on Aerospace and
+ring helicopters [J ].
+： Electronic Systems, ：
+[1]Chen V C.Micro-Doppler effect of micromotion dynamics are- 1999,35(4)1293-1304.
+上接第 页 合 长沙：国防科技大学 实验室
+( 354 ) [R]. ATR ,2003.
+图 中 的小图是 残差曲线的放大示
+1 (a)、(b)、(c) 0～30dB [2]Cuomo Kevin M,Piou Jean E,Mayhan Joseph T.Ultrawide-
+意图 图 中 的小图是 标准差曲线的放大 IEEE Trans.on Antennas and
+, 2 (a)、(b)、(c) 0～30dB band coherent processing [J].
+示意图 观察图 图 可以看出 由于 方法在矩 Propagation, ：
+。 1、 2 , ESPRIT-LS 1999,47(6)1094-1107.
+阵束的计算过程中减去了噪声方差 因此在本文的仿真中 总 付耀文 雷达目标识别技术研究 长沙：国防科技大
+, , [3] . [D].
+体来说 方法受噪声影响较小 方法的 学
+,2003.
+ESPRIT-LS ,ESPRIT-LS
+残差曲线 标准差曲线比快速 方法能够更快地 [4]Abatzoglou T.Afast maximumlikelihoodalgorithmforfrequen-
+、 ROOT-MUSIC
+收敛到 而快速 方法由于未作数据预处理 参 cy estimation of a sinusoid based on Newtons＇ method[J]. IEEE
+0, ROOT-MUSIC ,
+Trans.on Acoustics,Speech,and Signal Processing
+数估计的残差曲线 标准差曲线只能收敛到 附近的一个小 ,1985,33
+、 0 ：
+值 在相同的信噪比条件下 除了雷达 差异不明显外 雷达 (1)77-89.
+。 , 2 ,
+参数估计 方法的残差 标准差都明显要小于快 [5] Hwang Jeng-Kuang,Denq Jiunn-Horng.Maximum likelihood
+3、4 ESPRIT-LS 、
+速 的残差 标准差 estimation of multiple dampedsinusoids by using Newtons＇itera-
+ROOT-MUSIC 、 。 IEEE Seventh SP Work-
+tions andimprovedinitialization[C].
+4 结 论 shop on Statistical Signal and Array Processing,Chateau,
+Frontenac Québec,Canada, ：
+针对多带雷达信号融合中的幅相补偿问题 本文提出 1994 23-26.
+,
+了基于 算法的幅相补偿参数估计方法 与传 [6] Augeby J.Estimating signal parameters using the nonlinear in-
+ESPRIT-LS 。 IEEE Trans.on Signal
+统的幅相补偿参数估计方法相比 该方法将多维参数估计 stantaneousleast squares approach[J].
+, Processing, ：
+2000,48(10)2721-2732.
+问题简化为几个低维参数的估计 可以同时对多部雷达的
+, [7]Yao Leehter,Sethares W A.Nonlinear parameter estimation via
+幅相补偿参数进行统一估计 仿真结果表明 该方法受噪
+。 , the geneticalgorithm[J]. IEEE Trans.on Signal Processing,
+声影响小 估计精度较高 估计性能优于快速 ：
+, , ROOT-MU- 1994,42(4)927-935.
+方法 对于具有类似信号形式的其他系统误差补偿问 王成 胡卫东 郁文贤 多带雷达信号融合中的幅相补偿参数估
+SIC 。 [8] , , .
+题 本文和文献 中的方法同样适用 计 北京：中国微波成像及其应用技术研讨会
+, [8] 。 [C]. ,2004.
+张贤达 现代信号处理 北京：清华大学出版社
+参考文献： [9] . [M]. ,1995.
+戈卢布 范洛恩 矩阵计算 北京：科学出版
+[10] G H, C F. [M].
+王成 胡卫东 郁文贤 基于非平稳时间序列处理的雷达信号融 社
+[1] , , . ,2001.
