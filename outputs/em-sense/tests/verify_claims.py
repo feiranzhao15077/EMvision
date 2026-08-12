@@ -65,7 +65,7 @@ def main():
     check("计数：26 脚本", demos == 26, "demos=%d" % demos)
     check("计数：22 测试", tests == 22, "tests=%d" % tests)
     check("计数：14 JSON", jsons == 14, "jsons=%d" % jsons)
-    check("计数：27 文献", papers == 27, "papers=%d" % papers)
+    check("计数：36 文献", papers == 36, "papers=%d" % papers)
     check("计数：54 题问答", q_count == 54, "qa=%d" % q_count)
 
     # ---------- 2. 陈旧表述清零 ----------
@@ -250,7 +250,7 @@ def main():
                     "43 张成果图", "20 个测试全绿", "21 个测试全绿",
                     "20 个单元测试", "21 个单元测试", "23 个 demo",
                     "24 个 demo", "25 个 demo", "53 题", "11 个缓存",
-                    "40 张成果图", "23 个脚本", "共 20 个"]
+                    "40 张成果图", "23 个脚本", "共 20 个", "27 篇"]
     for name, txt in cur_docs.items():
         for needle in stale_counts:
             if needle in txt:
@@ -264,6 +264,13 @@ def main():
           all(x not in ppt_build for x in
               ("18 个测试", "40 张成果图", "11 个 JSON", "11 个缓存",
                "53 题", "两轮审稿")))
+
+    # ---------- 11. 项目流程图 ----------
+    check("流程图文档存在",
+          os.path.exists(os.path.join(DOCS, "项目流程图.md")))
+    check("README 嵌入流程图", "项目流程图" in readme and "mermaid" in readme)
+    check("技术报告嵌入流程图",
+          "项目全链路见图 1" in report or "全链路流程图" in report)
     check("3D 数字分布：识别率与 RCS",
           all(x in report for x in ("99.4±0.6", "63.9±2.4", "37.6±4.6",
                                     "-44.2~-10.7", "-27.5~-10.7")))

@@ -15,6 +15,78 @@
 > 全部 RCS 为 **2D TMz 单位长度量（dB·m）**，不是 3D dBsm；
 > 与"无人机/类 HTV-2"类比时只做定性对照。
 
+## 📊 项目流程图
+
+全链路六层结构：物理建模 → 鞘套规律 → 目标与回波 → 智能识别 →
+验证与特征域 → 工程资产（图源见 [docs/项目流程图.md](docs/项目流程图.md)）。
+
+```mermaid
+flowchart TB
+    accTitle: EMVision 全链路流程图
+    accDescr: 从 2D FDTD 求解器与解析验证出发，经过鞘套规律、无人机微多普勒与 3D PO，到特征识别、机制验证与工程资产交付的完整链路
+
+    subgraph solver ["⚙️ 求解器与解析验证"]
+        fdtd2d["⚙️ 2D TMz FDTD 求解器"] --> nfff["🔍 NFFF 近远场变换"]
+        nfff --> rcs2d["📊 2D RCS 计算"]
+        mie["🔗 Mie 级数解析验证"] -->|"中位误差 <1 dB"| rcs2d
+        ade_plate["⚙️ Drude ADE 1D 平板"]
+    end
+
+    subgraph sheath ["🔍 鞘套规律与工况"]
+        sweep["🔍 fp/ν 参数扫描"] --> three["💡 三区非单调规律"]
+        case71["🔗 71 km 文献对照"] -->|"几何/等离子体分离"| three
+        tmm["🔧 分层 TMM 修正"] -->|"敏感性区间"| three
+    end
+
+    subgraph target ["🖥️ 目标与回波"]
+        drone["🖥️ 无人机 2D 几何"] --> micro["⚙️ 旋翼微多普勒"]
+        micro --> feats["📊 7 维特征提取"]
+        drone3d["🖥️ 3D 无人机网格"] --> rcs3d["📊 3D PO RCS"]
+    end
+
+    subgraph recog ["🧠 智能识别"]
+        mlp["🧠 纯 NumPy MLP"] --> mc["📊 MC 统计误差棒"]
+        sheath_rec["🔍 透过鞘套识别"] --> dual["💡 双口径结论"]
+        matched["🧪 SNR 匹配对照"] --> cause["💡 有效 SNR 挤压机制"]
+        rcs3d -->|"3D 序列识别"| mc
+    end
+
+    subgraph verify ["🛡️ 验证与特征域"]
+        hrrp["📊 HRRP 距离像"] --> asym["💡 相位相干 vs 包络"]
+        asym --> fusion["🔗 多特征融合"]
+        shell["🛡️ 共形壳全波验证"]
+    end
+
+    subgraph assets ["🗂️ 工程资产"]
+        figs["🗂️ 44 图 / 14 缓存 / 22 测试"]
+        review["🔍 四轮审稿闭环"]
+        ppt["📚 复试 PPT"]
+    end
+
+    rcs2d --> drone
+    rcs2d --> sweep
+    ade_plate --> sweep
+    rcs2d --> shell
+    three --> sheath_rec
+    micro --> matched
+    feats --> mlp
+    dual --> cause
+    cause --> asym
+    mc -.->|"证据支撑"| figs
+    shell -.->|"证据支撑"| figs
+    review --> ppt
+
+    classDef physics_cls fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a5f
+    classDef target_cls fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#3b0764
+    classDef verify_cls fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
+    classDef assets_cls fill:#f3f4f6,stroke:#6b7280,stroke-width:2px,color:#1f2937
+
+    class fdtd2d,nfff,rcs2d,mie,ade_plate,sweep,three,case71,tmm physics_cls
+    class drone,micro,feats,drone3d,rcs3d,mlp,mc,sheath_rec,dual,matched,cause target_cls
+    class hrrp,asym,fusion,shell verify_cls
+    class figs,review,ppt assets_cls
+```
+
 ## 当前里程碑（2026-08-12，审稿修复轮后）
 
 ### 1D FDTD 基础（已验证）
@@ -444,6 +516,6 @@ python scripts/demo_dielectric.py
 18. 🔲 成果整理：技术报告全文（绪论/方法/结果）+ 复试 PPT（10 分钟版）。
 
 文献支撑见 `docs/论文要点与工程借鉴.md`（等离子体）与
-`docs/论文要点与工程借鉴-微多普勒与识别.md`（微多普勒 + AI 识别，共 27 篇）。
+`docs/论文要点与工程借鉴-微多普勒与识别.md`（微多普勒 + AI 识别 + RCS，共 36 篇）。
 创新点查新清单见 `docs/创新方向调研.md`。
 详细时间规划见 `docs/项目规划与复试准备.md`。

@@ -24,7 +24,7 @@ RCS 为 2D TMz 单位长度量（dB·m），与三维整机结果只做定性对
 并给出"透过鞘套识别"的退化边界：SNR 匹配对照（fig40）证明退化
 由有效信噪比挤压决定，标量色散不额外破坏特征；在分层/RMS 真实
 口径下，高电子密度工况的识别鲁棒性显著高于均匀峰值保守估计。
-查新表明，在已读 27 篇 CNKI 文献范围内，未见"鞘套 × 旋翼微动目标
+查新表明，在已读 36 篇 CNKI 文献范围内，未见"鞘套 × 旋翼微动目标
 识别"的组合场景。全链路形成"物理建模 → 数值验证 → 规律定量化 →
 智能识别"完整闭环。
 
@@ -37,20 +37,93 @@ RCS 为 2D TMz 单位长度量（dB·m），与三维整机结果只做定性对
 - 计算电磁学（FDTD）适合时域宽带、复杂色散介质；
 - 仿真数据驱动的智能识别（实测数据稀缺）。
 
-### 1.2 文献综述（共 27 篇：等离子体 15 + 微多普勒/识别 12）
+### 1.2 文献综述（共 36 篇：等离子体线 18 + 微多普勒/识别/RCS 线 18）
 1. 等离子体鞘套电磁特性（5 篇）：曹伯威/董畅/王召迎/毛鸿昌/欧阳文冲
    —— 要点见 `docs/论文要点与工程借鉴.md`；
 2. 微多普勒（4 篇）：刘鲁涛/何佳婕/姚璐/张建隆
    —— 要点见 `docs/论文要点与工程借鉴-微多普勒与识别.md`；
 3. HRRP 与稀疏重建（2 篇）：陈婷/董行；
 4. 深度学习识别（4 篇）：周玉军/李洋/张永权/罗娇。
+5. RCS 测量/计算/序列识别（5 篇）：王瑶瑶/黄勇/田鹤/赵腾飞/丁晓东；
+6. 等离子体包覆散射与 PO 边界（4 篇）：张宝贤/张艳艳/李岳锋/张琼杰。
 
-查新口径：27 篇为 CNKI 定向检索，判读记录见 `docs/创新方向调研.md`。
-结论表述为"已读 27 篇范围内未发现组合场景"，不作绝对空白断言。
+查新口径：36 篇为 CNKI 定向检索，判读记录见 `docs/创新方向调研.md`。
+结论表述为"已读 36 篇范围内未发现组合场景"，不作绝对空白断言。
 国际数据库（IEEE/Elsevier）检索为后续待办。
 
 ### 1.3 本文工作与章节安排
 - 第二章 方法；第三章 验证；第四章 结果与讨论；第五章 结论与展望。
+
+项目全链路见图 1（Mermaid，图源 docs/项目流程图.md）。
+
+```mermaid
+flowchart TB
+    accTitle: EMVision 全链路流程图
+    accDescr: 从 2D FDTD 求解器与解析验证出发，经过鞘套规律、无人机微多普勒与 3D PO，到特征识别、机制验证与工程资产交付的完整链路
+
+    subgraph solver ["⚙️ 求解器与解析验证"]
+        fdtd2d["⚙️ 2D TMz FDTD 求解器"] --> nfff["🔍 NFFF 近远场变换"]
+        nfff --> rcs2d["📊 2D RCS 计算"]
+        mie["🔗 Mie 级数解析验证"] -->|"中位误差 <1 dB"| rcs2d
+        ade_plate["⚙️ Drude ADE 1D 平板"]
+    end
+
+    subgraph sheath ["🔍 鞘套规律与工况"]
+        sweep["🔍 fp/ν 参数扫描"] --> three["💡 三区非单调规律"]
+        case71["🔗 71 km 文献对照"] -->|"几何/等离子体分离"| three
+        tmm["🔧 分层 TMM 修正"] -->|"敏感性区间"| three
+    end
+
+    subgraph target ["🖥️ 目标与回波"]
+        drone["🖥️ 无人机 2D 几何"] --> micro["⚙️ 旋翼微多普勒"]
+        micro --> feats["📊 7 维特征提取"]
+        drone3d["🖥️ 3D 无人机网格"] --> rcs3d["📊 3D PO RCS"]
+    end
+
+    subgraph recog ["🧠 智能识别"]
+        mlp["🧠 纯 NumPy MLP"] --> mc["📊 MC 统计误差棒"]
+        sheath_rec["🔍 透过鞘套识别"] --> dual["💡 双口径结论"]
+        matched["🧪 SNR 匹配对照"] --> cause["💡 有效 SNR 挤压机制"]
+        rcs3d -->|"3D 序列识别"| mc
+    end
+
+    subgraph verify ["🛡️ 验证与特征域"]
+        hrrp["📊 HRRP 距离像"] --> asym["💡 相位相干 vs 包络"]
+        asym --> fusion["🔗 多特征融合"]
+        shell["🛡️ 共形壳全波验证"]
+    end
+
+    subgraph assets ["🗂️ 工程资产"]
+        figs["🗂️ 44 图 / 14 缓存 / 22 测试"]
+        review["🔍 四轮审稿闭环"]
+        ppt["📚 复试 PPT"]
+    end
+
+    rcs2d --> drone
+    rcs2d --> sweep
+    ade_plate --> sweep
+    rcs2d --> shell
+    three --> sheath_rec
+    micro --> matched
+    feats --> mlp
+    dual --> cause
+    cause --> asym
+    mc -.->|"证据支撑"| figs
+    shell -.->|"证据支撑"| figs
+    review --> ppt
+
+    classDef physics_cls fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a5f
+    classDef target_cls fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#3b0764
+    classDef verify_cls fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
+    classDef assets_cls fill:#f3f4f6,stroke:#6b7280,stroke-width:2px,color:#1f2937
+
+    class fdtd2d,nfff,rcs2d,mie,ade_plate,sweep,three,case71,tmm physics_cls
+    class drone,micro,feats,drone3d,rcs3d,mlp,mc,sheath_rec,dual,matched,cause target_cls
+    class hrrp,asym,fusion,shell verify_cls
+    class figs,review,ppt assets_cls
+```
+
+*图 1：EMVision 全链路流程图。六层结构从物理建模推进到工程交付，虚线表示证据支撑关系。*
 
 ## 2 方法
 
@@ -185,7 +258,7 @@ RCS 为 2D TMz 单位长度量（dB·m），与三维整机结果只做定性对
 - 机制归因（fig40，SNR 匹配对照）：鞘套条件与等有效信噪比干净条件
   识别率几乎重合（平均绝对差 0.009），证明退化由有效信噪比挤压决定，
   标量色散不额外破坏特征；
-- 查新：已读 27 篇 CNKI 范围内未见组合场景。
+- 查新：已读 36 篇 CNKI 范围内未见组合场景。
 
 ### 4.6 创新方向 C：时变鞘套 × 微多普勒（fig28-29）
 - fp(t)=fp0·(1+m·sin2πf_mod·t) → T(t)² 时变；τ_c≈1/f_mod（李小平 2025）；
@@ -307,7 +380,9 @@ RCS 为 2D TMz 单位长度量（dB·m），与三维整机结果只做定性对
   （≈λ/5.7），避免质心相位高估镜面回波；平板正入射解析锚点
   σ=4πA²/λ²（test_po3d.py，<1e-6）；
 - 背向 RCS（10 GHz，水平入射、垂直极化）：随偏航 -44.2~-10.7 dBsm，
-  随俯仰 -27.5~-10.7 dBsm，量级符合小型四旋翼 X 波段实测范围；
+  随俯仰 -27.5~-10.7 dBsm，量级符合小型四旋翼 X 波段范围，与文献
+  无人机 RCS 实测/计算一致（黄勇等动态测量统计、王瑶瑶 MoM 计算、
+  田鹤等 X 波段实测序列识别）；
 - 简化披露：旋翼用实心盘近似（正入射会高估镜面），PO 为一阶近似，
   不含多次散射与边缘绕射；
 - 下一步：3D 特征接入识别管道（5.3 等离子体 3D 化、5.4 识别）。
@@ -428,4 +503,4 @@ JSON 缓存（data/ 下 14 个）；fig33/34/35/39/41-44 由对应脚本直接�
 ## 附录 C 文献列表
 
 见 `docs/论文要点与工程借鉴.md`、`docs/论文要点与工程借鉴-微多普勒与识别.md`
-末尾的引用格式与要点（共 27 篇）。
+末尾的引用格式与要点（共 36 篇）。
