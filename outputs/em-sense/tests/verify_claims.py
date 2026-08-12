@@ -231,9 +231,12 @@ def main():
 
     # ---------- 9. 3D 等离子体因子与 RCS 识别 ----------
     rec3d = load_json("drone3d_recognition.json")
-    accs3d = rec3d.get("accuracy", [])
+    accs3d = rec3d.get("accuracy_mean",
+                       rec3d.get("accuracy", []))
     check("3D 识别缓存完整且随 fp 退化",
-          len(accs3d) == 5 and accs3d[0] > accs3d[-1])
+          len(accs3d) == 5 and accs3d[0] > accs3d[-1]
+          and rec3d.get("n_runs") == 6
+          and len(rec3d.get("accuracy_std", [])) == 5)
     check("3D 识别写入报告（4.19）",
           "4.19" in report and "fig44" in report)
     check("3D 识别写入 README", "fig44" in readme)
@@ -255,7 +258,7 @@ def main():
     check("44 图计数出现在 README/技术报告",
           "44 图" in readme or "44 张成果图" in readme)
     check("3D 数字分布：识别率与 RCS",
-          all(x in report for x in ("99.2%", "69.2%", "36.7%",
+          all(x in report for x in ("99.4±0.6", "63.9±2.4", "37.6±4.6",
                                     "-44.2~-10.7", "-27.5~-10.7")))
     check("平板锚点与 |T|^4 写入报告",
           "4πA²/λ²" in report and "|T(f)|⁴" in report)

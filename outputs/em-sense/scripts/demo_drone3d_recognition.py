@@ -49,6 +49,7 @@ FP_LIST = (0.0, 8.0, 9.5, 12.0, 14.0)
 NOISE_DB = 3.0
 N_PER_CLASS = 200
 NOISE_FLOOR_DBSM = -40.0
+N_RUNS = 6
 
 
 def _db(sigma):
@@ -114,21 +115,26 @@ def main():
         print("  %-7s %.1f ~ %.1f" % (name, clean[i].min(),
                                       clean[i].max()))
 
-    accs, shifts = [], []
+    accs, acc_stds, shifts = [], [], []
     cm0 = None
     for fp in FP_LIST:
-        X, y, shift = gen_dataset(clean, fp, N_PER_CLASS, seed=0)
-        Xtr, ytr, Xte, yte = train_test_split(X, y, test_frac=0.2, seed=1)
-        Xtr, Xte, _ = standardize(Xtr, Xte)
-        m = MLP(3, hidden=32, lr=0.08, epochs=150, batch=32,
-                seed=0).fit(Xtr, ytr)
-        a = accuracy(yte, m.predict(Xte))
-        accs.append(a)
+        run_accs = []
+        for r in range(N_RUNS):
+            X, y, shift = gen_dataset(clean, fp, N_PER_CLASS, seed=r)
+            Xtr, ytr, Xte, yte = train_test_split(X, y, test_frac=0.2,
+                                                  seed=r)
+            Xtr, Xte, _ = standardize(Xtr, Xte)
+            m = MLP(3, hidden=32, lr=0.08, epochs=150, batch=32,
+                    seed=r).fit(Xtr, ytr)
+            a = accuracy(yte, m.predict(Xte))
+            run_accs.append(a)
+            if fp == 0.0 and r == 0:
+                cm0 = confusion_matrix(yte, m.predict(Xte), 3)
+        accs.append(float(np.mean(run_accs)))
+        acc_stds.append(float(np.std(run_accs)))
         shifts.append(shift)
-        if fp == 0.0:
-            cm0 = confusion_matrix(yte, m.predict(Xte), 3)
-        print("fp=%5.1f GHz  衰减 %.1f dB -> 识别率 %.1f%%"
-              % (fp, -shift, 100 * a))
+        print("fp=%5.1f GHz  衰减 %.1f dB -> 识别率 %.1f±%.1f%%"
+              % (fp, -shift, 100 * accs[-1], 100 * acc_stds[-1]))
 
     out = dict(fc_hz=FC, nu_hz=NU, thickness_m=THICK, noise_db=NOISE_DB,
                n_per_class=N_PER_CLASS, yaw_deg=list(map(int, YAW)),
@@ -138,11 +144,14 @@ def main():
                fp_ghz=list(FP_LIST),
                roundtrip_atten_db=[-s for s in shifts],
                accuracy=[float(a) for a in accs],
+               accuracy_mean=[float(a) for a in accs],
+               accuracy_std=acc_stds,
+               n_runs=N_RUNS,
                confusion_fp0=cm0.tolist() if cm0 is not None else None,
                noise_floor_dbsm=NOISE_FLOOR_DBSM,
                note="3D RCS 序列(36 点) + |T|^4 等离子体往返因子 + "
-                    "线性功率域固定噪声地板（-40 dBsm），MLP 单次"
-                    "运行；与 2D 方向 A 同口径")
+                    "线性功率域固定噪声地板（-40 dBsm），MLP %d 次重复"
+                    " mean±std；与 2D 方向 A 同口径" % N_RUNS)
     with open(os.path.join(DATADIR, "drone3d_recognition.json"), "w",
               encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
@@ -160,14 +169,16 @@ def main():
     ax.grid(alpha=0.3)
 
     ax = axes[1]
-    ax.plot(FP_LIST, [100 * a for a in accs], "o-", lw=1.6,
-            color="#d62728")
+    ax.errorbar(FP_LIST, [100 * a for a in accs],
+                yerr=[100 * s for s in acc_stds], fmt="o-", lw=1.6,
+                capsize=4, color="#d62728")
     ax.axhline(100.0 / 3, color="k", ls="--", lw=1.0,
                label="随机水平 33%")
     ax.set_xlabel("等离子体频率 fp (GHz)")
     ax.set_ylabel("识别率 (%)")
     ax.set_ylim(0, 105)
-    ax.set_title("(b) 透过 3D 鞘套识别率（|T|⁴ 衰减）")
+    ax.set_title("(b) 透过 3D 鞘套识别率（|T|⁴ 衰减，%d 次重复 mean±std）"
+                 % N_RUNS)
     ax.legend(fontsize=8)
     ax.grid(alpha=0.3)
 
