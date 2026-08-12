@@ -3,7 +3,8 @@
 
 三类目标（四旋翼 / 固定翼 / 球）的 RCS-vs-偏航序列（10 GHz，36 点），
 乘以等离子体往返因子 |T|⁴（fp 扫描），叠加测量噪声后训练 MLP 分类。
-复现 2D 方向 A 的叙事：透过鞘套识别退化来自有效信噪比挤压。
+与 2D 方向 A 的机制一致：透过鞘套识别退化来自有效信噪比挤压
+（本实验为一致性推断，非匹配对照）。
 
 产出：fig44_drone3d_recognition.png + data/drone3d_recognition.json
 """
@@ -46,7 +47,6 @@ YAW = np.arange(0, 360, 10)
 NU = 2.4e9
 THICK = 0.020
 FP_LIST = (0.0, 8.0, 9.5, 12.0, 14.0)
-NOISE_DB = 3.0
 N_PER_CLASS = 200
 NOISE_FLOOR_DBSM = -40.0
 N_RUNS = 6
@@ -136,22 +136,27 @@ def main():
         print("fp=%5.1f GHz  衰减 %.1f dB -> 识别率 %.1f±%.1f%%"
               % (fp, -shift, 100 * accs[-1], 100 * acc_stds[-1]))
 
-    out = dict(fc_hz=FC, nu_hz=NU, thickness_m=THICK, noise_db=NOISE_DB,
+    ci95 = [[float(m - 1.96 * s / np.sqrt(N_RUNS)),
+             float(m + 1.96 * s / np.sqrt(N_RUNS))]
+            for m, s in zip(accs, acc_stds)]
+    out = dict(fc_hz=FC, nu_hz=NU, thickness_m=THICK,
                n_per_class=N_PER_CLASS, yaw_deg=list(map(int, YAW)),
                clean_sequences_db={n: clean[i].tolist()
                                    for i, n in enumerate(
                                        ("quad", "wing", "sphere"))},
                fp_ghz=list(FP_LIST),
                roundtrip_atten_db=[-s for s in shifts],
-               accuracy=[float(a) for a in accs],
                accuracy_mean=[float(a) for a in accs],
                accuracy_std=acc_stds,
+               accuracy_ci95=ci95,
+               ci_method="normal_approx (1.96·std/sqrt(n)，n=6)",
                n_runs=N_RUNS,
                confusion_fp0=cm0.tolist() if cm0 is not None else None,
                noise_floor_dbsm=NOISE_FLOOR_DBSM,
-               note="3D RCS 序列(36 点) + |T|^4 等离子体往返因子 + "
-                    "线性功率域固定噪声地板（-40 dBsm），MLP %d 次重复"
-                    " mean±std；与 2D 方向 A 同口径" % N_RUNS)
+               note="3D RCS 序列(36 点) + |T|^4 等离子体往返因子（与 2D "
+                    "方向 A 的因子口径一致）；噪声协议为固定 -40 dBsm 地板"
+                    "（与 2D 的标称 SNR 协议不同）；MLP %d 次重复 mean±std"
+                    "；机制结论为一致性推断，非匹配对照" % N_RUNS)
     with open(os.path.join(DATADIR, "drone3d_recognition.json"), "w",
               encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
@@ -190,7 +195,7 @@ def main():
         for j in range(3):
             ax.text(j, i, "%d" % cm0[i, j], ha="center", va="center")
     ax.set_xlabel("预测"); ax.set_ylabel("真实")
-    ax.set_title("(c) 无鞘套混淆矩阵（测试集 %d 样本）"
+    ax.set_title("(c) 无鞘套混淆矩阵（seed=0 运行，测试集 %d 样本）"
                  % int(N_PER_CLASS * 3 * 0.2))
     fig.suptitle("3D RCS 序列识别：等离子体衰减 vs 目标类型（10 GHz）",
                  y=1.03)

@@ -10,7 +10,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
 
-from demo_drone3d_recognition import NOISE_FLOOR_DBSM, gen_dataset
+from demo_drone3d_recognition import (
+    N_RUNS, NOISE_FLOOR_DBSM, gen_dataset,
+)
 from src.recognition import MLP, accuracy
 from src.recognition_data import standardize, train_test_split
 
@@ -37,6 +39,20 @@ def test_pipeline_recognizes_clean_sequences():
         accs.append(accuracy(yte, m.predict(Xte)))
     assert accs[0] > 0.85, accs[0]
     assert accs[1] < accs[0], accs
+
+
+def test_mc_seed_reproducible():
+    """同一种子生成完全一致的数据（MC 可复现契约）。"""
+    clean = np.array([np.full(36, -20.0), np.full(36, -10.0),
+                      np.full(36, -15.0)])
+    X1, y1, _ = gen_dataset(clean, 8.0, 30, seed=3)
+    X2, y2, _ = gen_dataset(clean, 8.0, 30, seed=3)
+    assert np.array_equal(X1, X2) and np.array_equal(y1, y2)
+
+
+def test_mc_run_count():
+    """MC 重复次数应 ≥3（当前 6）。"""
+    assert N_RUNS >= 3
 
 
 if __name__ == "__main__":

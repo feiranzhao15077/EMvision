@@ -293,7 +293,7 @@
 em-sense/
 ├── README.md
 ├── requirements.txt          # numpy + matplotlib（纯本地可跑，无 SciPy 依赖）
-├── data/                     # 参数扫描/统计/识别数据（json/npz，11 个缓存）
+├── data/                     # 参数扫描/统计/识别数据（json/npz，14 个缓存）
 ├── src/
 │   ├── constants.py          # 物理常数
 │   ├── bessel.py             # 纯 NumPy 贝塞尔函数（Miller 递推 + 积分表示）
@@ -352,9 +352,9 @@ python tests/test_drone.py
 python tests/test_sweep.py
 python tests/test_micro_doppler.py
 python tests/test_recognition.py
-# 其余测试见 tests/ 目录（共 20 个，含 mie3d/po3d）
+# 其余测试见 tests/ 目录（共 22 个，含 3D/识别测试）
 
-# 生成成果图（23 个脚本，见技术报告附录 B）
+# 生成成果图（26 个脚本，见技术报告附录 B）
 python scripts/demo_1d.py
 python scripts/demo_2d_rcs.py
 python scripts/demo_dielectric.py
@@ -416,7 +416,7 @@ python scripts/demo_dielectric.py
 - **有机制结论**：透过鞘套识别退化由有效信噪比挤压决定（SNR 匹配
   对照平均绝对差 0.009）；HRRP（相位相干）对色散敏感、微多普勒
   （包络）稳健 → 多特征融合与可靠性加权是自然方向。
-- **可展示**：40 张成果图 + 代码仓库 + 验证数据缓存 + 技术报告骨架。
+- **可展示**：44 张成果图 + 代码仓库 + 验证数据缓存 + 技术报告骨架。
 
 ## 下一步路线
 
@@ -439,7 +439,8 @@ python scripts/demo_dielectric.py
 16. ✅ 3D 高频散射可行性原型：PEC 球 PO 面片 vs Mie（误差 1~2%，
     光学定理 1e-16），3D 路线成立（fig41）。
 17. ✅ 阶段 5.1-5.4：3D 无人机网格 + PO RCS + 等离子体因子 +
-    RCS 序列识别（fig42-44，退化复现 2D 有效 SNR 机制）。
+    RCS 序列识别（fig42-44，退化模式与 2D 有效 SNR 机制一致，
+    一致性推断）。
 18. 🔲 成果整理：技术报告全文（绪论/方法/结果）+ 复试 PPT（10 分钟版）。
 
 文献支撑见 `docs/论文要点与工程借鉴.md`（等离子体）与

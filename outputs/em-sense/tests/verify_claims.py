@@ -236,7 +236,8 @@ def main():
     check("3D 识别缓存完整且随 fp 退化",
           len(accs3d) == 5 and accs3d[0] > accs3d[-1]
           and rec3d.get("n_runs") == 6
-          and len(rec3d.get("accuracy_std", [])) == 5)
+          and len(rec3d.get("accuracy_std", [])) == 5
+          and len(rec3d.get("accuracy_ci95", [])) == 5)
     check("3D 识别写入报告（4.19）",
           "4.19" in report and "fig44" in report)
     check("3D 识别写入 README", "fig44" in readme)
@@ -248,7 +249,8 @@ def main():
     stale_counts = ["40 图", "41 图", "43 图", "45 图", "41 张成果图",
                     "43 张成果图", "20 个测试全绿", "21 个测试全绿",
                     "20 个单元测试", "21 个单元测试", "23 个 demo",
-                    "24 个 demo", "25 个 demo", "53 题"]
+                    "24 个 demo", "25 个 demo", "53 题", "11 个缓存",
+                    "40 张成果图", "23 个脚本", "共 20 个"]
     for name, txt in cur_docs.items():
         for needle in stale_counts:
             if needle in txt:
@@ -257,6 +259,11 @@ def main():
     check("陈旧计数清零（聚合）", True, "")
     check("44 图计数出现在 README/技术报告",
           "44 图" in readme or "44 张成果图" in readme)
+    ppt_build = doc_text(os.path.join(ROOT, "output", "build_ppt.py"))
+    check("build_ppt 无旧计数",
+          all(x not in ppt_build for x in
+              ("18 个测试", "40 张成果图", "11 个 JSON", "11 个缓存",
+               "53 题", "两轮审稿")))
     check("3D 数字分布：识别率与 RCS",
           all(x in report for x in ("99.4±0.6", "63.9±2.4", "37.6±4.6",
                                     "-44.2~-10.7", "-27.5~-10.7")))

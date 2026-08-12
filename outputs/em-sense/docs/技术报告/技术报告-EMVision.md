@@ -331,7 +331,8 @@ RCS 为 2D TMz 单位长度量（dB·m），与三维整机结果只做定性对
   一致性推断，非匹配对照）；均匀标量衰减本身不改变序列形状，
   只有叠加固定噪声地板后才产生退化（模型修正过程已记录在进度记录）；
 - 简化披露：PO 一阶、旋翼实心盘、均匀层平板近似；识别率为 6 次重复
-  mean±std（数据/划分/模型种子逐次变化）。
+  mean±std（数据/划分/模型种子逐次变化），95% CI 按正态近似
+  （n=6，见 drone3d_recognition.json 的 ci_method 字段）。
 
 ## 5 结论与展望
 
@@ -391,7 +392,7 @@ python tests/test_recognition.py
 # 其余见 tests/ 目录
 ```
 
-成果图（23 个脚本）：
+成果图（26 个脚本）：
 ```bash
 python scripts/demo_1d.py
 python scripts/demo_2d_rcs.py
@@ -422,7 +423,7 @@ python scripts/demo_drone3d_recognition.py
 ```
 
 可复现性说明：识别链路（数据/划分/模型）全部固定种子；关键数字均有
-JSON 缓存（data/ 下 11 个）；fig33/34/35/39 由对应脚本直接再生。
+JSON 缓存（data/ 下 14 个）；fig33/34/35/39/41-44 由对应脚本直接再生。
 
 ## 附录 C 文献列表
 
