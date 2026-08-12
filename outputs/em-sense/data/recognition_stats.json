@@ -69,6 +69,7 @@
       "fusion": 120
     }
   },
+  "ci_method": "normal_approx (1.96·std/√n，n=6~8，未做正态性检查)",
   "ci95": {
     "blade": {
       "softmax": [

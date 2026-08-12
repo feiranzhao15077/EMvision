@@ -76,42 +76,56 @@ def main():
           % (ds * 1e3, int(SHELL_M / ds), nsteps))
 
     rcs = {}
-    rcs["bare"] = mono_db(simulate_cylinder_rcs(
-        radius=model.max_radius, f_peak=F, freqs=(F,),
-        cells_per_lambda=CPL, nsteps=nsteps,
-        target_geometry=model, target_yaw=0.0, pec=True))
-    rcs["opaque"] = mono_db(simulate_cylinder_rcs(
-        radius=InflatedDrone(model, SHELL_M).max_radius, f_peak=F,
-        freqs=(F,), cells_per_lambda=CPL, nsteps=nsteps,
-        target_geometry=InflatedDrone(model, SHELL_M), target_yaw=0.0,
-        pec=True))
-    for fp in FP_LIST:
-        if fp == 0.0:
-            rcs[fp] = rcs["bare"]
-            continue
-        rcs[fp] = mono_db(simulate_cylinder_rcs(
+    cache_path = os.path.join(DATADIR, "drone_plasma_shell.json")
+    use_cache = False
+    if os.path.exists(cache_path):
+        with open(cache_path, encoding="utf-8") as fh:
+            cached = json.load(fh)
+        if all(str(k) in cached["shell_rcs_db"] for k in FP_LIST if k > 0):
+            rcs["bare"] = cached["bare_db"]
+            rcs["opaque"] = cached["opaque_pec_db"]
+            for k in FP_LIST:
+                rcs[k] = cached["shell_rcs_db"][str(k)]
+            use_cache = True
+            print("使用缓存 FDTD 结果（裸机 %.2f, 不透明壳 %.2f）"
+                  % (rcs["bare"], rcs["opaque"]))
+    if not use_cache:
+        rcs["bare"] = mono_db(simulate_cylinder_rcs(
             radius=model.max_radius, f_peak=F, freqs=(F,),
             cells_per_lambda=CPL, nsteps=nsteps,
-            target_geometry=model, target_yaw=0.0, pec=False,
-            plasma_omega_p=2.0 * np.pi * fp * 1e9,
-            plasma_nu=2.0 * np.pi * NU,
-            plasma_shell_cells=int(SHELL_M / ds)))
-        print("fp=%4.1f GHz -> RCS %.2f dB·m" % (fp, rcs[fp]))
-    print("裸机 %.2f, 不透明壳(PEC外边界) %.2f"
-          % (rcs["bare"], rcs["opaque"]))
-
-    with open(os.path.join(DATADIR, "drone_plasma_shell.json"), "w",
-              encoding="utf-8") as fh:
-        json.dump(dict(f_hz=F, nu_hz=NU, shell_m=SHELL_M,
-                       cells_per_lambda=CPL, nsteps=nsteps,
-                       bare_db=rcs["bare"], opaque_pec_db=rcs["opaque"],
-                       shell_rcs_db={str(k): v for k, v in rcs.items()
-                                     if k not in ("bare", "opaque")}),
-                  fh, ensure_ascii=False, indent=2)
-    print("已缓存 data/drone_plasma_shell.json")
+            target_geometry=model, target_yaw=0.0, pec=True))
+        rcs["opaque"] = mono_db(simulate_cylinder_rcs(
+            radius=InflatedDrone(model, SHELL_M).max_radius, f_peak=F,
+            freqs=(F,), cells_per_lambda=CPL, nsteps=nsteps,
+            target_geometry=InflatedDrone(model, SHELL_M), target_yaw=0.0,
+            pec=True))
+        for fp in FP_LIST:
+            if fp == 0.0:
+                rcs[fp] = rcs["bare"]
+                continue
+            rcs[fp] = mono_db(simulate_cylinder_rcs(
+                radius=model.max_radius, f_peak=F, freqs=(F,),
+                cells_per_lambda=CPL, nsteps=nsteps,
+                target_geometry=model, target_yaw=0.0, pec=False,
+                plasma_omega_p=2.0 * np.pi * fp * 1e9,
+                plasma_nu=2.0 * np.pi * NU,
+                plasma_shell_cells=int(SHELL_M / ds)))
+            print("fp=%4.1f GHz -> RCS %.2f dB·m" % (fp, rcs[fp]))
+        print("裸机 %.2f, 不透明壳(PEC外边界) %.2f"
+              % (rcs["bare"], rcs["opaque"]))
+        with open(cache_path, "w", encoding="utf-8") as fh:
+            json.dump(dict(f_hz=F, nu_hz=NU, shell_m=SHELL_M,
+                           cells_per_lambda=CPL, nsteps=nsteps,
+                           bare_db=rcs["bare"],
+                           opaque_pec_db=rcs["opaque"],
+                           shell_rcs_db={str(k): v
+                                         for k, v in rcs.items()
+                                         if k not in ("bare", "opaque")}),
+                      fh, ensure_ascii=False, indent=2)
+        print("已缓存 data/drone_plasma_shell.json")
 
     fps = [f for f in FP_LIST if f > 0]
-    an_ref = [rcs["bare"] + round_trip_atten_db(F, fp * 1e9, NU / 1e9,
+    an_ref = [rcs["bare"] + round_trip_atten_db(F, fp * 1e9, NU,
                                                 SHELL_M) for fp in fps]
 
     fig, ax = plt.subplots(figsize=(8.0, 5.0))

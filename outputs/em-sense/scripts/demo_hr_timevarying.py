@@ -94,14 +94,18 @@ def fig33():
                              fp_per_freq=None if fm == 0 else _fp_sweep(fm))
         m = profile_metrics(r, p)
         pslr.append(m["pslr_db"])
-        loss.append(clean_peak - m["peak_db"])
+        # 主峰衰减：在目标距离 10 m±0.5 m 窗口内取峰值，避免鬼影峰
+        # 成为全局最大后把"主峰衰减"度量成假目标增强（复审 n2）。
+        win = np.abs(r - TARGET[0][0]) <= 0.5
+        peak_win = 20.0 * np.log10(np.abs(p[win]).max() + 1e-30)
+        loss.append(clean_peak - peak_win)
     ax.plot(F_MODS, pslr, "o-", lw=1.4, color="#2ca02c",
             label="PSLR（假目标强度）")
     ax.plot(F_MODS, loss, "s-", lw=1.4, color="#d62728",
-            label="主峰衰减 (dB)")
+            label="目标邻域峰值变化 (dB，负=假目标增强)")
     ax.set_xlabel("波动频率 f_mod (Hz)")
     ax.set_ylabel("dB")
-    ax.set_title("(b) 假目标与衰减随波动频率")
+    ax.set_title("(b) 假目标与目标邻域峰值随波动频率")
     ax.legend(fontsize=8)
     ax.grid(alpha=0.3)
 
@@ -149,6 +153,10 @@ def fig33():
             f_mods=list(F_MODS),
             pslr_db=pslr, main_lobe_loss_db=loss,
             acc_hrrp_peak_count=acc_hrrp, acc_md_mlp=acc_md,
+            main_lobe_note="main_lobe_loss_db 为目标距离 10 m±0.5 m 窗口"
+                           "内最强峰相对静态主瓣的变化；f_mod≥1 kHz 时为"
+                           "负，表示时变鞘套在目标邻域产生强于静态主瓣的"
+                           "假目标（再聚焦），属真实物理而非指标错误",
             note="fig33(c) 为方向性对比（HRRP 峰值计数 SNR=30 dB，"
                  "微多普勒 MLP SNR=10 dB，任务不同）；匹配对比见 fig35"),
             fh, ensure_ascii=False, indent=2)

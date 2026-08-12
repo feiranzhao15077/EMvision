@@ -147,6 +147,7 @@ def main():
             meta=dict(n_runs=dict(blade=n_blade, sheath=n_sheath,
                                   fusion=n_fusion),
                       n_per_class=dict(blade=250, sheath=250, fusion=120)),
+            ci_method="normal_approx (1.96·std/√n，n=6~8，未做正态性检查)",
             ci95=ci,
             fusion_paired_diff=paired), fh, ensure_ascii=False, indent=2)
 
