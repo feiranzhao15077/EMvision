@@ -18,7 +18,7 @@
 
 import numpy as np
 
-from .constants import C0
+from .constants import C0, ETA0
 from .fdtd_plasma import plasma_eps_r, slab_t_r
 from .micro_doppler import quadrotor_echo, rotor_echo
 
@@ -78,3 +78,27 @@ def apply_time_varying_sheath(s, t, carrier_hz, fp0, nu, thickness,
 def coherence_time(f_mod):
     """信道相干时间 [s] ≈ 1/f_mod（参照李小平 2025：与激励频率成反比）。"""
     return 1.0 / f_mod
+
+
+def layered_transmission(f, fp_profile, nu, thickness, half_space=1.0):
+    """分层等离子体平板的正入射透射复系数 T（ABCD 转移矩阵）。
+
+    fp_profile : array_like，各层等离子体频率 [Hz]（从内到外排列）；
+    thickness  : 每层厚度 [m]（等厚分层）；
+    返回复透射系数（约定与 slab_t_r 一致，单层时完全重合）。
+    """
+    fp_profile = np.asarray(fp_profile, dtype=float)
+    omega = 2.0 * np.pi * f
+    k0 = omega / C0
+    M = np.eye(2, dtype=complex)
+    for fp in fp_profile:
+        er = plasma_eps_r(omega, 2.0 * np.pi * fp, 2.0 * np.pi * nu)
+        n = np.sqrt(er)
+        eta = ETA0 / n
+        kd = k0 * n * thickness
+        c, s = np.cos(kd), np.sin(kd)
+        Mj = np.array([[c, -1j * eta * s], [-1j / eta * s, c]])
+        M = M @ Mj
+    eta0 = ETA0 / half_space
+    return 2.0 * eta0 / (M[0, 0] * eta0 + M[0, 1]
+                         + M[1, 0] * eta0 ** 2 + M[1, 1] * eta0)

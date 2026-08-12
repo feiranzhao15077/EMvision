@@ -154,6 +154,15 @@ Drude 等离子体鞘套建模、无人机目标几何建模与旋翼微多普�
 - 融合（6 次）：无鞘套 76.7±3.3%（互补收益显著）；鞘套下 48.6±5.4%
   ≈ 微多普勒 48.4±3.4%——收益被抹平，需要可靠性加权融合。
 
+### 4.13 网格分辨率研究（fig37）
+- PEC/等离子体圆柱 RCS 误差 vs cells/λ（3 频点平均，边距按波长缩放）；
+- 误差平台 0.4~0.9 dB，阶梯近似非单调（需共形边界）。
+
+### 4.14 分层鞘套模型（fig38）
+- ABCD 转移矩阵 TMM（单层与 Airy 一致）；NASA RAMC 形态剖面；
+- 均匀峰值高估衰减 3-4 倍（6 GHz：42.8 vs 11.3 dB）；
+  均匀 RMS ≈ 分层（11.1 vs 11.3 dB）——修正此前保守假设。
+
 ## 5 结论与展望
 
 - 结论：完整链路可行；鞘套对可探测性"双刃剑"；可解释特征 + 浅层网络
@@ -186,6 +195,8 @@ Drude 等离子体鞘套建模、无人机目标几何建模与旋翼微多普�
 | fig34 | FDTD 共形壳包覆无人机 | demo_drone_plasma.py |
 | fig35 | 多特征融合对比 | demo_fusion.py |
 | fig36 | Monte-Carlo 统计误差棒 | demo_statistics.py |
+| fig37 | 网格分辨率研究 | demo_convergence.py |
+| fig38 | 分层鞘套 TMM | demo_layered_sheath.py |
 
 ## 附录 B 复现说明
 
@@ -218,6 +229,8 @@ python scripts/demo_hr_timevarying.py
 python scripts/demo_drone_plasma.py
 python scripts/demo_fusion.py
 python scripts/demo_statistics.py
+python scripts/demo_convergence.py
+python scripts/demo_layered_sheath.py
 ```
 
 ## 附录 C 文献列表
