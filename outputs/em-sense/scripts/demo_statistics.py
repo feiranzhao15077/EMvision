@@ -6,6 +6,7 @@
   2. 透过鞘套识别：MLP 识别率 vs fp（6 次重复）；
   3. 融合实验：微多普勒 / HRRP / 拼接融合（6 次重复，无鞘套 vs 鞘套）。
 输出：fig36_statistics_errorbars.png + data/recognition_stats.json
+2026-08-12 修订：补充 95% 置信区间与融合通道配对差异（保留旧字段兼容）。
 """
 
 import json
@@ -42,6 +43,12 @@ def _mean_std(vals):
     return float(np.mean(vals)), float(np.std(vals))
 
 
+def _ci95(mean, std, n):
+    """均值 95% 置信区间（正态近似）：mean ± 1.96·std/√n。"""
+    return [float(mean - 1.96 * std / np.sqrt(n)),
+            float(mean + 1.96 * std / np.sqrt(n))]
+
+
 def stats_blade_classification(n_runs=8, n=250):
     acc_sm, acc_mlp = [], []
     for r in range(n_runs):
@@ -75,6 +82,7 @@ def stats_sheath_vs_fp(fps=(0.0, 8.0, 9.5, 12.0), n_runs=6, n=250):
 
 def stats_fusion(n_runs=6, n=120):
     out = {}
+    paired = {}
     for tag, fp in (("clean", 0.0), ("sheath", 9.5)):
         md, hr, fu = [], [], []
         for r in range(n_runs):
@@ -84,15 +92,23 @@ def stats_fusion(n_runs=6, n=120):
             fu.append(_eval(X_fus, y, seed=r))
         out[tag] = dict(md=_mean_std(md), hrrp=_mean_std(hr),
                         fus=_mean_std(fu))
-    return out
+        paired[tag] = dict(
+            fus_minus_md=_mean_std(np.array(fu) - np.array(md)),
+            fus_minus_hrrp=_mean_std(np.array(fu) - np.array(hr)))
+    return out, paired
 
 
 def main():
     t0 = time.perf_counter()
     print("== 1/3 叶片数分类（8 次重复）==")
     (sm_m, sm_s), (mlp_m, mlp_s) = stats_blade_classification()
-    print("Softmax %.1f±%.1f%% | MLP %.1f±%.1f%%"
-          % (100 * sm_m, 100 * sm_s, 100 * mlp_m, 100 * mlp_s))
+    print("Softmax %.1f±%.1f%% (95%%CI %.1f~%.1f) | "
+          "MLP %.1f±%.1f%% (95%%CI %.1f~%.1f)"
+          % (100 * sm_m, 100 * sm_s,
+             100 * _ci95(sm_m, sm_s, 8)[0], 100 * _ci95(sm_m, sm_s, 8)[1],
+             100 * mlp_m, 100 * mlp_s,
+             100 * _ci95(mlp_m, mlp_s, 8)[0],
+             100 * _ci95(mlp_m, mlp_s, 8)[1]))
 
     print("== 2/3 透过鞘套识别（6 次重复）==")
     sheath = stats_sheath_vs_fp()
@@ -100,20 +116,39 @@ def main():
         print("fp=%4.1f GHz -> %.1f±%.1f%%" % (fp, 100 * m, 100 * s))
 
     print("== 3/3 融合实验（6 次重复）==")
-    fusion = stats_fusion()
+    fusion, paired = stats_fusion()
     for tag in ("clean", "sheath"):
         d = fusion[tag]
         print("%s: 微多普勒 %.1f±%.1f | HRRP %.1f±%.1f | 融合 %.1f±%.1f"
               % (tag, 100 * d["md"][0], 100 * d["md"][1],
                  100 * d["hrrp"][0], 100 * d["hrrp"][1],
                  100 * d["fus"][0], 100 * d["fus"][1]))
+        p = paired[tag]
+        print("  %s 配对差 融合-微多普勒 %.1f±%.1f（n=%d）"
+              % (tag, 100 * p["fus_minus_md"][0],
+                 100 * p["fus_minus_md"][1], 6))
+
+    n_blade, n_sheath, n_fusion = 8, 6, 6
+    ci = dict(
+        blade=dict(softmax=_ci95(sm_m, sm_s, n_blade),
+                   mlp=_ci95(mlp_m, mlp_s, n_blade)),
+        sheath={str(k): _ci95(*v, n_sheath)
+                for k, v in sheath.items()},
+        fusion={tag: {k: _ci95(*v, n_fusion)
+                      for k, v in fusion[tag].items()}
+                for tag in ("clean", "sheath")})
 
     with open(os.path.join(DATADIR, "recognition_stats.json"), "w",
               encoding="utf-8") as fh:
         json.dump(dict(blade=dict(
             softmax=[sm_m, sm_s], mlp=[mlp_m, mlp_s]),
             sheath={str(k): list(v) for k, v in sheath.items()},
-            fusion=fusion), fh, ensure_ascii=False, indent=2)
+            fusion=fusion,
+            meta=dict(n_runs=dict(blade=n_blade, sheath=n_sheath,
+                                  fusion=n_fusion),
+                      n_per_class=dict(blade=250, sheath=250, fusion=120)),
+            ci95=ci,
+            fusion_paired_diff=paired), fh, ensure_ascii=False, indent=2)
 
     # fig36：误差棒图
     fig, axes = plt.subplots(1, 3, figsize=(15.5, 4.5))

@@ -9,10 +9,12 @@
     (a) f_mod=0 vs 5 kHz 的 HRRP 对比（鬼影峰）
     (b) PSLR 与主峰衰减 vs 波动频率
     (c) HRRP 识别率（峰值计数） vs 微多普勒识别率（MLP）——特征对比
+  data/hr_timevarying_results.json   PSLR/衰减/识别率序列缓存
 """
 
 import os
 import sys
+import json
 
 import numpy as np
 import matplotlib
@@ -34,7 +36,9 @@ plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "SimSun"]
 plt.rcParams["axes.unicode_minus"] = False
 
 FIGDIR = os.path.join(ROOT, "figures")
+DATADIR = os.path.join(ROOT, "data")
 os.makedirs(FIGDIR, exist_ok=True)
+os.makedirs(DATADIR, exist_ok=True)
 
 FC = 10e9
 BW = 2e9
@@ -85,7 +89,7 @@ def fig33():
     clean_peak = m0["peak_db"]
     for fm in F_MODS:
         r, p = range_profile(TARGET, FC, BW, n_freq=N_FREQ,
-                             fp=FP0 if fm == 0 else None,
+                             fp=FP0,
                              nu=NU, thickness=THICK,
                              fp_per_freq=None if fm == 0 else _fp_sweep(fm))
         m = profile_metrics(r, p)
@@ -125,7 +129,7 @@ def fig33():
     ax.set_xlabel("波动频率 f_mod (Hz，对数)")
     ax.set_ylabel("识别率 (%)")
     ax.set_ylim(30, 105)
-    ax.set_title("(c) 时变鞘套下两类特征识别率对比")
+    ax.set_title("(c) 两类特征识别率（任务/SNR 不同，方向性对比）")
     ax.legend(fontsize=8)
     ax.grid(alpha=0.3, which="both")
 
@@ -136,6 +140,19 @@ def fig33():
                 dpi=150, bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig33_hrrp_timevarying.png")
+
+    with open(os.path.join(DATADIR, "hr_timevarying_results.json"), "w",
+              encoding="utf-8") as fh:
+        json.dump(dict(
+            fc_hz=FC, bandwidth_hz=BW, nu_hz=NU, thickness_m=THICK,
+            fp0_hz=FP0, mod_depth=MOD, cpi_s=CPI, n_freq=N_FREQ,
+            f_mods=list(F_MODS),
+            pslr_db=pslr, main_lobe_loss_db=loss,
+            acc_hrrp_peak_count=acc_hrrp, acc_md_mlp=acc_md,
+            note="fig33(c) 为方向性对比（HRRP 峰值计数 SNR=30 dB，"
+                 "微多普勒 MLP SNR=10 dB，任务不同）；匹配对比见 fig35"),
+            fh, ensure_ascii=False, indent=2)
+    print("已缓存 data/hr_timevarying_results.json")
 
 
 def _gen_hrrp_fmod_set(n_per_class, f_mod, seed=0, snr_db=30.0):

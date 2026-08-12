@@ -8,10 +8,12 @@
   3. 叠加解析"平板在前 T²"参考曲线，诚实展示共形壳与平板近似的差异。
 
 产出：fig34_drone_plasma_shell.png
+       data/drone_plasma_shell.json（RCS 序列缓存）
 """
 
 import os
 import sys
+import json
 
 import numpy as np
 import matplotlib
@@ -31,7 +33,9 @@ plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "SimSun"]
 plt.rcParams["axes.unicode_minus"] = False
 
 FIGDIR = os.path.join(ROOT, "figures")
+DATADIR = os.path.join(ROOT, "data")
 os.makedirs(FIGDIR, exist_ok=True)
+os.makedirs(DATADIR, exist_ok=True)
 
 F = 6.0e9
 CPL = 35
@@ -89,11 +93,22 @@ def main():
             radius=model.max_radius, f_peak=F, freqs=(F,),
             cells_per_lambda=CPL, nsteps=nsteps,
             target_geometry=model, target_yaw=0.0, pec=False,
-            plasma_omega_p=2.0 * np.pi * fp * 1e9, plasma_nu=NU,
+            plasma_omega_p=2.0 * np.pi * fp * 1e9,
+            plasma_nu=2.0 * np.pi * NU,
             plasma_shell_cells=int(SHELL_M / ds)))
         print("fp=%4.1f GHz -> RCS %.2f dB·m" % (fp, rcs[fp]))
     print("裸机 %.2f, 不透明壳(PEC外边界) %.2f"
           % (rcs["bare"], rcs["opaque"]))
+
+    with open(os.path.join(DATADIR, "drone_plasma_shell.json"), "w",
+              encoding="utf-8") as fh:
+        json.dump(dict(f_hz=F, nu_hz=NU, shell_m=SHELL_M,
+                       cells_per_lambda=CPL, nsteps=nsteps,
+                       bare_db=rcs["bare"], opaque_pec_db=rcs["opaque"],
+                       shell_rcs_db={str(k): v for k, v in rcs.items()
+                                     if k not in ("bare", "opaque")}),
+                  fh, ensure_ascii=False, indent=2)
+    print("已缓存 data/drone_plasma_shell.json")
 
     fps = [f for f in FP_LIST if f > 0]
     an_ref = [rcs["bare"] + round_trip_atten_db(F, fp * 1e9, NU / 1e9,

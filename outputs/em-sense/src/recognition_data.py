@@ -53,7 +53,7 @@ def _spectral_entropy(x):
 
 
 def extract_features(s, fs=FS):
-    """从一段基带回波提取 6 维特征向量。"""
+    """从一段基带回波提取 7 维特征向量。"""
     env = np.abs(s)
     X, _ = _pos_spectrum(s, 1.0)
     pw = np.abs(X) ** 2
@@ -68,12 +68,19 @@ def extract_features(s, fs=FS):
     ])
 
 
-def add_noise(s, snr_db):
-    """叠加高斯白噪声（复信号），使回波 SNR = snr_db dB。"""
+def add_noise(s, snr_db, rng=None):
+    """叠加高斯白噪声（复信号），使回波 SNR = snr_db dB。
+
+    rng 传入 numpy Generator 时使用该生成器（推荐），None 时创建默认生成器，
+    避免依赖未设种子的全局 np.random 状态。
+    """
+    if rng is None:
+        rng = np.random.default_rng()
     sig_pow = np.mean(np.abs(s) ** 2)
     noise_pow = sig_pow / (10.0 ** (snr_db / 10.0))
     sigma = np.sqrt(noise_pow / 2.0)
-    return s + sigma * (np.random.randn(len(s)) + 1j * np.random.randn(len(s)))
+    return s + sigma * (rng.standard_normal(len(s))
+                        + 1j * rng.standard_normal(len(s)))
 
 
 def generate_dataset(n_per_class, n_blades_list=(2, 3, 4), seed=0,
@@ -101,7 +108,7 @@ def generate_dataset(n_per_class, n_blades_list=(2, 3, 4), seed=0,
             snr = float(rng.uniform(*snr_db_range))
             s = rotor_echo(t, r0, blade_len, nb, f_rot, beta, alpha,
                            0.0, fc, amp=1.0, phase0_deg=phase0)
-            s = add_noise(s, snr)
+            s = add_noise(s, snr, rng=rng)
             row = ci * n_per_class + i
             X[row] = extract_features(s, fs)
             y[row] = ci            # 类别索引 0/1/2

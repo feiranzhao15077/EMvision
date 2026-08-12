@@ -31,6 +31,8 @@ def range_profile(scatterers, fc=10e9, bandwidth=2e9, n_freq=1024,
     H = np.zeros(n_freq, dtype=complex)
     for r, a in scatterers:
         H += a * np.exp(-1j * 4.0 * np.pi * freqs * r / C0)
+    if fp_per_freq is not None and fp is None:
+        raise ValueError("fp_per_freq 需要同时提供 fp（非 None）")
     if fp is not None:
         if fp_per_freq is not None:
             if len(fp_per_freq) != n_freq:

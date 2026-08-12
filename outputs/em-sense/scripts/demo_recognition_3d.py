@@ -6,11 +6,13 @@
 衰减等值线（有效信噪比挤压）"。
 
 产出：fig32_recognition_surface.png + data/recognition_surface.npz
+      data/recognition_surface_meta.json（失效定义与训练口径）
 """
 
 import os
 import sys
 import time
+import json
 
 import numpy as np
 import matplotlib
@@ -128,20 +130,35 @@ def main():
         ax.set_yticklabels(["%.1f" % v for v in NU_GRID])
         ax.set_title("SNR=%2.0f dB（底部：衰减等值线 10/20/30/40 dB）" % snr)
         ax.view_init(elev=24, azim=-130)
-    fig.suptitle("微多普勒叶片数识别率曲面：fp×ν×SNR（底部投影为鞘套往返衰减）",
-                 y=1.02)
+    fig.suptitle("微多普勒叶片数识别率曲面：fp×ν×SNR"
+                 "（失效=识别率<50%，单次 seed=0，每格 450 样本）", y=1.02)
     fig.savefig(os.path.join(FIGDIR, "fig32_recognition_surface.png"),
                 dpi=150, bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig32_recognition_surface.png")
     print("总耗时 %.0f s" % (time.perf_counter() - t0))
 
+    with open(os.path.join(DATADIR, "recognition_surface_meta.json"), "w",
+              encoding="utf-8") as fh:
+        json.dump(dict(fail_definition="acc < 0.5",
+                       n_per_class=int(N_PER_CLASS),
+                       n_train=int(N_PER_CLASS * 3 * 0.8),
+                       n_test=int(N_PER_CLASS * 3 * 0.2),
+                       seed_data=0, seed_split=1, seed_model=0,
+                       mlp=dict(hidden=32, lr=0.08, epochs=150, batch=32),
+                       fc_hz=FC, thickness_m=THICK,
+                       fp_ghz=list(map(float, FP_GRID)),
+                       nu_ghz=list(map(float, NU_GRID)),
+                       snr_db=list(map(float, SNR_GRID))),
+                  fh, ensure_ascii=False, indent=2)
+    print("已缓存 data/recognition_surface_meta.json")
+
     # 量化：失效边界与衰减的关系
     for k, snr in enumerate(SNR_GRID):
         fail = acc[:, :, k] < 0.5
         if fail.any():
             atten_fail = atten[fail]
-            print("SNR=%2.0f dB: 识别失效(acc<50%%)区平均衰减 %.1f dB, "
+            print("SNR=%2.0f dB: 识别失效(acc<0.5)区平均衰减 %.1f dB, "
                   "最小 %.1f dB" % (snr, atten_fail.mean(),
                                     atten_fail.min()))
 

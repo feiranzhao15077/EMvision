@@ -1,0 +1,38 @@
+{
+  "fail_definition": "acc < 0.5",
+  "n_per_class": 150,
+  "n_train": 360,
+  "n_test": 90,
+  "seed_data": 0,
+  "seed_split": 1,
+  "seed_model": 0,
+  "mlp": {
+    "hidden": 32,
+    "lr": 0.08,
+    "epochs": 150,
+    "batch": 32
+  },
+  "fc_hz": 10000000000.0,
+  "thickness_m": 0.02,
+  "fp_ghz": [
+    2.0,
+    4.0,
+    6.0,
+    8.0,
+    9.5,
+    12.0,
+    14.0
+  ],
+  "nu_ghz": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "snr_db": [
+    5.0,
+    10.0,
+    20.0
+  ]
+}

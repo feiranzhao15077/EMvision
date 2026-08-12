@@ -6,7 +6,8 @@
 产出：
   fig22_recognition_confusion.png   MLP 混淆矩阵
   fig23_recognition_features.png    特征散点（闪烁频率 vs 多普勒带宽）
-  fig24_recognition_learning.png    验证准确率学习曲线
+  fig24_recognition_learning.png    测试准确率学习曲线
+  data/recognition_dataset.npz      X/y/meta/seed（含生成参数与种子）
 """
 
 import os
@@ -49,7 +50,9 @@ def main():
     print("== 生成数据集（每类 %d 样本，共 %d）=="
           % (N_PER_CLASS, N_PER_CLASS * len(N_BLADES)))
     X, y, meta = generate_dataset(N_PER_CLASS, n_blades_list=N_BLADES, seed=0)
-    np.savez(os.path.join(DATADIR, "recognition_dataset.npz"), X=X, y=y)
+    np.savez(os.path.join(DATADIR, "recognition_dataset.npz"), X=X, y=y,
+             meta=np.array(meta, dtype=object),
+             seed=np.int64(0), n_per_class=np.int64(N_PER_CLASS))
     print("  生成耗时 %.0f s" % (time.perf_counter() - t0))
 
     Xtr, ytr, Xte, yte = train_test_split(X, y, test_frac=0.2, seed=1)
@@ -116,9 +119,9 @@ def main():
     ax.plot(sm.acc_hist, label="Softmax 回归", color="#1f77b4")
     ax.plot(mlp.acc_hist, label="MLP（隐藏层 48）", color="#d62728")
     ax.set_xlabel("训练轮数 (epoch)")
-    ax.set_ylabel("验证准确率")
+    ax.set_ylabel("测试准确率")
     ax.set_ylim(0.5, 1.01)
-    ax.set_title("微多普勒叶片数分类：验证准确率学习曲线")
+    ax.set_title("微多普勒叶片数分类：测试准确率学习曲线")
     ax.legend()
     ax.grid(alpha=0.3)
     fig.tight_layout()

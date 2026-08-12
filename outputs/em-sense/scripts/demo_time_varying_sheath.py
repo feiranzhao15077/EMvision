@@ -8,10 +8,12 @@
 产出：
   fig28_time_varying_sheath.png  T(t)² + 慢/快波动时频图
   fig29_recognition_vs_fmod.png  识别率 vs 波动频率（相干时间）
+  data/time_varying_results.json 识别率序列缓存
 """
 
 import os
 import sys
+import json
 
 import numpy as np
 import matplotlib
@@ -36,7 +38,9 @@ plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "SimSun"]
 plt.rcParams["axes.unicode_minus"] = False
 
 FIGDIR = os.path.join(ROOT, "figures")
+DATADIR = os.path.join(ROOT, "data")
 os.makedirs(FIGDIR, exist_ok=True)
+os.makedirs(DATADIR, exist_ok=True)
 
 FC = 10e9
 FP0 = 9.5e9        # 71 km 电子密度 1e18 m⁻³ → fp≈9 GHz，取 9.5 GHz
@@ -152,7 +156,8 @@ def fig29_recognition_vs_fmod():
     ax.set_ylim(40, 100)
     ax.set_title("透过时变鞘套识别：识别率 vs 波动频率（fp0=9.5 GHz，m=0.5）")
     ax.text(0.6, 60,
-            "闪烁频率特征对乘性时变调制稳健\n（92~98%，波动 5 kHz 仍可识别）",
+            "闪烁频率特征对乘性时变调制稳健\n"
+            "（92~99%，单次运行，波动 5 kHz 仍可识别）",
             fontsize=9, color="#333333",
             bbox=dict(boxstyle="round", fc="#fff7e0", ec="#d62728"))
     ax.grid(alpha=0.3, which="both")
@@ -161,6 +166,16 @@ def fig29_recognition_vs_fmod():
                 dpi=150, bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig29_recognition_vs_fmod.png")
+
+    with open(os.path.join(DATADIR, "time_varying_results.json"), "w",
+              encoding="utf-8") as fh:
+        json.dump(dict(fc_hz=FC, fp0_hz=FP0, nu_hz=NU, thickness_m=THICK,
+                       mod_depth=0.5, t_dur_s=T_DUR,
+                       f_mods=list(fmods),
+                       accs=[float(v) for v in accs],
+                       note="单次运行（seed=0），MC 未重跑该组"),
+                  fh, ensure_ascii=False, indent=2)
+    print("已缓存 data/time_varying_results.json")
 
 
 def main():

@@ -48,8 +48,9 @@ def fig30_false_target():
           % (m0["peak_db"], m0["pslr_db"], m0["width3"] * 1e3))
     print("穿鞘(fp=9.5): 主峰 %.1f dB, PSLR %.1f dB, -3dB 宽 %.0f mm"
           % (m1["peak_db"], m1["pslr_db"], m1["width3"] * 1e3))
-    print("结论：静态鞘套以衰减+展宽为主，假峰轻微恶化（PSLR -42→-39 dB）；"
-          "显著假目标需时变鞘套（赵东生场景，见方向 C/fig28-29）")
+    print("结论：静态鞘套以衰减+展宽为主，假峰轻微恶化（PSLR %.1f→%.1f dB）；"
+          "显著假目标需时变鞘套（赵东生场景，见方向 C/fig28-29）"
+          % (m0["pslr_db"], m1["pslr_db"]))
 
     fig, axes = plt.subplots(1, 2, figsize=(13.0, 4.5))
     ax = axes[0]

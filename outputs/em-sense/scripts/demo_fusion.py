@@ -7,10 +7,12 @@
   HRRP（宽带）   → 散射中心数（对鞘套敏感）。
 比较三种方案在"无鞘套 / 71km 鞘套"下的识别率：
   微多普勒单通道 / HRRP 单通道 / 融合（71 维拼接 MLP）。
+产出：fig35_fusion_comparison.png + data/fusion_results.json
 """
 
 import os
 import sys
+import json
 
 import numpy as np
 import matplotlib
@@ -33,7 +35,9 @@ plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "SimSun"]
 plt.rcParams["axes.unicode_minus"] = False
 
 FIGDIR = os.path.join(ROOT, "figures")
+DATADIR = os.path.join(ROOT, "data")
 os.makedirs(FIGDIR, exist_ok=True)
+os.makedirs(DATADIR, exist_ok=True)
 
 FC = 10e9
 NU = 2.4e9
@@ -112,7 +116,16 @@ def main():
               % (tag, 100 * results[tag]["md"],
                  100 * results[tag]["hrrp"], 100 * results[tag]["fus"]))
     print("结论：无鞘套时融合>单通道（互补）；鞘套下拼接融合 < 微多普勒"
-          "单通道（被损坏的 HRRP 拖累）→ 需要可靠性加权/决策级融合。")
+          "单通道（被损坏的 HRRP 拖累）→ 需要可靠性加权/决策级融合。"
+          "（单次运行，MC 见 fig36/recognition_stats.json）")
+
+    with open(os.path.join(DATADIR, "fusion_results.json"), "w",
+              encoding="utf-8") as fh:
+        json.dump(dict(snr_db=SNR, n_per_class=180, seed=0,
+                       clean=results["clean"], sheath=results["sheath"],
+                       note="单次运行，MC 口径见 recognition_stats.json"),
+                  fh, ensure_ascii=False, indent=2)
+    print("已缓存 data/fusion_results.json")
 
     fig, ax = plt.subplots(figsize=(7.8, 4.8))
     labels = ("无鞘套", "71 km 鞘套（fp=9.5）")

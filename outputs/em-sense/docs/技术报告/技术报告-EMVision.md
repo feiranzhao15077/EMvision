@@ -1,20 +1,33 @@
-# EMVision（电磁慧眼）技术报告（草稿骨架）
+# EMVision（电磁慧眼）技术报告（草稿）
 
-> 阶段 4 起点：先搭骨架 + 定图表清单，再逐节填充。
-> 每节标注了数据/图/代码来源，填充时直接取用。
+> 阶段 4：骨架 + 各节要点已就位，正文待全文展开。
+> 2026-08-12 审稿修复轮已并入：识别链路固定种子、fig33 可复现、
+> fig34 碰撞频率单位统一（2π·2 GHz）、新增 SNR 匹配对照（fig40）、
+> 分层剖面敏感性（fig38 阴影带）、fig39 改为 MC、71 km 基准分离
+> 几何/等离子体、2D RCS 单位显式声明、双口径（均匀峰值保守上限 /
+> 分层与 RMS 真实口径）与查新表述收窄。所有关键数字有数据缓存。
 
-## 摘要（草稿）
+## 摘要
 
 面向低空小目标的探测识别需求，本文从零实现了一套"电磁仿真 + 智能识别"
-工具链：以二维 TMz 时域有限差分（FDTD）求解器为核心，用 PEC/介质/等离子体
-圆柱的 Mie 级数解析解完成严格验证（RCS 中位误差 <1 dB），在此基础上实现
-Drude 等离子体鞘套建模、无人机目标几何建模与旋翼微多普勒回波模型；
-通过电子密度/碰撞频率参数扫描得到鞘套对 RCS 影响的"三区非单调"规律，
-并用文献真实工况（类 HTV-2，71 km）完成定量对照；最后以微多普勒特征
-实现旋翼叶片数分类（纯 NumPy 两层 MLP，测试准确率 92.3%，SNR=5 dB 时
-仍达 93.3%），形成"物理建模 → 数值验证 → 规律发现 → 智能识别"完整链路。
+工具链：以二维 TMz 时域有限差分（FDTD）求解器为核心，用 PEC 与等离子体
+圆柱的 Mie 级数解析解完成严格验证（RCS 中位误差 <1 dB；介质圆柱在
+3 GHz 为 0.89 dB，2/4 GHz 为 2.6~2.8 dB，阶梯边界为已知难点），
+在此基础上实现 Drude 等离子体鞘套建模、无人机目标几何建模与旋翼
+微多普勒回波模型。参数扫描得到鞘套对 RCS 的"三区非单调"定量图
+（透明区、截止吸收区、反射主导区，凹陷需 fp≲f 且碰撞频率足够大），
+并用文献真实工况（类 HTV-2，71 km）完成参数输入保真性对照。所有
+RCS 为 2D TMz 单位长度量（dB·m），与三维整机结果只做定性对照。
+最后以微多普勒特征实现旋翼叶片数分类（纯 NumPy 两层 MLP，单次
+91.3%，Monte-Carlo 92.7±1.9%，SNR=5 dB 独立评估为 94.6%），
+并给出"透过鞘套识别"的退化边界：SNR 匹配对照（fig40）证明退化
+由有效信噪比挤压决定，标量色散不额外破坏特征；在分层/RMS 真实
+口径下，高电子密度工况的识别鲁棒性显著高于均匀峰值保守估计。
+查新表明，在已读 27 篇 CNKI 文献范围内，未见"鞘套 × 旋翼微动目标
+识别"的组合场景。全链路形成"物理建模 → 数值验证 → 规律定量化 →
+智能识别"完整闭环。
 
-关键词：FDTD；等离子体鞘套；RCS；微多普勒；目标识别
+关键词：FDTD；等离子体鞘套；RCS；微多普勒；目标识别；2D TMz
 
 ## 1 绪论
 
@@ -31,6 +44,10 @@ Drude 等离子体鞘套建模、无人机目标几何建模与旋翼微多普�
 3. HRRP 与稀疏重建（2 篇）：陈婷/董行；
 4. 深度学习识别（4 篇）：周玉军/李洋/张永权/罗娇。
 
+查新口径：27 篇为 CNKI 定向检索，判读记录见 `docs/创新方向调研.md`。
+结论表述为"已读 27 篇范围内未发现组合场景"，不作绝对空白断言。
+国际数据库（IEEE/Elsevier）检索为后续待办。
+
 ### 1.3 本文工作与章节安排
 - 第二章 方法；第三章 验证；第四章 结果与讨论；第五章 结论与展望。
 
@@ -41,13 +58,15 @@ Drude 等离子体鞘套建模、无人机目标几何建模与旋翼微多普�
 - CPML 吸收边界（σ 渐变剖面，界面 0 → 外边界最大，-40 dB 设计）；
 - TF/SF 平面波注入（1D 辅助阵列 + 时间对齐）；
 - 近场-远场变换（NFFF）：轮廓等效电磁流 + DFT + 远场合成。
+- **单位约定**：RCS 为 2D 单位长度量 σ=(4/k0)|f(φ)|²（单位 dB·m，
+  相对 1 m），与 3D 的 dBsm 不同；全文 RCS 数字均为 2D TMz 口径。
 
 ### 2.2 解析验证基准（src/bessel.py, src/mie_cylinder.py）
 - 纯 NumPy 贝塞尔（Miller 递推 / 积分表示）；
 - PEC / 介质 / 等离子体（复参数）圆柱 Mie 级数。
 
 ### 2.3 Drude 等离子体 ADE（src/fdtd_plasma.py, src/fdtd2d.py）
-- 色散模型 εr(ω)=1-ωp²/(ω²+iων)；
+- 色散模型 εr(ω)=1-ωp²/(ω²+iων)，ωp、ν 均按 rad/s 传入；
 - ADE：∂J/∂t + νJ = ε0ωp²E，Crank-Nicolson 离散；
 - 1D 平板 T/R 解析解（Airy 平板公式）验证。
 
@@ -56,150 +75,218 @@ Drude 等离子体鞘套建模、无人机目标几何建模与旋翼微多普�
 
 ### 2.5 旋翼微多普勒模型（src/micro_doppler.py）
 - 叶片积分回波 s_nm(t)=L·sinc[2πLp(t)/λ]·exp(-j4π[R_n+0.5Lp(t)]/λ)；
-- 点散射子瞬时频率验证；STFT 时频分析；闪烁/梳状间隔参数估计。
+- 点散射子验证；STFT 时频分析；闪烁/梳状间隔参数估计。
 
 ### 2.6 识别方法（src/recognition_data.py, src/recognition.py）
 - 7 维可解释特征（闪烁频率/带宽/包络统计/频谱熵/直流占比）；
 - 纯 NumPy Softmax 回归 + 两层 MLP（手写反向传播、动量）；
-- 分层划分 + z-score 标准化 + 混淆矩阵。
+- 分层划分 + z-score 标准化 + 混淆矩阵；
+- **可复现性**：数据生成、划分、模型初始化全部固定种子
+  （add_noise 使用传入 rng），数据集 npz 归档 meta 与种子。
+
+### 2.7 复合回波与模型边界（src/sheath_microdoppler.py）
+- 窄带复合回波 s_plasma(t) = T(f0)²·s_rotor(t)，T 为 1D Drude 平板
+  单程透射解析解（FDTD 已验证），平方表示往返穿越；
+- 适用边界：正入射、平板在前、窄带、均匀剖面。共形包覆壳场景必须
+  用 FDTD 全波（见 4.10）；分层剖面用 TMM（见 4.14）。
 
 ## 3 验证
 
-### 3.1 验证汇总表（数据来源：tests/ 与进度记录）
+### 3.1 验证汇总表（数据来源：tests/ 与 data/ 缓存）
 | 模块 | 验证对象 | 结果 |
 |---|---|---|
 | 1D FDTD | CPML 吸收 | -47 dB |
 | 1D FDTD | 介质反射 | 误差 1.9% |
 | 2D FDTD | PEC 圆柱 RCS vs Mie（2-4 GHz） | 中位 0.41~0.58 dB |
-| 2D FDTD | 介质圆柱（εr=4） | 中位 0.89 dB（3 GHz） |
+| 2D FDTD | 介质圆柱 εr=4（2/3/4 GHz） | 中位 2.80 / 0.89 / 2.61 dB |
 | 1D 等离子体 | 平板 T/R vs Airy | T 0.08 dB / R 0.46 dB |
-| 2D 等离子体 | 圆柱 RCS vs 复参数 Mie | 中位 <1 dB |
-| 微多普勒 | 点散射子瞬时频率 | 误差 0.000% |
-| 微多普勒 | 闪烁频率 / 梳状间隔 | = M·f_rot（0% 误差） |
-| 识别 | 叶片数分类（测试集 300） | Softmax 87.0% / MLP 92.3% |
+| 2D 等离子体 | 圆柱 RCS vs 复参数 Mie | 中位 <1 dB（0.48~0.96） |
+| 分层 TMM | ABCD 转移矩阵 vs Airy 单层 | 误差 <1e-8 |
+| 微多普勒 | 点散射子瞬时频率 | ≤1%（频率分辨率限制，固定参数 0.000%） |
+| 微多普勒 | 闪烁频率 / 梳状间隔 | = M·f_rot（200 Hz，0% 误差） |
+| 识别 | 叶片数分类（测试集 300） | 单次 Softmax 90.0% / MLP 91.3% |
+| 识别 | 叶片数分类 MC（8 次） | Softmax 89.2±1.8% / MLP 92.7±1.9% |
 
 ### 3.2 误差来源分析
 - 阶梯 PEC/介质边界、数值色散、NFFF 轮廓采样；
 - 介质体有效半径敏感（亚网格平均改善）；
-- 高 fp 倏逝场需 ≥2~3 网格/趋肤深度（失稳案例：900 dB）。
+- 高 fp 倏逝场需 ≥2~3 网格/趋肤深度（失稳案例：900 dB）；
+- 网格分辨率研究（fig37）：阶梯近似误差平台 0.4~0.9 dB，非单调。
 
 ## 4 结果与讨论
 
-### 4.1 等离子体鞘套参数扫描：三区非单调规律（fig14-17，data/sweep_plasma_results.*）
-- 透明区（fp<f）→ 截止吸收区（fp≈f，最深 -28.7 dB）→ 反射主导区（fp>f，增强 ~6 dB）；
-- ν 增大 → 吸收增强（真实范围单调下降）；
-- 网格分辨率经验（45 cells/λ vs 30 cells/λ）。
+### 4.1 等离子体鞘套参数扫描：三区非单调定量图（fig14-17，data/sweep_plasma_results.*）
+- 透明区（fp<f）→ 截止吸收区（fp≲f 且 ν 足够大时凹陷，最深 -28.7 dB
+  @ fp=4 GHz, ν=8 GHz）→ 反射主导区（fp>f，平台 -3~-5 dB·m，相对
+  裸核 -9.92 dB·m 增强约 6 dB）；
+- ν 增大 → 吸收增强（0.2~8 GHz 真实范围内单调下降，最大降幅约 19 dB）；
+- 全部 RCS 为 2D 单位长度量；45 cells/λ。
 
 ### 4.2 文献真实工况对照（fig18，data/real_case_71km.json）
-- 董畅 71 km（fp=9.5 GHz, ν=2.4 GHz）@6 GHz：RCS=-6.04 dB·m，增强 3.88 dB；
-- 61 km（fp=2.6 THz）→ 完全反射主导平台。
+- 董畅 71 km（fp=9.5 GHz, ν=2.4 GHz）共形壳 FDTD @6 GHz：
+  RCS=-6.04 dB·m；
+- 基准分离：5 cm 裸 PEC 核 -9.92 dB·m，同外径 10 cm PEC -5.66 dB·m。
+  相对裸核增强 3.88 dB，其中同外径几何增强 +4.26 dB，等离子体净效应
+  -0.38 dB——"增强"主要来自外径变大，必须分开表述；
+- 该对照性质为"文献参数输入 → 自研仿真"的保真性对照，不是对董畅
+  RCS 结果的复现验证；
+- 61 km（fp=2.6 THz）为按高 fp 反射主导平台的物理外推，未仿真。
 
 ### 4.3 无人机 RCS 与微多普勒（fig10-13, fig19-21）
 - 偏航角 RCS 方向图（0°/90° 对称、45° 峰值）；
-- 单旋翼验证 + 四旋翼时频图 + 转速估计。
+- 单旋翼验证 + 四旋翼时频图 + 转速估计（2D 单位长度口径）。
 
 ### 4.4 AI 识别（fig22-25，data/recognition_dataset.npz）
-- 叶片数分类基线：混淆矩阵、特征散点、学习曲线；
-- 鲁棒性：准确率 vs SNR（MLP 在 5 dB 仍 93.3%）；
-- 物理歧义：高速 2 叶片 ↔ 低速 4 叶片。
+- 叶片数分类基线（单次 seed=0）：Softmax 90.0%、MLP 91.3%；
+- Monte-Carlo（8 次）：Softmax 89.2±1.8%、MLP 92.7±1.9%
+  （95% CI 91.3~94.0），数字可逐位复现；
+- 鲁棒性（固定 SNR 独立评估，每点 1200 样本）：SNR=5 dB 时 MLP 94.6%；
+  该配置与基线数据集（混合 SNR）不同，不做直接数值比较；
+- 物理歧义：高速 2 叶片 ↔ 低速 4 叶片（M·f 歧义）。
 
-### 4.5 创新方向 A：鞘套 × 旋翼微多普勒（fig26-27）
-- 复合回波：s_plasma(t) = T(f0)²·s_rotor(t)，窄带近似；
-- 闪烁频率对鞘套衰减稳健（200 Hz 不变）；
-- "透过鞘套识别"退化：71 km（18.2 dB）仍 92%，41.5 dB 时 48.7%——
-  主因是有效信噪比挤压而非特征失真（查新确认 27 篇文献无此组合场景）。
+### 4.5 创新方向 A：鞘套 × 旋翼微多普勒（fig26-27, fig39-40）
+- 复合回波：s_plasma(t) = T(f0)²·s_rotor(t)，窄带平板近似（边界见 2.7）；
+- 闪烁频率对鞘套幅度衰减稳健（200 Hz 不变）；
+- "透过鞘套识别"退化（均匀峰值平板口径，保守上限）：71 km（18.2 dB）
+  单次 92%、MC 95.9±1.1%；fp=12 GHz（41.5 dB）单次 48.7%、
+  MC 51.3±3.4%；
+- 双口径修正：分层/RMS 为真实口径，fig39 MC 显示 fp=12 GHz 分层
+  99.3±0.7%、RMS 99.0±0.6%——"高 fp 失效"是均匀峰值近似下的保守
+  下限，不是普遍结论；
+- 机制归因（fig40，SNR 匹配对照）：鞘套条件与等有效信噪比干净条件
+  识别率几乎重合（平均绝对差 0.009），证明退化由有效信噪比挤压决定，
+  标量色散不额外破坏特征；
+- 查新：已读 27 篇 CNKI 范围内未见组合场景。
 
 ### 4.6 创新方向 C：时变鞘套 × 微多普勒（fig28-29）
-- fp(t) 正弦波动 → T(t)² 时变；τ_c≈1/f_mod（李小平 2025）；
-- 反直觉：波动 20 Hz~5 kHz 识别率全程 92~99%——闪烁频率特征对
-  乘性时变调制稳健（包络 FFT 峰位不变）；
-- 结论：识别退化主因是静态衰减挤压信噪比，而非时变调制本身。
+- fp(t)=fp0·(1+m·sin2πf_mod·t) → T(t)² 时变；τ_c≈1/f_mod（李小平 2025）；
+- 波动 20 Hz~5 kHz 识别率全程 92~99%（单次运行，MC 未重跑该组）；
+- 机制：闪烁频率特征提取自包络 FFT 峰位，乘性时变调制不改变峰位；
+  识别退化主因是静态衰减挤压信噪比（4.5），而非时变调制本身。
 
 ### 4.7 距离像域：HRRP 色散效应与识别退化（fig30-31）
-- 宽带散射中心 + 逐频点色散 T(f)²；静态鞘套衰减 17 dB（fp=9.5）、
-  PSLR -42→-39 dB（显著假目标需时变，见 4.6）；
-- 识别：峰值计数 97%→18.7%、原始 MLP 87.5%→31%；
+- 静态鞘套：主峰衰减 17 dB（-7.1→-24.1 dB）、PSLR -40.5→-39.2 dB
+  （显著假目标需时变，见 4.9）；
+- 识别退化（SNR=30 dB，单次）：峰值计数 97.0%→51.0%（fp=9.5）→
+  18.7%（fp=12/14）；原始 MLP 87.5%→45.0%→32.5%→30.8%；
 - 对比结论：HRRP（相位相干）敏感 vs 微多普勒（包络）稳健 → 融合动机。
 
 ### 4.8 识别率三维曲面：fp × ν × SNR（fig32）
-- 105 工况（7×5×3，每格 450 样本 MLP）；
+- 105 工况（fp 7 × ν 5 × SNR 3，每格 450 样本训练 MLP，单次 seed=0，
+  失效定义为识别率 <0.5），数据 `data/recognition_surface.npz` +
+  meta JSON；
 - fp≤8 GHz 97~100%；fp=9.5 GHz 出现 SNR 依赖；fp≥12 GHz 全失效；
-- 失效区平均衰减 41/47/56 dB（SNR=5/10/20）——边界随有效 SNR 移动，
-  与衰减等值线（10/20/30/40 dB 投影）重合；
-- 数据 `data/recognition_surface.npz`。
+- 失效区平均衰减 41.0/47.4/56.1 dB（SNR=5/10/20），边界随有效 SNR
+  平移，与衰减等值线（10/20/30/40 dB）重合。
 
-### 4.9 时变鞘套 × HRRP：三角空白首验（fig33）
-- 逐频点时变建模（频率扫描期间 fp(t) 波动）；
-- f_mod=5 kHz：PSLR -39.2→-0.9 dB（假目标增强 38 dB，复现时变假目标）；
-- 特征对比：HRRP 识别 53%→13% vs 微多普勒 93~100%；
-- 结论：时变鞘套对相位相干特征（HRRP）破坏远大于包络特征（微多普勒），
-  多特征融合是自然方案。
+### 4.9 时变鞘套 × HRRP：三角组合首验（fig33）
+- 逐频点建模：频率扫描期间 fp(t) 波动，每个频点看到不同透射系数；
+- f_mod=5 kHz：PSLR -39.2→-0.9 dB（假目标增强 38.3 dB，在模型中
+  再现赵东生描述的时变假目标现象）；
+- 特征对比：HRRP 识别 53.3%→13.3% vs 微多普勒 93~100%。该对比的
+  任务与 SNR 不同（HRRP 峰值计数 SNR=30 dB，微多普勒 MLP SNR=10 dB），
+  属方向性对比；匹配的四分类对照见 4.11（fig35）；
+- 数据缓存：data/hr_timevarying_results.json。
 
 ### 4.10 全波验证：FDTD 共形壳包覆无人机（fig34）
 - 复核补缺：FDTD 支持任意几何 PEC 核 + 共形等离子体壳；
-- 共形壳 RCS 稳定在裸机（4.3）与不透明 PEC 外边界（10.9）之间，
-  不随 fp 崩塌；解析"平板 T²"在高 fp 预测崩塌——模型边界诚实披露。
+- 碰撞频率统一按 rad/s（2π·2 GHz）传入，与解析参考同物理条件；
+- 结果（2D 单位长度，@6 GHz）：裸机 4.29 dB·m、fp=9.5 时 4.59、
+  fp=12 时 5.03、不透明 PEC 外边界 10.86——共形壳 RCS 不随 fp 崩塌，
+  介于裸机与不透明壳之间；解析"平板 T²"在高 fp 预测崩塌，
+  对共形壳不适用（模型边界诚实披露）；
+- 数据缓存：data/drone_plasma_shell.json。
 
-### 4.11 多特征融合：互补性成立，但拼接融合会被损坏通道拖累（fig35）
-- 四分类（叶片数×散射中心数）：微多普勒→叶片数（稳健），
-  HRRP→散射中心数（敏感）；
-- 无鞘套：融合 78.5% > 微多普勒 54.2% > HRRP 40.3%；
-- 71 km 鞘套：HRRP 崩到 25.0%，微多普勒 54.2% 稳健，
-  拼接融合 42.4% 反被拖累 → 需要可靠性加权/决策级融合。
+### 4.11 多特征融合：互补性成立，拼接融合会被损坏通道拖累（fig35）
+- 四分类（叶片数×散射中心数），SNR=20 dB；
+- 单次：无鞘套 微多普勒 54.2%、HRRP 40.3%、拼接融合 78.5%；
+  71 km 鞘套 微多普勒 54.2%（稳健）、HRRP 25.0%、融合 42.4%；
+- MC（6 次）：无鞘套 76.7±3.3%，配对差 融合-微多普勒 +27.3±6.6
+  （互补收益显著）；鞘套下 48.6±5.4 ≈ 微多普勒 48.4±3.4，配对差
+  +0.2±6.0（收益被抹平）——需要可靠性加权/决策级融合；
+- 微多普勒"稳健"指鞘套前后无显著变化（48.4~49.5%），注意四分类
+  单通道存在约 50% 的信息上限，勿读成"高性能"。
 
-### 4.12 Monte-Carlo 统计（fig36）
-- 叶片数分类（8 次）：Softmax 87.5±2.4%、MLP 91.2±2.5%；
+### 4.12 Monte-Carlo 统计（fig36，data/recognition_stats.json）
+- 叶片数分类（8 次，250/类）：Softmax 89.2±1.8%、MLP 92.7±1.9%
+  （95% CI 91.3~94.0）；
 - 透过鞘套（6 次）：0/8/9.5/12 GHz → 99.2±0.7 / 99.2±0.8 /
   95.9±1.1 / 51.3±3.4%；
-- 融合（6 次）：无鞘套 76.7±3.3%（互补收益显著）；鞘套下 48.6±5.4%
-  ≈ 微多普勒 48.4±3.4%——收益被抹平，需要可靠性加权融合。
+- 融合（6 次，120/类）：无鞘套 76.7±3.3%；鞘套下 48.6±5.4 ≈
+  微多普勒 48.4±3.4，配对差 +0.2±6.0；
+- 全部链路固定种子，可逐位复现。
 
 ### 4.13 网格分辨率研究（fig37）
 - PEC/等离子体圆柱 RCS 误差 vs cells/λ（3 频点平均，边距按波长缩放）；
 - 误差平台 0.4~0.9 dB，阶梯近似非单调（需共形边界）。
 
-### 4.14 分层鞘套模型（fig38）
-- ABCD 转移矩阵 TMM（单层与 Airy 一致）；NASA RAMC 形态剖面；
-- 均匀峰值高估衰减 3-4 倍（6 GHz：42.8 vs 11.3 dB）；
-  均匀 RMS ≈ 分层（11.1 vs 11.3 dB）——修正此前保守假设。
+### 4.14 分层鞘套模型（fig38，data/layered_sensitivity.json）
+- ABCD 转移矩阵 TMM（单层与 Airy 一致 <1e-8）；NASA RAMC 形态剖面；
+- 均匀峰值高估衰减 3-4 倍（6 GHz：42.8 vs 11.3 dB；10 GHz：18.2 vs
+  4.4 dB）；均匀 RMS ≈ 分层（6 GHz 11.1 vs 11.3 dB）；
+- 剖面族敏感性：指数 2~5 × 层数 10~40，6 GHz 分层衰减 9.0~16.1 dB、
+  10 GHz 3.6~5.9 dB——"RMS≈分层"在假设剖面族内成立，不宣称普适。
+
+### 4.15 分层修正实验：识别率曲线右移（fig39，MC）
+- 三种模型重跑"透过鞘套识别率 vs fp"（SNR=10 dB，6 次重复）：
+  | fp 峰值 | 均匀峰值 | 均匀 RMS | 分层 TMM |
+  |---|---|---|---|
+  | 9.5 GHz | 18.2 dB / 95.9±1.1% | 3.0 dB / 99.2±0.5% | 4.4 dB / 99.0±0.6% |
+  | 12 GHz | 41.5 dB / 51.3±3.4% | 5.5 dB / 99.0±0.6% | 9.1 dB / 99.3±0.7% |
+  | 14 GHz | 61.0 dB / 55.8±2.9% | 9.5 dB / 99.3±0.7% | 14.6 dB / 98.1±1.0% |
+- 结论：方向 A 的"高 fp 失效"是均匀峰值近似的保守下限；
+  真实分层剖面下识别鲁棒性显著更高（数据 layered_recognition_stats.json）。
+
+### 4.16 SNR 匹配对照（fig40，data/snr_matched_control.json）
+- 设计：(a) 鞘套衰减 + 固定噪声（标称 SNR=10 dB）；
+  (b) 无鞘套 + 噪声调到相同有效 SNR；
+- 结果：fp=9.5 GHz 96.7% vs 94.0%；fp=12 GHz 49.3% vs 50.7%；
+  fp=14 GHz 49.3% vs 48.0%；平均绝对差 0.009；
+- 结论：识别退化由有效信噪比决定，标量色散不额外破坏特征——
+  方向 A 的机制归因从相关性升级为对照支持。
 
 ## 5 结论与展望
 
-- 结论：完整链路可行；鞘套对可探测性"双刃剑"；可解释特征 + 浅层网络
-  在低信噪比下已有实用基线。
+- 结论：完整链路可行；鞘套对可探测性是"双刃剑"，但定量表述必须
+  区分几何与等离子体效应、区分保守上限与真实口径；可解释特征 +
+  浅层网络在低信噪比下已有实用基线；识别退化主因是有效信噪比挤压。
 - 展望：HRRP/SAR 像分类、1D-CNN 对比、多参数反演（王召迎扩展）、
-  时变等离子体、多目标跟踪（DLSTM+RCS）。
+  时变等离子体、多目标跟踪（DLSTM+RCS）、共形壳 × 旋翼复合回波
+  全波验证（当前 A/C 结论为平板窄带近似）、国际数据库查新。
 
-## 附录 A 图表清单（当前 25 图）
-| 图 | 内容 | 来源脚本 |
-|---|---|---|
-| fig1-2 | PML/介质 1D 验证 | demo_1d.py |
-| fig3-5 | 2D 散射/RCS 验证 | demo_2d_rcs.py |
-| fig6 | 介质圆柱 RCS | demo_dielectric.py |
-| fig7 | 等离子体平板 T/R | demo_plasma.py |
-| fig8-9 | 等离子体圆柱/鞘套 RCS | demo_plasma2d.py |
-| fig10-13 | 无人机模型/散射/偏航 | demo_drone.py |
-| fig14-17 | fp/ν 参数扫描 | demo_plasma_sweep.py |
-| fig18 | 真实工况对照 | demo_real_case.py |
-| fig19-21 | 微多普勒 | demo_micro_doppler.py |
-| fig22-24 | 识别基线 | demo_recognition.py |
-| fig25 | 识别鲁棒性 | demo_recognition_robustness.py |
-| fig26 | 鞘套×旋翼复合回波 | demo_sheath_microdoppler.py |
-| fig27 | 透过鞘套识别退化 | demo_sheath_microdoppler.py |
-| fig28 | 时变鞘套 T(t)² 与时频图 | demo_time_varying_sheath.py |
-| fig29 | 识别率 vs 波动频率 | demo_time_varying_sheath.py |
-| fig30 | HRRP 假目标现象/PSLR | demo_hr_profile.py |
-| fig31 | HRRP 识别率 vs fp | demo_hr_profile.py |
-| fig32 | 识别率 fp×ν×SNR 曲面 | demo_recognition_3d.py |
-| fig33 | 时变鞘套×HRRP | demo_hr_timevarying.py |
-| fig34 | FDTD 共形壳包覆无人机 | demo_drone_plasma.py |
-| fig35 | 多特征融合对比 | demo_fusion.py |
-| fig36 | Monte-Carlo 统计误差棒 | demo_statistics.py |
-| fig37 | 网格分辨率研究 | demo_convergence.py |
-| fig38 | 分层鞘套 TMM | demo_layered_sheath.py |
+## 附录 A 图表清单（当前 40 图，RCS 均 2D TMz 单位长度）
+| 图 | 内容 | 来源脚本 | 数据缓存 |
+|---|---|---|---|
+| fig1-2 | PML/介质 1D 验证 | demo_1d.py | - |
+| fig3-5 | 2D 散射/RCS 验证 | demo_2d_rcs.py | - |
+| fig6 | 介质圆柱 RCS | demo_dielectric.py | - |
+| fig7 | 等离子体平板 T/R | demo_plasma.py | - |
+| fig8-9 | 等离子体圆柱/鞘套 RCS | demo_plasma2d.py | - |
+| fig10-13 | 无人机模型/散射/偏航 | demo_drone.py | - |
+| fig14-17 | fp/ν 参数扫描 | demo_plasma_sweep.py | sweep_plasma_results.* |
+| fig18 | 真实工况对照（几何/等离子体分离） | demo_real_case.py | real_case_71km.json |
+| fig19-21 | 微多普勒 | demo_micro_doppler.py | - |
+| fig22-24 | 识别基线 | demo_recognition.py | recognition_dataset.npz |
+| fig25 | 识别鲁棒性 | demo_recognition_robustness.py | - |
+| fig26 | 鞘套×旋翼复合回波 | demo_sheath_microdoppler.py | - |
+| fig27 | 透过鞘套识别退化 | demo_sheath_microdoppler.py | - |
+| fig28 | 时变鞘套 T(t)² 与时频图 | demo_time_varying_sheath.py | - |
+| fig29 | 识别率 vs 波动频率 | demo_time_varying_sheath.py | time_varying_results.json |
+| fig30 | HRRP 假目标现象/PSLR | demo_hr_profile.py | - |
+| fig31 | HRRP 识别率 vs fp | demo_hr_profile.py | - |
+| fig32 | 识别率 fp×ν×SNR 曲面 | demo_recognition_3d.py | recognition_surface.npz + meta |
+| fig33 | 时变鞘套×HRRP | demo_hr_timevarying.py | hr_timevarying_results.json |
+| fig34 | FDTD 共形壳包覆无人机 | demo_drone_plasma.py | drone_plasma_shell.json |
+| fig35 | 多特征融合对比 | demo_fusion.py | fusion_results.json |
+| fig36 | Monte-Carlo 统计误差棒 | demo_statistics.py | recognition_stats.json |
+| fig37 | 网格分辨率研究 | demo_convergence.py | - |
+| fig38 | 分层鞘套 TMM + 敏感性带 | demo_layered_sheath.py | layered_sensitivity.json |
+| fig39 | 分层修正识别率（MC） | demo_layered_recognition.py | layered_recognition_stats.json |
+| fig40 | SNR 匹配对照 | demo_snr_matched_control.py | snr_matched_control.json |
 
 ## 附录 B 复现说明
 
+测试（18 个，全绿）：
 ```bash
 python tests/test_bessel.py
 python tests/test_fdtd1d.py
@@ -209,7 +296,11 @@ python tests/test_drone.py
 python tests/test_sweep.py
 python tests/test_micro_doppler.py
 python tests/test_recognition.py
-# 成果图
+# 其余见 tests/ 目录
+```
+
+成果图（23 个脚本）：
+```bash
 python scripts/demo_1d.py
 python scripts/demo_2d_rcs.py
 python scripts/demo_dielectric.py
@@ -231,7 +322,12 @@ python scripts/demo_fusion.py
 python scripts/demo_statistics.py
 python scripts/demo_convergence.py
 python scripts/demo_layered_sheath.py
+python scripts/demo_layered_recognition.py
+python scripts/demo_snr_matched_control.py
 ```
+
+可复现性说明：识别链路（数据/划分/模型）全部固定种子；关键数字均有
+JSON 缓存（data/ 下 11 个）；fig33/34/35/39 由对应脚本直接再生。
 
 ## 附录 C 文献列表
 

@@ -4,6 +4,8 @@
 用我们的 2D FDTD 鞘套模型在入射 6 GHz 下计算单站 RCS，并与参数扫描平台
 （fig15 的 ν=2 GHz 曲线）叠加标注，验证"文献参数 → 我们的仿真"闭环。
 输出：fig18_real_case_71km.png + data/real_case_71km.json（带缓存）。
+2026-08-12 修订：新增同外径 10 cm PEC 基准与 5 cm 裸核基准，
+把"几何增强"与"等离子体增强"分离；RCS 为 2D TMz 单位长度量（dB·m）。
 """
 
 import json
@@ -52,6 +54,15 @@ def run_case():
     return mono_db(res)
 
 
+def run_pec(radius):
+    """同网格配置的 PEC 圆柱单站 RCS（2D 单位长度）。"""
+    res = simulate_cylinder_rcs(
+        radius=radius, f_peak=F, freqs=(F,), cells_per_lambda=45,
+        nsteps=780, pec=True,
+    )
+    return mono_db(res)
+
+
 def main():
     if os.path.exists(CACHE):
         with open(CACHE, encoding="utf-8") as fh:
@@ -60,10 +71,25 @@ def main():
         print("使用缓存 71km 工况 RCS = %.2f dB·m" % rcs71)
     else:
         rcs71 = run_case()
+        d = {"fp_ghz": FP71, "nu_ghz": NU71, "f_inc_hz": F,
+             "rcs_db": rcs71}
         with open(CACHE, "w", encoding="utf-8") as fh:
-            json.dump({"fp_ghz": FP71, "nu_ghz": NU71, "f_inc_hz": F,
-                       "rcs_db": rcs71}, fh, ensure_ascii=False, indent=2)
+            json.dump(d, fh, ensure_ascii=False, indent=2)
         print("71km 工况 RCS = %.2f dB·m（已缓存）" % rcs71)
+
+    if "pec10_db" not in d:
+        d["bare5_db"] = run_pec(CORE_R)
+        d["pec10_db"] = run_pec(SHELL_R)
+        d["geom_enhance_db"] = d["pec10_db"] - d["bare5_db"]
+        d["plasma_enhance_db"] = rcs71 - d["pec10_db"]
+        with open(CACHE, "w", encoding="utf-8") as fh:
+            json.dump(d, fh, ensure_ascii=False, indent=2)
+        print("已补算同外径基准并更新缓存")
+
+    bare5 = float(d["bare5_db"])
+    pec10 = float(d["pec10_db"])
+    geom = float(d["geom_enhance_db"])
+    plasma = float(d["plasma_enhance_db"])
 
     d = np.load(os.path.join(DATADIR, "sweep_plasma_results.npz"),
                 allow_pickle=True)
@@ -77,12 +103,15 @@ def main():
             label="扫描：ν=%.1f GHz" % d["nu_ghz"][j])
     ax.axhline(bare, color="k", ls="--", lw=1.3,
                label="裸 PEC 核（%.2f dB·m）" % bare)
+    ax.axhline(pec10, color="#7f7f7f", ls="-.", lw=1.2,
+               label="同外径 10 cm PEC（%.2f dB·m）" % pec10)
     ax.plot([FP71], [rcs71], "s", ms=9, color="#d62728", zorder=5)
     ax.annotate("文献 71 km 工况\nfp=9.5 GHz, ν=2.4 GHz\nRCS=%.2f dB·m" % rcs71,
                 xy=(FP71, rcs71), xytext=(6.4, -1.2),
                 arrowprops=dict(arrowstyle="->", color="#d62728"),
                 fontsize=9, color="#d62728")
-    ax.annotate("61 km：fp=2.6 THz（远高于雷达频段）\n→ 反射主导平台（RCS 增强约 4~6 dB）",
+    ax.annotate("61 km：fp=2.6 THz（未仿真，按高 fp 平台外推）\n"
+                "→ 反射主导平台（RCS 增强约 4~6 dB）",
                 xy=(16.0, z[-1, j]), xytext=(9.0, -2.4),
                 arrowprops=dict(arrowstyle="->", color="#2ca02c"),
                 fontsize=9, color="#2ca02c")
@@ -91,7 +120,7 @@ def main():
             color="r")
     ax.set_xlabel("等离子体频率 fp (GHz)")
     ax.set_ylabel("单站 RCS (dB·m)")
-    ax.set_title("文献真实工况对照：类 HTV-2 71 km（f=6 GHz 入射）")
+    ax.set_title("文献真实工况对照：类 HTV-2 71 km（f=6 GHz，2D TMz 单位长度 RCS）")
     ax.grid(True, alpha=0.3)
     ax.legend(fontsize=8, loc="lower right")
     fig.tight_layout()
@@ -99,8 +128,10 @@ def main():
                 bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig18_real_case_71km.png")
-    print("结论：71 km 工况 RCS=%.2f dB·m，比裸目标增强 %.2f dB"
-          % (rcs71, rcs71 - bare))
+    print("结论：71 km 工况 RCS=%.2f dB·m，比 5 cm 裸核增强 %.2f dB；"
+          "其中同外径几何增强 %.2f dB（10cm PEC vs 5cm PEC），"
+          "等离子体净效应 %.2f dB"
+          % (rcs71, rcs71 - bare, geom, plasma))
 
 
 if __name__ == "__main__":
