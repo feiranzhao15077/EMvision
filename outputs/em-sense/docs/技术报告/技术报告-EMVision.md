@@ -94,7 +94,7 @@ flowchart TB
     end
 
     subgraph assets ["🗂️ 工程资产"]
-        figs["🗂️ 44 图 / 14 缓存 / 22 测试"]
+        figs["🗂️ 45 图 / 15 缓存 / 22 测试"]
         review["🔍 四轮审稿闭环"]
         ppt["📚 复试 PPT"]
     end
@@ -408,6 +408,13 @@ flowchart TB
 - 简化披露：PO 一阶、旋翼实心盘、均匀层平板近似；识别率为 6 次重复
   mean±std（数据/划分/模型种子逐次变化），95% CI 按正态近似
   （n=6，见 drone3d_recognition.json 的 ci_method 字段）。
+- 噪声模型稳健性（fig45，data/drone3d_fluctuation.json）：固定地板 /
+  χ²（Swerling I）/ 对数正态（σ=0.5）三种协议下识别率退化趋势一致
+  （fp=0/8/9.5/12/14 GHz → fixed 100/100/99.4±0.6/63.9±2.4/
+  37.6±4.6%；χ² 100/100/99.6±0.4/66.5±2.9/44.9±4.3%；对数正态
+  100/100/100.0±0.0/64.3±4.2/47.6±2.3%），结论对噪声模型稳健；
+  χ²/对数正态建模参照黄勇等（2011）对无人机动态 RCS 的统计研究，
+  与田鹤等（2025）RCS 序列统计识别的方法差异见 1.2。
 
 ## 5 结论与展望
 
@@ -418,7 +425,7 @@ flowchart TB
   时变等离子体、多目标跟踪（DLSTM+RCS）、共形壳 × 旋翼复合回波
   全波验证（当前 A/C 结论为平板窄带近似）、国际数据库查新。
 
-## 附录 A 图表清单（当前 44 图，RCS 均 2D TMz 单位长度；fig41-44 为 3D）
+## 附录 A 图表清单（当前 45 图，RCS 均 2D TMz 单位长度；fig41-45 为 3D）
 | 图 | 内容 | 来源脚本 | 数据缓存 |
 |---|---|---|---|
 | fig1-2 | PML/介质 1D 验证 | demo_1d.py | - |
@@ -451,6 +458,7 @@ flowchart TB
 | fig42 | 3D 四旋翼三角网格 | demo_drone3d.py | drone3d_rcs.json |
 | fig43 | 3D 无人机 PO RCS 方向图 | demo_drone3d.py | drone3d_rcs.json |
 | fig44 | 3D 等离子体因子 + RCS 识别 | demo_drone3d_recognition.py | drone3d_recognition.json |
+| fig45 | 3D 识别噪声模型稳健性 | demo_drone3d_recognition.py | drone3d_fluctuation.json |
 
 ## 附录 B 复现说明
 

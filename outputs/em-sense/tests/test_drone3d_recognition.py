@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
 
 from demo_drone3d_recognition import (
-    N_RUNS, NOISE_FLOOR_DBSM, gen_dataset,
+    N_RUNS, NOISE_FLOOR_DBSM, _fluctuation, gen_dataset,
 )
 from src.recognition import MLP, accuracy
 from src.recognition_data import standardize, train_test_split
@@ -53,6 +53,29 @@ def test_mc_seed_reproducible():
 def test_mc_run_count():
     """MC 重复次数应 ≥3（当前 6）。"""
     assert N_RUNS >= 3
+
+
+def test_fluctuation_models():
+    """起伏因子均值 ≈1、恒正；chi2/对数正态与 fixed 不同。"""
+    rng = np.random.default_rng(0)
+    for kind in ("chi2", "lognormal"):
+        f = _fluctuation(rng, kind, 20000)
+        assert f.min() > 0.0
+        assert abs(f.mean() - 1.0) < 0.05, (kind, f.mean())
+    assert np.allclose(_fluctuation(rng, "fixed", 10), 1.0)
+
+
+def test_gen_dataset_fluct_shapes():
+    """三种噪声模型的输出形状一致；fixed 与默认路径一致。"""
+    clean = np.array([np.full(36, -20.0), np.full(36, -10.0),
+                      np.full(36, -15.0)])
+    X0, y0, _ = gen_dataset(clean, 8.0, 30, seed=1)
+    Xf, yf, _ = gen_dataset(clean, 8.0, 30, seed=1, fluct="fixed")
+    assert np.array_equal(X0, Xf)
+    for kind in ("chi2", "lognormal"):
+        X, y, _ = gen_dataset(clean, 8.0, 30, seed=1, fluct=kind)
+        assert X.shape == X0.shape and y.shape == y0.shape
+        assert np.all(np.isfinite(X))
 
 
 if __name__ == "__main__":

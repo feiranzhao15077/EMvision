@@ -50,6 +50,8 @@ FP_LIST = (0.0, 8.0, 9.5, 12.0, 14.0)
 N_PER_CLASS = 200
 NOISE_FLOOR_DBSM = -40.0
 N_RUNS = 6
+FLUCT_MODELS = ("fixed", "chi2", "lognormal")
+LOG_SIGMA = 0.5
 
 
 def _db(sigma):
@@ -84,28 +86,102 @@ def build_clean_sequences():
     return np.vstack([quad, wing, sph])
 
 
-def gen_dataset(clean, fp_ghz, n_per_class, seed=0):
-    """等离子体衰减 + 接收机噪声（线性功率域，固定噪声地板）。
+def _fluctuation(rng, kind, n):
+    """均值 1 的正值 RCS 起伏因子。
 
-    噪声地板固定为 NOISE_FLOOR_DBSM（接收机噪声等效 RCS），
-    鞘套衰减直接挤压有效信噪比（与 2D 方向 A 的噪声协议一致）。
-    返回 (X, y, shift_dB)。
+    fixed=1；chi2=χ²₂/2（Swerling I 指数型）；lognormal=对数正态（均值 1）。
+    参照黄勇等（2011）对无人机动态 RCS 的 χ²/对数正态统计建模。
+    """
+    if kind == "fixed":
+        return np.ones(n)
+    if kind == "chi2":
+        return rng.chisquare(2, n) / 2.0
+    if kind == "lognormal":
+        return np.exp(rng.normal(-0.5 * LOG_SIGMA ** 2, LOG_SIGMA, n))
+    raise ValueError(kind)
+
+
+def gen_dataset(clean, fp_ghz, n_per_class, seed=0, fluct="fixed"):
+    """等离子体衰减 + 接收机噪声 + 目标 RCS 起伏（线性功率域）。
+
+    噪声地板固定为 NOISE_FLOOR_DBSM（接收机噪声等效 RCS），鞘套衰减
+    直接挤压有效信噪比。fluct 选择目标起伏模型：fixed（固定地板，
+    相干噪声）/ chi2（Swerling I）/ lognormal（对数正态），
+    参照黄勇等（2011）动态 RCS 统计建模。返回 (X, y, shift_dB)。
     """
     rng = np.random.default_rng(seed)
     factor = plasma_roundtrip_factor(FC, fp_ghz * 1e9, NU, THICK)
     shift = 10.0 * np.log10(factor + 1e-30)
     clean_lin = 10.0 ** (clean / 10.0)          # (3,36) m²
-    sigma_n = np.sqrt(10.0 ** (NOISE_FLOOR_DBSM / 10.0))
+    noise_lin = 10.0 ** (NOISE_FLOOR_DBSM / 10.0)
+    sigma_n = np.sqrt(noise_lin)
     X, y = [], []
     for ci in range(3):
-        amp = np.sqrt(clean_lin[ci] * factor)
+        power = clean_lin[ci] * factor
         for _ in range(n_per_class):
             nz = (rng.standard_normal(len(YAW))
                   + 1j * rng.standard_normal(len(YAW))) / np.sqrt(2.0)
-            obs = np.abs(amp + sigma_n * nz) ** 2
+            if fluct == "fixed":
+                obs = np.abs(np.sqrt(power) + sigma_n * nz) ** 2
+            else:
+                f = _fluctuation(rng, fluct, len(YAW))
+                obs = power * f + noise_lin * np.abs(nz) ** 2
             X.append(10.0 * np.log10(obs + 1e-30))
             y.append(ci)
     return np.array(X), np.array(y), shift
+
+
+def run_fluctuation_comparison(clean):
+    """固定地板 vs χ² vs 对数正态：识别率 vs fp（6 次重复），fig45。"""
+    out = dict(fp_ghz=list(FP_LIST), n_runs=N_RUNS,
+               noise_floor_dbsm=NOISE_FLOOR_DBSM,
+               lognormal_sigma=LOG_SIGMA, models={})
+    fig, ax = plt.subplots(figsize=(7.8, 4.8))
+    colors = {"fixed": "#1f77b4", "chi2": "#2ca02c",
+              "lognormal": "#d62728"}
+    labels = {"fixed": "固定地板", "chi2": "χ² 起伏 (Swerling I)",
+              "lognormal": "对数正态起伏"}
+    for kind in FLUCT_MODELS:
+        means, stds = [], []
+        for fp in FP_LIST:
+            accs = []
+            for r in range(N_RUNS):
+                X, y, _ = gen_dataset(clean, fp, N_PER_CLASS, seed=r,
+                                      fluct=kind)
+                Xtr, ytr, Xte, yte = train_test_split(X, y,
+                                                      test_frac=0.2,
+                                                      seed=r)
+                Xtr, Xte, _ = standardize(Xtr, Xte)
+                m = MLP(3, hidden=32, lr=0.08, epochs=150, batch=32,
+                        seed=r).fit(Xtr, ytr)
+                accs.append(accuracy(yte, m.predict(Xte)))
+            means.append(float(np.mean(accs)))
+            stds.append(float(np.std(accs)))
+        out["models"][kind] = dict(accuracy_mean=means,
+                                   accuracy_std=stds)
+        ax.errorbar(FP_LIST, [100 * m for m in means],
+                    yerr=[100 * s for s in stds], fmt="o-", lw=1.4,
+                    capsize=4, color=colors[kind], label=labels[kind])
+        print("起伏模型 %-8s: %s"
+              % (kind, ["%.1f±%.1f" % (100 * m, 100 * s)
+                        for m, s in zip(means, stds)]))
+    ax.axhline(100.0 / 3, color="k", ls="--", lw=1.0,
+               label="随机水平 33%")
+    ax.set_xlabel("等离子体频率 fp (GHz)")
+    ax.set_ylabel("识别率 (%)")
+    ax.set_ylim(0, 105)
+    ax.set_title("3D 识别对噪声模型稳健性（6 次重复 mean±std）")
+    ax.legend(fontsize=8)
+    ax.grid(alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(os.path.join(FIGDIR, "fig45_drone3d_fluctuation.png"),
+                dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    with open(os.path.join(DATADIR, "drone3d_fluctuation.json"), "w",
+              encoding="utf-8") as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=2)
+    print("已保存 figures/fig45_drone3d_fluctuation.png")
+    print("已缓存 data/drone3d_fluctuation.json")
 
 
 def main():
@@ -205,6 +281,8 @@ def main():
     plt.close(fig)
     print("已保存 figures/fig44_drone3d_recognition.png")
     print("已缓存 data/drone3d_recognition.json")
+
+    run_fluctuation_comparison(clean)
 
 
 if __name__ == "__main__":

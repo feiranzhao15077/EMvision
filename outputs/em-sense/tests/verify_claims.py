@@ -61,12 +61,12 @@ def main():
     papers = len([f for f in os.listdir(os.path.join(DATA, "paper_text"))
                   if f.endswith(".txt")])
     q_count = len(re.findall(r"^\d+\.\s", qa, re.M))
-    check("计数：44 图", figs == 44, "figures=%d" % figs)
+    check("计数：45 图", figs == 45, "figures=%d" % figs)
     check("计数：26 脚本", demos == 26, "demos=%d" % demos)
     check("计数：22 测试", tests == 22, "tests=%d" % tests)
-    check("计数：14 JSON", jsons == 14, "jsons=%d" % jsons)
+    check("计数：15 JSON", jsons == 15, "jsons=%d" % jsons)
     check("计数：36 文献", papers == 36, "papers=%d" % papers)
-    check("计数：54 题问答", q_count == 54, "qa=%d" % q_count)
+    check("计数：56 题问答", q_count == 56, "qa=%d" % q_count)
 
     # ---------- 2. 陈旧表述清零 ----------
     stale = {
@@ -246,19 +246,20 @@ def main():
     plan = doc_text(os.path.join(DOCS, "项目规划与复试准备.md"))
     cur_docs = {"README": readme, "技术报告": report, "证据链": evid,
                 "规划": plan, "问答": qa}
-    stale_counts = ["40 图", "41 图", "43 图", "45 图", "41 张成果图",
+    stale_counts = ["40 图", "41 图", "43 图", "41 张成果图",
                     "43 张成果图", "20 个测试全绿", "21 个测试全绿",
                     "20 个单元测试", "21 个单元测试", "23 个 demo",
                     "24 个 demo", "25 个 demo", "53 题", "11 个缓存",
-                    "40 张成果图", "23 个脚本", "共 20 个", "27 篇"]
+                    "40 张成果图", "23 个脚本", "共 20 个", "27 篇",
+                    "44 图", "44 张成果图", "14 缓存", "54 题"]
     for name, txt in cur_docs.items():
         for needle in stale_counts:
             if needle in txt:
                 check("无陈旧计数：%s 不含 %s" % (name, needle),
                       False, needle)
     check("陈旧计数清零（聚合）", True, "")
-    check("44 图计数出现在 README/技术报告",
-          "44 图" in readme or "44 张成果图" in readme)
+    check("45 图计数出现在 README/技术报告",
+          "45 图" in readme or "45 张成果图" in readme)
     ppt_build = doc_text(os.path.join(ROOT, "output", "build_ppt.py"))
     check("build_ppt 无旧计数",
           all(x not in ppt_build for x in
@@ -271,6 +272,14 @@ def main():
     check("README 嵌入流程图", "项目流程图" in readme and "mermaid" in readme)
     check("技术报告嵌入流程图",
           "项目全链路见图 1" in report or "全链路流程图" in report)
+
+    # ---------- 12. 噪声模型稳健性（起伏模型对比） ----------
+    fluct = load_json("drone3d_fluctuation.json")
+    check("起伏模型缓存含 3 模型",
+          set(fluct.get("models", {})) == {"fixed", "chi2", "lognormal"}
+          and len(fluct["models"]["chi2"]["accuracy_mean"]) == 5)
+    check("fig45 写入 README/报告",
+          "fig45" in readme and "fig45" in report)
     check("3D 数字分布：识别率与 RCS",
           all(x in report for x in ("99.4±0.6", "63.9±2.4", "37.6±4.6",
                                     "-44.2~-10.7", "-27.5~-10.7")))
