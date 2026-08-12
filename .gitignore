@@ -7,3 +7,6 @@ __pycache__/
 
 # 临时文件
 *.tmp
+
+# 知网论文全文抽取文本（版权，不纳入版本管理）
+outputs/em-sense/data/paper_text/

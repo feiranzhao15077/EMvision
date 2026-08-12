@@ -147,6 +147,13 @@ Drude 等离子体鞘套建模、无人机目标几何建模与旋翼微多普�
 - 71 km 鞘套：HRRP 崩到 25.0%，微多普勒 54.2% 稳健，
   拼接融合 42.4% 反被拖累 → 需要可靠性加权/决策级融合。
 
+### 4.12 Monte-Carlo 统计（fig36）
+- 叶片数分类（8 次）：Softmax 87.5±2.4%、MLP 91.2±2.5%；
+- 透过鞘套（6 次）：0/8/9.5/12 GHz → 99.2±0.7 / 99.2±0.8 /
+  95.9±1.1 / 51.3±3.4%；
+- 融合（6 次）：无鞘套 76.7±3.3%（互补收益显著）；鞘套下 48.6±5.4%
+  ≈ 微多普勒 48.4±3.4%——收益被抹平，需要可靠性加权融合。
+
 ## 5 结论与展望
 
 - 结论：完整链路可行；鞘套对可探测性"双刃剑"；可解释特征 + 浅层网络
@@ -178,6 +185,7 @@ Drude 等离子体鞘套建模、无人机目标几何建模与旋翼微多普�
 | fig33 | 时变鞘套×HRRP | demo_hr_timevarying.py |
 | fig34 | FDTD 共形壳包覆无人机 | demo_drone_plasma.py |
 | fig35 | 多特征融合对比 | demo_fusion.py |
+| fig36 | Monte-Carlo 统计误差棒 | demo_statistics.py |
 
 ## 附录 B 复现说明
 
@@ -209,6 +217,7 @@ python scripts/demo_recognition_3d.py
 python scripts/demo_hr_timevarying.py
 python scripts/demo_drone_plasma.py
 python scripts/demo_fusion.py
+python scripts/demo_statistics.py
 ```
 
 ## 附录 C 文献列表
