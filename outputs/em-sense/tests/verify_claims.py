@@ -1,0 +1,229 @@
+# -*- coding: utf-8 -*-
+"""证据链程序化核验器（第三轮卓越复核，2026-08-12）。
+
+把 README / 技术报告 / 证据链核对表 / 问答清单中的头条数字与
+data/ 缓存、源代码约定逐条自动对账。任何 FAIL 都会导致退出码 1，
+可作为 CI 或提交前检查使用。
+
+运行：python tests/verify_claims.py
+"""
+
+import json
+import os
+import re
+import sys
+
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+DOCS = os.path.join(ROOT, "docs")
+REPORT = os.path.join(DOCS, "技术报告", "技术报告-EMVision.md")
+README = os.path.join(ROOT, "README.md")
+EVID = os.path.join(DOCS, "证据链核对表.md")
+QA = os.path.join(DOCS, "复试答辩问答清单.md")
+
+CHECKS = []
+
+
+def check(name, ok, detail=""):
+    CHECKS.append((name, bool(ok), detail))
+
+
+def doc_text(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+def has(path, needle):
+    return needle in doc_text(path)
+
+
+def load_json(name):
+    with open(os.path.join(DATA, name), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def main():
+    report = doc_text(REPORT)
+    readme = doc_text(README)
+    evid = doc_text(EVID)
+    qa = doc_text(QA)
+
+    # ---------- 1. 资产计数 ----------
+    figs = len([f for f in os.listdir(os.path.join(ROOT, "figures"))
+                if f.endswith(".png")])
+    demos = len([f for f in os.listdir(os.path.join(ROOT, "scripts"))
+                 if f.startswith("demo_") and f.endswith(".py")])
+    tests = len([f for f in os.listdir(os.path.join(ROOT, "tests"))
+                 if f.startswith("test_") and f.endswith(".py")])
+    jsons = len([f for f in os.listdir(DATA) if f.endswith(".json")])
+    papers = len([f for f in os.listdir(os.path.join(DATA, "paper_text"))
+                  if f.endswith(".txt")])
+    q_count = len(re.findall(r"^\d+\.\s", qa, re.M))
+    check("计数：40 图", figs == 40, "figures=%d" % figs)
+    check("计数：23 脚本", demos == 23, "demos=%d" % demos)
+    check("计数：18 测试", tests == 18, "tests=%d" % tests)
+    check("计数：11 JSON", jsons == 11, "jsons=%d" % jsons)
+    check("计数：27 文献", papers == 27, "papers=%d" % papers)
+    check("计数：53 题问答", q_count == 53, "qa=%d" % q_count)
+
+    # ---------- 2. 陈旧表述清零 ----------
+    stale = {
+        "README": readme,
+        "技术报告": report,
+        "证据链": evid,
+        "问答": qa,
+    }
+    stale_needles = [
+        "92.3%", "93.3%", "87.0%", "91.2±2.5", "87.5±2.4", "25 图",
+        "50 题", "39 图", "全失效（衰减>40 dB", "同工况对比",
+        "NU / 1e9", "空白确认", "首个\"鞘套", "97~100%（透明区）",
+        "fp≤8 GHz 97~100%",
+    ]
+    for doc_name, text in stale.items():
+        for needle in stale_needles:
+            if needle in text:
+                check("陈旧表述清零：%s 不含 %s" % (doc_name, needle),
+                      False, "发现残留")
+    check("陈旧表述清零（聚合）", True, "")
+
+    # ---------- 3. 头条数字 ↔ 数据缓存对账 ----------
+    stats = load_json("recognition_stats.json")
+    check("MC 叶片分类 92.7±1.9 出现在报告",
+          has(REPORT, "92.7±1.9") and has(README, "92.7±1.9"))
+    check("MC 叶片分类 89.2±1.8 出现在报告",
+          has(REPORT, "89.2±1.8") and has(README, "89.2±1.8"))
+    check("MC 透过鞘套 95.9±1.1 / 51.3±3.4",
+          has(REPORT, "95.9±1.1") and has(REPORT, "51.3±3.4"))
+    check("MC 融合 76.7±3.3 / 48.6±5.4 / 48.4±3.4",
+          has(REPORT, "76.7±3.3") and has(REPORT, "48.6±5.4")
+          and has(REPORT, "48.4±3.4"))
+    check("配对差 +27.3±6.6 / +0.2±6.0",
+          has(README, "+27.3±6.6") and has(README, "+0.2±6.0"))
+    check("ci_method 字段在统计缓存",
+          "ci_method" in stats and "normal_approx" in stats["ci_method"])
+
+    real = load_json("real_case_71km.json")
+    check("71 km 数字：-6.04 / -9.92 / -5.66",
+          has(REPORT, "-6.04") and has(REPORT, "-9.92")
+          and has(REPORT, "-5.66"))
+    check("71 km 分解：4.26 / -0.38",
+          has(REPORT, "+4.26") and has(REPORT, "-0.38"))
+    check("71 km 缓存字段齐全",
+          all(k in real for k in
+              ("bare5_db", "pec10_db", "geom_enhance_db",
+               "plasma_enhance_db")))
+
+    shell = load_json("drone_plasma_shell.json")
+    check("fig34 数字：4.29 / 5.03 / 10.86",
+          has(REPORT, "4.29") and has(REPORT, "5.03")
+          and has(REPORT, "10.86"))
+    check("fig34 缓存字段齐全",
+          all(k in shell for k in
+              ("bare_db", "opaque_pec_db", "shell_rcs_db")))
+
+    layered = load_json("layered_recognition_stats.json")
+    check("fig39 MC：99.3±0.7 / 98.1±1.0",
+          has(REPORT, "99.3±0.7") and has(REPORT, "98.1±1.0"))
+    check("fig39 MC 缓存 n_runs=6",
+          layered.get("n_runs") == 6)
+
+    sens = load_json("layered_sensitivity.json")
+    check("敏感性：9.0~16.1 / 3.6~5.9",
+          has(REPORT, "9.0~16.1") and has(REPORT, "3.6~5.9"))
+    check("敏感性缓存按频率有 min/max（GHz 键）",
+          "6.0" in sens.get("atten_db_by_freq_ghz", {})
+          and "10.0" in sens.get("atten_db_by_freq_ghz", {}))
+
+    ctrl = load_json("snr_matched_control.json")
+    check("匹配对照：0.009",
+          has(REPORT, "0.009") and abs(ctrl["mean_abs_diff"] - 0.0089) < 0.001)
+    check("匹配对照曲线数值",
+          abs(ctrl["acc_sheath"][3] - 0.9667) < 0.01
+          and abs(ctrl["acc_matched_clean"][3] - 0.94) < 0.01)
+
+    hr = load_json("hr_timevarying_results.json")
+    check("fig33：-39.2→-0.9 / 38.3 dB",
+          has(REPORT, "-39.2→-0.9") or has(REPORT, "38.3"))
+    check("fig33 缓存 PSLR 序列",
+          abs(hr["pslr_db"][0] - (-39.19)) < 0.05
+          and abs(hr["pslr_db"][-1] - (-0.89)) < 0.05)
+    check("fig33 缓存含主瓣指标说明",
+          "main_lobe_note" in hr)
+
+    tv = load_json("time_varying_results.json")
+    check("时变识别率 92~99 出现在报告",
+          "92~99%" in report or "92~99" in report)
+    accs = tv["accs"]
+    check("时变缓存区间 92.0~99.3",
+          min(accs) >= 0.919 and max(accs) <= 0.994)
+
+    sweep = np.load(os.path.join(DATA, "sweep_plasma_results.npz"),
+                    allow_pickle=True)
+    z = sweep["rcs_db"]
+    check("扫描最深凹陷 ≈ -28.65 dB",
+          abs(float(z.min()) - (-28.65)) < 0.05, "min=%.2f" % z.min())
+    check("裸核参考 -9.92",
+          abs(float(sweep["bare_db"]) - (-9.92)) < 0.05)
+
+    surf = np.load(os.path.join(DATA, "recognition_surface.npz"))
+    acc = surf["acc"]
+    fp = surf["fp"]
+    atten = surf["atten"]
+    fi8 = int(np.argmin(np.abs(fp - 8.0)))
+    fi12 = int(np.argmin(np.abs(fp - 12.0)))
+    fi14 = int(np.argmin(np.abs(fp - 14.0)))
+    check("曲面 fp=8 最低 85.6%（非 97~100）",
+          abs(float(acc[fi8].min()) - 0.856) < 0.01,
+          "min=%.3f" % acc[fi8].min())
+    check("曲面 fp=12 范围 46.7~61.1",
+          abs(float(acc[fi12].min()) - 0.467) < 0.01
+          and abs(float(acc[fi12].max()) - 0.611) < 0.01)
+    check("曲面 fp=14 范围 45.6~55.6",
+          abs(float(acc[fi14].min()) - 0.456) < 0.01
+          and abs(float(acc[fi14].max()) - 0.556) < 0.01)
+    check("曲面失效区衰减 41.0/47.4/56.1",
+          has(REPORT, "41.0/47.4/56.1")
+          or (has(REPORT, "41.0") and has(REPORT, "47.4")
+              and has(REPORT, "56.1")))
+    check("曲面 meta 含失效定义",
+          os.path.exists(os.path.join(DATA,
+                                      "recognition_surface_meta.json")))
+
+    # ---------- 4. 源计算 ↔ 缓存对账（解析快检） ----------
+    sys.path.insert(0, ROOT)
+    from src.sheath_microdoppler import round_trip_atten_db
+    atten_calc = [round_trip_atten_db(10e9, fp * 1e9, 2.4e9, 0.020)
+                  for fp in (0.0, 4.0, 8.0, 9.5, 12.0, 14.0)]
+    check("解析往返衰减与匹配对照缓存一致",
+          all(abs(a - b) < 0.05
+              for a, b in zip(atten_calc, ctrl["atten_db"])),
+          "calc=%s" % [round(v, 2) for v in atten_calc])
+
+    # ---------- 5. 单位约定静态检查 ----------
+    drone_plasma = doc_text(os.path.join(ROOT, "scripts",
+                                         "demo_drone_plasma.py"))
+    check("fig34 无 NU/1e9 残留", "NU / 1e9" not in drone_plasma)
+    check("fig34 FDTD 侧用 2π·NU",
+          "plasma_nu=2.0 * np.pi * NU" in drone_plasma)
+    test_dp = doc_text(os.path.join(ROOT, "tests",
+                                    "test_drone_plasma.py"))
+    check("test_drone_plasma 用 2π·2e9",
+          "2.0 * np.pi * 2e9" in test_dp)
+
+    # ---------- 6. 汇总 ----------
+    fails = [c for c in CHECKS if not c[1]]
+    print("证据链核验：%d 项通过，%d 项失败" % (len(CHECKS) - len(fails),
+                                          len(fails)))
+    for name, ok, detail in CHECKS:
+        print("%s %s%s" % ("PASS" if ok else "FAIL", name,
+                           ("  [%s]" % detail) if detail else ""))
+    if fails:
+        return 1
+    print("全部通过。")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

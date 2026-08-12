@@ -135,10 +135,10 @@ def main():
               encoding="utf-8") as fh:
         json.dump(dict(fp_peak_hz=FP_PEAK, nu_hz=NU, total_m=TOTAL_M,
                        exp_grid=list(exp_grid), layer_grid=list(layer_grid),
-                       atten_db_by_freq={
-                           str(f): dict(min=min(scan[f / 1e9]),
-                                        max=max(scan[f / 1e9]),
-                                        n=len(scan[f / 1e9]))
+                       atten_db_by_freq_ghz={
+                           str(f / 1e9): dict(min=min(scan[f / 1e9]),
+                                              max=max(scan[f / 1e9]),
+                                              n=len(scan[f / 1e9]))
                            for f in (6e9, 10e9)}),
                   fh, ensure_ascii=False, indent=2)
     print("已缓存 data/layered_sensitivity.json")
