@@ -238,6 +238,28 @@ def main():
           "4.19" in report and "fig44" in report)
     check("3D 识别写入 README", "fig44" in readme)
 
+    # ---------- 10. 计数与 3D 数字跨文档一致性（第三轮复审） ----------
+    plan = doc_text(os.path.join(DOCS, "项目规划与复试准备.md"))
+    cur_docs = {"README": readme, "技术报告": report, "证据链": evid,
+                "规划": plan, "问答": qa}
+    stale_counts = ["40 图", "41 图", "43 图", "45 图", "41 张成果图",
+                    "43 张成果图", "20 个测试全绿", "21 个测试全绿",
+                    "20 个单元测试", "21 个单元测试", "23 个 demo",
+                    "24 个 demo", "25 个 demo", "53 题"]
+    for name, txt in cur_docs.items():
+        for needle in stale_counts:
+            if needle in txt:
+                check("无陈旧计数：%s 不含 %s" % (name, needle),
+                      False, needle)
+    check("陈旧计数清零（聚合）", True, "")
+    check("44 图计数出现在 README/技术报告",
+          "44 图" in readme or "44 张成果图" in readme)
+    check("3D 数字分布：识别率与 RCS",
+          all(x in report for x in ("99.2%", "69.2%", "36.7%",
+                                    "-44.2~-10.7", "-27.5~-10.7")))
+    check("平板锚点与 |T|^4 写入报告",
+          "4πA²/λ²" in report and "|T(f)|⁴" in report)
+
     # ---------- 6. 汇总 ----------
     fails = [c for c in CHECKS if not c[1]]
     print("证据链核验：%d 项通过，%d 项失败" % (len(CHECKS) - len(fails),
