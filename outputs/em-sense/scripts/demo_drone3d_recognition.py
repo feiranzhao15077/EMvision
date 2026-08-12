@@ -1,0 +1,195 @@
+# -*- coding: utf-8 -*-
+"""阶段 5.3/5.4：3D 等离子体因子 + RCS 序列接入识别（fig44）。
+
+三类目标（四旋翼 / 固定翼 / 球）的 RCS-vs-偏航序列（10 GHz，36 点），
+乘以等离子体往返因子 |T|⁴（fp 扫描），叠加测量噪声后训练 MLP 分类。
+复现 2D 方向 A 的叙事：透过鞘套识别退化来自有效信噪比挤压。
+
+产出：fig44_drone3d_recognition.png + data/drone3d_recognition.json
+"""
+
+import json
+import os
+import sys
+
+import numpy as np
+import matplotlib
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.environ.setdefault("MPLCONFIGDIR", os.path.join(ROOT, ".mplcache"))
+sys.path.insert(0, ROOT)
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+from src.po3d import (
+    plasma_roundtrip_factor, po_backscatter_sigma, radial_normals,
+    uv_sphere_mesh,
+)
+from src.recognition import MLP, accuracy, confusion_matrix
+from src.recognition_data import standardize, train_test_split
+from src.target3d import fixed_wing_mesh, quadrotor_mesh
+
+plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "SimSun"]
+plt.rcParams["axes.unicode_minus"] = False
+
+FIGDIR = os.path.join(ROOT, "figures")
+DATADIR = os.path.join(ROOT, "data")
+os.makedirs(FIGDIR, exist_ok=True)
+os.makedirs(DATADIR, exist_ok=True)
+
+FC = 10e9
+KC = 2.0 * np.pi * FC / 299792458.0
+KHAT = np.array([1.0, 0.0, 0.0])
+E0 = np.array([0.0, 0.0, 1.0])
+YAW = np.arange(0, 360, 10)
+NU = 2.4e9
+THICK = 0.020
+FP_LIST = (0.0, 8.0, 9.5, 12.0, 14.0)
+NOISE_DB = 3.0
+N_PER_CLASS = 200
+NOISE_FLOOR_DBSM = -40.0
+
+
+def _db(sigma):
+    return 10.0 * np.log10(sigma + 1e-30)
+
+
+def _rcs_seq(mesh_builder):
+    res = mesh_builder()
+    verts, faces, normals = res[0], res[1], res[2]
+    subdiv = 8 if mesh_builder.__name__ == "sphere" else 32
+    seq = []
+    for yaw in YAW:
+        if mesh_builder.__name__ == "sphere":
+            v, f, n = verts, faces, normals
+        else:
+            v, f, n, _ = mesh_builder(yaw_deg=yaw)
+        seq.append(_db(po_backscatter_sigma(
+            v, f, KC, khat=KHAT, normals=n, e0=E0, subdiv=subdiv)))
+    return np.array(seq)
+
+
+def sphere():
+    v, f = uv_sphere_mesh(48, 72, radius=0.12)
+    return v, f, radial_normals(v)
+
+
+def build_clean_sequences():
+    """三类目标的干净 RCS 序列（dBsm，36 点）。"""
+    quad = _rcs_seq(quadrotor_mesh)
+    wing = _rcs_seq(fixed_wing_mesh)
+    sph = _rcs_seq(sphere)
+    return np.vstack([quad, wing, sph])
+
+
+def gen_dataset(clean, fp_ghz, n_per_class, seed=0):
+    """等离子体衰减 + 接收机噪声（线性功率域，固定噪声地板）。
+
+    噪声地板固定为 NOISE_FLOOR_DBSM（接收机噪声等效 RCS），
+    鞘套衰减直接挤压有效信噪比（与 2D 方向 A 的噪声协议一致）。
+    返回 (X, y, shift_dB)。
+    """
+    rng = np.random.default_rng(seed)
+    factor = plasma_roundtrip_factor(FC, fp_ghz * 1e9, NU, THICK)
+    shift = 10.0 * np.log10(factor + 1e-30)
+    clean_lin = 10.0 ** (clean / 10.0)          # (3,36) m²
+    sigma_n = np.sqrt(10.0 ** (NOISE_FLOOR_DBSM / 10.0))
+    X, y = [], []
+    for ci in range(3):
+        amp = np.sqrt(clean_lin[ci] * factor)
+        for _ in range(n_per_class):
+            nz = (rng.standard_normal(len(YAW))
+                  + 1j * rng.standard_normal(len(YAW))) / np.sqrt(2.0)
+            obs = np.abs(amp + sigma_n * nz) ** 2
+            X.append(10.0 * np.log10(obs + 1e-30))
+            y.append(ci)
+    return np.array(X), np.array(y), shift
+
+
+def main():
+    clean = build_clean_sequences()
+    print("三类目标干净 RCS 序列（dBsm）:")
+    for i, name in enumerate(("quad", "wing", "sphere")):
+        print("  %-7s %.1f ~ %.1f" % (name, clean[i].min(),
+                                      clean[i].max()))
+
+    accs, shifts = [], []
+    cm0 = None
+    for fp in FP_LIST:
+        X, y, shift = gen_dataset(clean, fp, N_PER_CLASS, seed=0)
+        Xtr, ytr, Xte, yte = train_test_split(X, y, test_frac=0.2, seed=1)
+        Xtr, Xte, _ = standardize(Xtr, Xte)
+        m = MLP(3, hidden=32, lr=0.08, epochs=150, batch=32,
+                seed=0).fit(Xtr, ytr)
+        a = accuracy(yte, m.predict(Xte))
+        accs.append(a)
+        shifts.append(shift)
+        if fp == 0.0:
+            cm0 = confusion_matrix(yte, m.predict(Xte), 3)
+        print("fp=%5.1f GHz  衰减 %.1f dB -> 识别率 %.1f%%"
+              % (fp, -shift, 100 * a))
+
+    out = dict(fc_hz=FC, nu_hz=NU, thickness_m=THICK, noise_db=NOISE_DB,
+               n_per_class=N_PER_CLASS, yaw_deg=list(map(int, YAW)),
+               clean_sequences_db={n: clean[i].tolist()
+                                   for i, n in enumerate(
+                                       ("quad", "wing", "sphere"))},
+               fp_ghz=list(FP_LIST),
+               roundtrip_atten_db=[-s for s in shifts],
+               accuracy=[float(a) for a in accs],
+               confusion_fp0=cm0.tolist() if cm0 is not None else None,
+               noise_floor_dbsm=NOISE_FLOOR_DBSM,
+               note="3D RCS 序列(36 点) + |T|^4 等离子体往返因子 + "
+                    "线性功率域固定噪声地板（-40 dBsm），MLP 单次"
+                    "运行；与 2D 方向 A 同口径")
+    with open(os.path.join(DATADIR, "drone3d_recognition.json"), "w",
+              encoding="utf-8") as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=2)
+
+    fig, axes = plt.subplots(1, 3, figsize=(15.5, 4.6))
+    ax = axes[0]
+    names = ("四旋翼", "固定翼", "球")
+    colors = ("#1f77b4", "#2ca02c", "#d62728")
+    for i, (n, c) in enumerate(zip(names, colors)):
+        ax.plot(YAW, clean[i], "o-", ms=3, lw=1.3, color=c, label=n)
+    ax.set_xlabel("偏航角 (deg)")
+    ax.set_ylabel("RCS (dBsm)")
+    ax.set_title("(a) 三类目标干净 RCS 序列")
+    ax.legend(fontsize=8)
+    ax.grid(alpha=0.3)
+
+    ax = axes[1]
+    ax.plot(FP_LIST, [100 * a for a in accs], "o-", lw=1.6,
+            color="#d62728")
+    ax.axhline(100.0 / 3, color="k", ls="--", lw=1.0,
+               label="随机水平 33%")
+    ax.set_xlabel("等离子体频率 fp (GHz)")
+    ax.set_ylabel("识别率 (%)")
+    ax.set_ylim(0, 105)
+    ax.set_title("(b) 透过 3D 鞘套识别率（|T|⁴ 衰减）")
+    ax.legend(fontsize=8)
+    ax.grid(alpha=0.3)
+
+    ax = axes[2]
+    im = ax.imshow(cm0, cmap="Blues")
+    ax.set_xticks(range(3)); ax.set_yticks(range(3))
+    ax.set_xticklabels(names); ax.set_yticklabels(names)
+    for i in range(3):
+        for j in range(3):
+            ax.text(j, i, "%d" % cm0[i, j], ha="center", va="center")
+    ax.set_xlabel("预测"); ax.set_ylabel("真实")
+    ax.set_title("(c) 无鞘套混淆矩阵（测试集 %d 样本）"
+                 % int(N_PER_CLASS * 3 * 0.2))
+    fig.suptitle("3D RCS 序列识别：等离子体衰减 vs 目标类型（10 GHz）",
+                 y=1.03)
+    fig.tight_layout()
+    fig.savefig(os.path.join(FIGDIR, "fig44_drone3d_recognition.png"),
+                dpi=150, bbox_inches="tight")
+    plt.close(fig)
+    print("已保存 figures/fig44_drone3d_recognition.png")
+    print("已缓存 data/drone3d_recognition.json")
+
+
+if __name__ == "__main__":
+    main()

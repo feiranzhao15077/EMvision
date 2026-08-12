@@ -61,10 +61,10 @@ def main():
     papers = len([f for f in os.listdir(os.path.join(DATA, "paper_text"))
                   if f.endswith(".txt")])
     q_count = len(re.findall(r"^\d+\.\s", qa, re.M))
-    check("计数：43 图", figs == 43, "figures=%d" % figs)
-    check("计数：25 脚本", demos == 25, "demos=%d" % demos)
-    check("计数：21 测试", tests == 21, "tests=%d" % tests)
-    check("计数：13 JSON", jsons == 13, "jsons=%d" % jsons)
+    check("计数：44 图", figs == 44, "figures=%d" % figs)
+    check("计数：26 脚本", demos == 26, "demos=%d" % demos)
+    check("计数：22 测试", tests == 22, "tests=%d" % tests)
+    check("计数：14 JSON", jsons == 14, "jsons=%d" % jsons)
     check("计数：27 文献", papers == 27, "papers=%d" % papers)
     check("计数：54 题问答", q_count == 54, "qa=%d" % q_count)
 
@@ -228,6 +228,15 @@ def main():
     check("3D 无人机写入报告（4.18）",
           "4.18" in report and "fig42" in report and "fig43" in report)
     check("3D 无人机写入 README", "fig42" in readme and "fig43" in readme)
+
+    # ---------- 9. 3D 等离子体因子与 RCS 识别 ----------
+    rec3d = load_json("drone3d_recognition.json")
+    accs3d = rec3d.get("accuracy", [])
+    check("3D 识别缓存完整且随 fp 退化",
+          len(accs3d) == 5 and accs3d[0] > accs3d[-1])
+    check("3D 识别写入报告（4.19）",
+          "4.19" in report and "fig44" in report)
+    check("3D 识别写入 README", "fig44" in readme)
 
     # ---------- 6. 汇总 ----------
     fails = [c for c in CHECKS if not c[1]]

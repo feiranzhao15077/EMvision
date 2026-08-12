@@ -312,6 +312,25 @@ RCS 为 2D TMz 单位长度量（dB·m），与三维整机结果只做定性对
   不含多次散射与边缘绕射；
 - 下一步：3D 特征接入识别管道（5.3 等离子体 3D 化、5.4 识别）。
 
+### 4.19 3D 等离子体因子与 RCS 序列识别（fig44，data/drone3d_recognition.json）
+- 等离子体 3D 化（5.3）：均匀层往返因子 |T(f)|⁴（`po3d.plasma_roundtrip_factor`，
+  与 2D 方向 A 同口径，窄带、平板在前近似）；
+- 3D 特征接入识别（5.4）：三类目标（四旋翼/固定翼/球）的 RCS-偏航序列
+  （10 GHz，36 点）作为 36 维特征，叠加"固定噪声地板（-40 dBsm）"
+  后训练 MLP；
+- 结果（名义无鞘套 SNR 由目标峰值与噪声地板决定）：
+  | fp (GHz) | 衰减 | 识别率 |
+  |---|---|---|
+  | 0 | 0 dB | 100% |
+  | 8 | 9.0 dB | 100% |
+  | 9.5 | 18.2 dB | 99.2% |
+  | 12 | 41.5 dB | 69.2% |
+  | 14 | 61.0 dB | 36.7% |
+- 结论：3D 侧复现 2D 方向 A 的机制——识别退化由有效信噪比挤压决定，
+  与 fig40 匹配对照的归因一致；均匀标量衰减本身不改变序列形状，
+  只有叠加固定噪声地板后才产生退化（模型修正过程已记录在进度记录）；
+- 简化披露：PO 一阶、旋翼实心盘、均匀层平板近似；单次运行。
+
 ## 5 结论与展望
 
 - 结论：完整链路可行；鞘套对可探测性是"双刃剑"，但定量表述必须
@@ -321,7 +340,7 @@ RCS 为 2D TMz 单位长度量（dB·m），与三维整机结果只做定性对
   时变等离子体、多目标跟踪（DLSTM+RCS）、共形壳 × 旋翼复合回波
   全波验证（当前 A/C 结论为平板窄带近似）、国际数据库查新。
 
-## 附录 A 图表清单（当前 43 图，RCS 均 2D TMz 单位长度；fig41-43 为 3D）
+## 附录 A 图表清单（当前 44 图，RCS 均 2D TMz 单位长度；fig41-44 为 3D）
 | 图 | 内容 | 来源脚本 | 数据缓存 |
 |---|---|---|---|
 | fig1-2 | PML/介质 1D 验证 | demo_1d.py | - |
@@ -353,6 +372,7 @@ RCS 为 2D TMz 单位长度量（dB·m），与三维整机结果只做定性对
 | fig41 | 3D PO vs Mie 可行性原型 | demo_po3d_sphere.py | po3d_sphere_results.json |
 | fig42 | 3D 四旋翼三角网格 | demo_drone3d.py | drone3d_rcs.json |
 | fig43 | 3D 无人机 PO RCS 方向图 | demo_drone3d.py | drone3d_rcs.json |
+| fig44 | 3D 等离子体因子 + RCS 识别 | demo_drone3d_recognition.py | drone3d_recognition.json |
 
 ## 附录 B 复现说明
 
@@ -396,6 +416,7 @@ python scripts/demo_layered_recognition.py
 python scripts/demo_snr_matched_control.py
 python scripts/demo_po3d_sphere.py
 python scripts/demo_drone3d.py
+python scripts/demo_drone3d_recognition.py
 ```
 
 可复现性说明：识别链路（数据/划分/模型）全部固定种子；关键数字均有

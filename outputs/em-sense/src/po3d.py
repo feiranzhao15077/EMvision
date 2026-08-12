@@ -118,3 +118,13 @@ def po_backscatter_sigma(verts, faces, k, khat=None, normals=None, e0=None,
         integral = np.einsum("ij,i,i->j", j_po, a_sub, phase)
     cross_rs = np.cross(rs, np.cross(rs, integral))   # r̂ × (r̂ × I)
     return (k ** 2 / (4.0 * np.pi)) * np.sum(np.abs(cross_rs) ** 2)
+
+
+def plasma_roundtrip_factor(f, fp, nu, thickness):
+    """透过均匀等离子体层的往返功率因子 |T(f)|⁴（窄带、平板在前近似）。
+
+    与 2D 方向 A 的透过鞘套模型同口径：入射衰减 |T|² × 回波衰减 |T|²。
+    """
+    from .sheath_microdoppler import slab_transmission
+    t = slab_transmission(f, fp, nu, thickness)
+    return abs(t) ** 4

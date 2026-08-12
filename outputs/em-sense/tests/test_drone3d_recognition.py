@@ -1,0 +1,44 @@
+# -*- coding: utf-8 -*-
+"""3D RCS 序列识别管道冒烟测试（阶段 5.4）。"""
+
+import os
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+
+from demo_drone3d_recognition import NOISE_FLOOR_DBSM, gen_dataset
+from src.recognition import MLP, accuracy
+from src.recognition_data import standardize, train_test_split
+
+
+def test_pipeline_recognizes_clean_sequences():
+    """合成三分类序列：fp=0 时识别率应很高；衰减增大后下降。"""
+    rng = np.random.default_rng(0)
+    clean = np.array([
+        rng.normal(-20, 3, 36) + 0.0,
+        rng.normal(-10, 3, 36) + 0.0,
+        rng.normal(-15, 0.2, 36) + 0.0,
+    ])
+    X0, y0, shift0 = gen_dataset(clean, 0.0, 80, seed=0)
+    X1, y1, shift1 = gen_dataset(clean, 12.0, 80, seed=0)
+    assert abs(shift0) < 1e-6
+    assert shift1 < shift0
+    assert NOISE_FLOOR_DBSM < 0.0
+    accs = []
+    for X, y in ((X0, y0), (X1, y1)):
+        Xtr, ytr, Xte, yte = train_test_split(X, y, test_frac=0.2, seed=1)
+        Xtr, Xte, _ = standardize(Xtr, Xte)
+        m = MLP(3, hidden=16, lr=0.08, epochs=120, batch=32,
+                seed=0).fit(Xtr, ytr)
+        accs.append(accuracy(yte, m.predict(Xte)))
+    assert accs[0] > 0.85, accs[0]
+    assert accs[1] < accs[0], accs
+
+
+if __name__ == "__main__":
+    test_pipeline_recognizes_clean_sequences()
+    print("drone3d recognition tests passed")

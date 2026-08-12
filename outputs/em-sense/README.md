@@ -274,6 +274,16 @@
 - 简化披露：旋翼实心盘近似、PO 一阶（无多次散射/边缘绕射）；
 - 数据：data/drone3d_rcs.json；图：fig42（网格）、fig43（RCS）。
 
+### 3D 等离子体因子与 RCS 识别（阶段 5.3/5.4 完成，fig44）
+- 等离子体 3D 化：均匀层往返因子 |T|⁴（与 2D 方向 A 同口径）；
+- 3D 特征接入识别：三类目标（四旋翼/固定翼/球）的 RCS-偏航序列
+  （36 点）作特征，固定噪声地板（-40 dBsm）下训练 MLP；
+- 结果：fp=0/8/9.5/12/14 GHz → 100/100/99.2/69.2/36.7%——
+  3D 侧复现 2D 的"有效信噪比挤压"机制；
+- 模型修正记录：均匀标量衰减不改变序列形状，必须先叠加固定噪声
+  地板才有退化（见进度记录）；
+- 数据：data/drone3d_recognition.json；图：fig44。
+
 ## 项目结构
 
 ```
@@ -320,10 +330,11 @@ em-sense/
 │   ├── demo_layered_recognition.py     # 分层修正识别率 MC（fig39）
 │   ├── demo_snr_matched_control.py     # SNR 匹配对照（fig40）
 │   ├── demo_po3d_sphere.py             # 3D PO vs Mie 可行性原型（fig41）
-│   └── demo_drone3d.py                 # 3D 无人机网格 + PO RCS（fig42-43）
-├── tests/                    # 21 个单元测试（全绿）
+│   ├── demo_drone3d.py                 # 3D 无人机网格 + PO RCS（fig42-43）
+│   └── demo_drone3d_recognition.py     # 3D RCS 序列识别（fig44）
+├── tests/                    # 22 个单元测试（全绿）
 ├── docs/                     # 技术报告/证据链/问答/查新/规划
-└── figures/                  # 43 张成果图
+└── figures/                  # 44 张成果图
 ```
 
 ## 运行方法
@@ -424,8 +435,8 @@ python scripts/demo_dielectric.py
 15. ✅ SNR 匹配对照：机制归因从相关性升级为对照支持（fig40）。
 16. ✅ 3D 高频散射可行性原型：PEC 球 PO 面片 vs Mie（误差 1~2%，
     光学定理 1e-16），3D 路线成立（fig41）。
-17. ✅ 阶段 5.1/5.2：3D 无人机三角网格 + PO RCS 方向图（fig42-43）；
-    🔲 5.3 等离子体 3D 化、5.4 接入识别。
+17. ✅ 阶段 5.1-5.4：3D 无人机网格 + PO RCS + 等离子体因子 +
+    RCS 序列识别（fig42-44，退化复现 2D 有效 SNR 机制）。
 18. 🔲 成果整理：技术报告全文（绪论/方法/结果）+ 复试 PPT（10 分钟版）。
 
 文献支撑见 `docs/论文要点与工程借鉴.md`（等离子体）与

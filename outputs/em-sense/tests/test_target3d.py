@@ -9,7 +9,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.po3d import po_backscatter_sigma
-from src.target3d import quadrotor_mesh
+from src.target3d import fixed_wing_mesh, quadrotor_mesh
 
 
 def test_mesh_structure():
@@ -46,6 +46,22 @@ def test_rcs_yaw_90_symmetry():
     assert vals[1] > 0.0
     assert abs(vals[0] - vals[1]) / vals[0] < 0.02
     assert abs(vals[0] - vals[2]) / vals[0] < 1e-6
+
+
+def test_fixed_wing_mesh():
+    """固定翼网格结构与法向朝外。"""
+    verts, faces, normals, parts = fixed_wing_mesh()
+    assert len(verts) > 100 and len(faces) > 100
+    assert np.allclose(np.linalg.norm(normals, axis=1), 1.0)
+    total = sum(len(i) for _, i in parts)
+    assert total == len(faces)
+    for name, fidx in parts:
+        v = verts[faces[fidx]]
+        centroids = v.mean(axis=1)
+        part_c = centroids.mean(axis=0)
+        dot = np.einsum("ij,ij->i", normals[fidx],
+                        centroids - part_c)
+        assert dot.min() > 1e-6, (name, dot.min())
 
 
 if __name__ == "__main__":

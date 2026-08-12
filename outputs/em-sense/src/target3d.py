@@ -157,3 +157,52 @@ def quadrotor_mesh(yaw_deg=0.0, pitch_deg=0.0, roll_deg=0.0):
     verts = verts @ rmat.T
     normals = normals @ rmat.T
     return verts, faces, normals, parts
+
+
+def fixed_wing_mesh(yaw_deg=0.0, pitch_deg=0.0, roll_deg=0.0):
+    """简化固定翼无人机网格（机身 + 主翼 + 尾鳍 + 尾翼）。"""
+    parts_verts, parts_faces, parts_normals, names = [], [], [], []
+
+    v, f, n = _box((0.0, 0.0, 0.03), (0.50, 0.06, 0.08))
+    parts_verts.append(v); parts_faces.append(f); parts_normals.append(n)
+    names.append("body")
+
+    v, f, n = _box((0.0, 0.0, 0.0), (0.12, 1.00, 0.015))
+    parts_verts.append(v); parts_faces.append(f); parts_normals.append(n)
+    names.append("wing")
+
+    v, f, n = _box((-0.22, 0.0, 0.09), (0.02, 0.12, 0.15))
+    parts_verts.append(v); parts_faces.append(f); parts_normals.append(n)
+    names.append("tailfin")
+
+    v, f, n = _box((-0.22, 0.0, 0.03), (0.15, 0.30, 0.01))
+    parts_verts.append(v); parts_faces.append(f); parts_normals.append(n)
+    names.append("tailstab")
+
+    verts = np.vstack(parts_verts)
+    faces, normals, parts = [], [], []
+    vert_offset = 0
+    face_offset = 0
+    for i, (f, n) in enumerate(zip(parts_faces, parts_normals)):
+        faces.append(f + vert_offset)
+        normals.append(n)
+        parts.append((names[i], np.arange(len(f)) + face_offset))
+        vert_offset += len(parts_verts[i])
+        face_offset += len(f)
+    faces = np.vstack(faces)
+    normals = np.vstack(normals)
+
+    yaw = np.deg2rad(yaw_deg)
+    pitch = np.deg2rad(pitch_deg)
+    roll = np.deg2rad(roll_deg)
+    rz = np.array([[np.cos(yaw), -np.sin(yaw), 0],
+                   [np.sin(yaw), np.cos(yaw), 0], [0, 0, 1]])
+    ry = np.array([[np.cos(pitch), 0, np.sin(pitch)],
+                   [0, 1, 0], [-np.sin(pitch), 0, np.cos(pitch)]])
+    rx = np.array([[1, 0, 0],
+                   [0, np.cos(roll), -np.sin(roll)],
+                   [0, np.sin(roll), np.cos(roll)]])
+    rmat = rz @ ry @ rx
+    verts = verts @ rmat.T
+    normals = normals @ rmat.T
+    return verts, faces, normals, parts

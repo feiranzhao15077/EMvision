@@ -9,7 +9,10 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.mie3d import backscatter_sigma
-from src.po3d import po_backscatter_sigma, radial_normals, uv_sphere_mesh
+from src.po3d import (
+    plasma_roundtrip_factor, po_backscatter_sigma, radial_normals,
+    uv_sphere_mesh,
+)
 
 
 def test_po_sphere_matches_mie():
@@ -51,6 +54,15 @@ def test_po_flat_plate():
                                  normals=norms, e0=np.array([1.0, 0.0, 0.0]))
     expected = 4.0 * np.pi * L ** 4 / lam ** 2
     assert abs(sigma - expected) / expected < 1e-6, (sigma, expected)
+
+
+def test_plasma_roundtrip_factor():
+    """|T|⁴ 因子：fp=0 为 1，fp 增大单调衰减（fp<f 与 fp>f 区间）。"""
+    f = 10e9
+    assert abs(plasma_roundtrip_factor(f, 0.0, 2.4e9, 0.02) - 1.0) < 1e-12
+    f1 = plasma_roundtrip_factor(f, 8e9, 2.4e9, 0.02)
+    f2 = plasma_roundtrip_factor(f, 12e9, 2.4e9, 0.02)
+    assert 0.0 < f2 < f1 < 1.0, (f1, f2)
 
 
 if __name__ == "__main__":
