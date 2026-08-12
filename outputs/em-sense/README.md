@@ -244,9 +244,35 @@
 - 证据链核对表：docs/证据链核对表.md（结论 ↔ 图/数据/测试 ↔ 口径与边界）；
 - 技术报告骨架：docs/技术报告/技术报告-EMVision.md（章节 + 验证表 +
   40 图清单 + 复现命令）；
-- 复试问答清单：docs/复试答辩问答清单.md（53 题，按模块分组，
+- 复试问答清单：docs/复试答辩问答清单.md（54 题，按模块分组，
   含审稿修复新增口径）；
 - 审查归档：docs/review/（资料包、R1/R2/R3 审稿报告、交叉综合）。
+
+### 3D 高频散射可行性原型（阶段 5 启动，fig41）
+- 路线判断：无人机在 10~35 GHz 是电大目标，全波 3D FDTD 网格爆炸，
+  行业标准是高频近似（物理光学 PO）；微多普勒模型本身已是 3D 运动学，
+  缺的是 3D 散射截面这一块；
+- **原型验证闭环**：
+  1. 3D PEC 球 Mie 精确解（`src/mie3d.py`）经光学定理自校验
+     （C_ext=C_sca，相对差 <1e-9）；
+  2. PO 面片求解器（`src/po3d.py`，UV 球网格 + 照亮区面片积分）与
+     连续 PO 积分一致（<0.1%）；
+  3. PO vs Mie 背向 RCS：ka=5/10/20/40 误差 -2.0% / -1.8% /
+     -0.1% / +1.4%，并收敛到高频极限 πa²；
+- 数据：data/po3d_sphere_results.json；图：fig41；
+- 结论：3D PO 路线成立，网格需面片约 λ/8 级；下一步是 3D 无人机
+  三角网格 + PO RCS 方向图 + 接入识别管道。
+
+### 3D 无人机网格与 PO RCS（阶段 5.1/5.2 完成，fig42-43）
+- `src/target3d.py`：解析图元组装的 3D 四旋翼三角网格（机身盒 +
+  4 条 45° 机臂 + 4 电机 + 4 旋翼盘，272 顶点 / 492 面片），
+  显式外向法向，支持姿态旋转；
+- PO 面片相位用面内 32×32 子分（≈λ/5.7），新增平板解析锚点
+  σ=4πA²/λ²（误差 <1e-6）；
+- 背向 RCS（10 GHz）：随偏航 -44.2~-10.7 dBsm、随俯仰
+  -27.5~-10.7 dBsm，符合小型四旋翼量级；
+- 简化披露：旋翼实心盘近似、PO 一阶（无多次散射/边缘绕射）；
+- 数据：data/drone3d_rcs.json；图：fig42（网格）、fig43（RCS）。
 
 ## 项目结构
 
@@ -259,6 +285,8 @@ em-sense/
 │   ├── constants.py          # 物理常数
 │   ├── bessel.py             # 纯 NumPy 贝塞尔函数（Miller 递推 + 积分表示）
 │   ├── mie_cylinder.py       # PEC/介质/等离子体圆柱 Mie 解析解
+│   ├── mie3d.py              # 3D PEC 球 Mie 精确解（光学定理自校验）
+│   ├── po3d.py               # 3D 物理光学（PO）面片背向 RCS
 │   ├── fdtd1d.py             # 1D FDTD（CPML、介质反射）
 │   ├── fdtd2d.py             # 2D TMz FDTD + TF/SF + NFFF + RCS + Drude ADE
 │   ├── fdtd_plasma.py        # 1D FDTD + Drude ADE + 解析 T/R
@@ -290,10 +318,12 @@ em-sense/
 │   ├── demo_convergence.py             # 网格分辨率（fig37）
 │   ├── demo_layered_sheath.py          # 分层鞘套 TMM + 敏感性（fig38）
 │   ├── demo_layered_recognition.py     # 分层修正识别率 MC（fig39）
-│   └── demo_snr_matched_control.py     # SNR 匹配对照（fig40）
-├── tests/                    # 18 个单元测试（全绿）
+│   ├── demo_snr_matched_control.py     # SNR 匹配对照（fig40）
+│   ├── demo_po3d_sphere.py             # 3D PO vs Mie 可行性原型（fig41）
+│   └── demo_drone3d.py                 # 3D 无人机网格 + PO RCS（fig42-43）
+├── tests/                    # 21 个单元测试（全绿）
 ├── docs/                     # 技术报告/证据链/问答/查新/规划
-└── figures/                  # 40 张成果图
+└── figures/                  # 43 张成果图
 ```
 
 ## 运行方法
@@ -308,7 +338,7 @@ python tests/test_drone.py
 python tests/test_sweep.py
 python tests/test_micro_doppler.py
 python tests/test_recognition.py
-# 其余测试见 tests/ 目录（共 18 个）
+# 其余测试见 tests/ 目录（共 20 个，含 mie3d/po3d）
 
 # 生成成果图（23 个脚本，见技术报告附录 B）
 python scripts/demo_1d.py
@@ -392,7 +422,11 @@ python scripts/demo_dielectric.py
 13. ✅ 分层鞘套模型：TMM + 剖面族敏感性。
 14. ✅ 分层修正实验：识别率曲线右移（MC）。
 15. ✅ SNR 匹配对照：机制归因从相关性升级为对照支持（fig40）。
-16. 🔲 成果整理：技术报告全文（绪论/方法/结果）+ 复试 PPT（10 分钟版）。
+16. ✅ 3D 高频散射可行性原型：PEC 球 PO 面片 vs Mie（误差 1~2%，
+    光学定理 1e-16），3D 路线成立（fig41）。
+17. ✅ 阶段 5.1/5.2：3D 无人机三角网格 + PO RCS 方向图（fig42-43）；
+    🔲 5.3 等离子体 3D 化、5.4 接入识别。
+18. 🔲 成果整理：技术报告全文（绪论/方法/结果）+ 复试 PPT（10 分钟版）。
 
 文献支撑见 `docs/论文要点与工程借鉴.md`（等离子体）与
 `docs/论文要点与工程借鉴-微多普勒与识别.md`（微多普勒 + AI 识别，共 27 篇）。

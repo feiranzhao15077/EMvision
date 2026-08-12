@@ -65,6 +65,9 @@ RCS 为 2D TMz 单位长度量（dB·m），与三维整机结果只做定性对
 ### 2.2 解析验证基准（src/bessel.py, src/mie_cylinder.py）
 - 纯 NumPy 贝塞尔（Miller 递推 / 积分表示）；
 - PEC / 介质 / 等离子体（复参数）圆柱 Mie 级数。
+- 3D 锚点（阶段 5）：`src/mie3d.py` 实现 PEC 球 Mie 精确解，
+  光学定理自校验（C_ext=C_sca，<1e-9），作为 3D 高频（PO）路线
+  的解析基准。
 
 ### 2.3 Drude 等离子体 ADE（src/fdtd_plasma.py, src/fdtd2d.py）
 - 色散模型 εr(ω)=1-ωp²/(ω²+iων)，ωp、ν 均按 rad/s 传入；
@@ -280,6 +283,35 @@ RCS 为 2D TMz 单位长度量（dB·m），与三维整机结果只做定性对
 - 结论：识别退化由有效信噪比决定，标量色散不额外破坏特征——
   方向 A 的机制归因从相关性升级为对照支持。
 
+### 4.17 3D 高频散射可行性原型（fig41，data/po3d_sphere_results.json）
+- 背景：无人机在 10~35 GHz 为电大目标，全波 3D FDTD 网格爆炸；
+  工程上以高频近似（物理光学 PO）为标准做法。微多普勒模型本身已是
+  3D 运动学，缺口在 3D 散射截面；
+- 原型闭环：
+  1. `src/mie3d.py`：PEC 球 Mie 精确解，光学定理 C_ext=C_sca
+     相对差 <1e-9（ka=1/3/10/30）；
+  2. `src/po3d.py`：UV 球三角网格 + 照亮区 PO 面片积分，与连续
+     PO 积分一致（<0.1%）；
+  3. 背向 RCS 对比（a=1 m）：ka=5/10/20/40 时 PO 相对 Mie 误差
+     -2.0% / -1.8% / -0.1% / +1.4%，并随 ka 收敛到高频极限 πa²；
+- 网格规则：面片尺寸约 λ/8 级（n_theta≈4ka）即可达 1~3% 精度；
+- 意义：3D PO 路线成立，后续实现 3D 无人机三角网格 RCS 方向图并
+  接入识别管道，直接解决"2D vs 3D"模型边界（2.1）。
+
+### 4.18 3D 无人机网格与 PO RCS（fig42-43，data/drone3d_rcs.json）
+- `src/target3d.py`：解析图元组装的 3D 四旋翼三角网格（机身盒 +
+  4 条 45° 机臂 + 4 电机 + 4 旋翼盘，272 顶点 / 492 面片），
+  显式外向法向，支持偏航/俯仰/横滚；
+- 网格校验：每个部件的面法向指向部件质心外侧（test_target3d.py）；
+- PO 面片相位精度：大面片（≈5.6λ）用面内 32×32 子分积分
+  （≈λ/5.7），避免质心相位高估镜面回波；平板正入射解析锚点
+  σ=4πA²/λ²（test_po3d.py，<1e-6）；
+- 背向 RCS（10 GHz，水平入射、垂直极化）：随偏航 -44.2~-10.7 dBsm，
+  随俯仰 -27.5~-10.7 dBsm，量级符合小型四旋翼 X 波段实测范围；
+- 简化披露：旋翼用实心盘近似（正入射会高估镜面），PO 为一阶近似，
+  不含多次散射与边缘绕射；
+- 下一步：3D 特征接入识别管道（5.3 等离子体 3D 化、5.4 识别）。
+
 ## 5 结论与展望
 
 - 结论：完整链路可行；鞘套对可探测性是"双刃剑"，但定量表述必须
@@ -289,7 +321,7 @@ RCS 为 2D TMz 单位长度量（dB·m），与三维整机结果只做定性对
   时变等离子体、多目标跟踪（DLSTM+RCS）、共形壳 × 旋翼复合回波
   全波验证（当前 A/C 结论为平板窄带近似）、国际数据库查新。
 
-## 附录 A 图表清单（当前 40 图，RCS 均 2D TMz 单位长度）
+## 附录 A 图表清单（当前 43 图，RCS 均 2D TMz 单位长度；fig41-43 为 3D）
 | 图 | 内容 | 来源脚本 | 数据缓存 |
 |---|---|---|---|
 | fig1-2 | PML/介质 1D 验证 | demo_1d.py | - |
@@ -318,6 +350,9 @@ RCS 为 2D TMz 单位长度量（dB·m），与三维整机结果只做定性对
 | fig38 | 分层鞘套 TMM + 敏感性带 | demo_layered_sheath.py | layered_sensitivity.json |
 | fig39 | 分层修正识别率（MC） | demo_layered_recognition.py | layered_recognition_stats.json |
 | fig40 | SNR 匹配对照 | demo_snr_matched_control.py | snr_matched_control.json |
+| fig41 | 3D PO vs Mie 可行性原型 | demo_po3d_sphere.py | po3d_sphere_results.json |
+| fig42 | 3D 四旋翼三角网格 | demo_drone3d.py | drone3d_rcs.json |
+| fig43 | 3D 无人机 PO RCS 方向图 | demo_drone3d.py | drone3d_rcs.json |
 
 ## 附录 B 复现说明
 
@@ -359,6 +394,8 @@ python scripts/demo_convergence.py
 python scripts/demo_layered_sheath.py
 python scripts/demo_layered_recognition.py
 python scripts/demo_snr_matched_control.py
+python scripts/demo_po3d_sphere.py
+python scripts/demo_drone3d.py
 ```
 
 可复现性说明：识别链路（数据/划分/模型）全部固定种子；关键数字均有

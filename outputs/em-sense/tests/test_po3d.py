@@ -1,0 +1,59 @@
+# -*- coding: utf-8 -*-
+"""3D PO 面片法测试（阶段 5 可行性原型）。"""
+
+import os
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from src.mie3d import backscatter_sigma
+from src.po3d import po_backscatter_sigma, radial_normals, uv_sphere_mesh
+
+
+def test_po_sphere_matches_mie():
+    """ka=10/20/40 时 PO（160×240 网格）与 Mie 相差 <5%。"""
+    verts, faces = uv_sphere_mesh(160, 240)
+    norms = radial_normals(verts)
+    for ka in (10.0, 20.0, 40.0):
+        po = po_backscatter_sigma(verts, faces, ka, normals=norms)
+        mie = backscatter_sigma(ka)
+        assert abs(po - mie) / mie < 0.05, (ka, po, mie)
+
+
+def test_po_mesh_convergence():
+    """ka=20 时网格加密后 σ_PO 与 Mie 的偏差应小于粗网格。"""
+    ka = 20.0
+    mie = backscatter_sigma(ka)
+    vc, fc = uv_sphere_mesh(16, 24)
+    vf, ff = uv_sphere_mesh(120, 180)
+    coarse = po_backscatter_sigma(vc, fc, ka,
+                                  normals=radial_normals(vc))
+    fine = po_backscatter_sigma(vf, ff, ka,
+                                normals=radial_normals(vf))
+    assert abs(fine - mie) < abs(coarse - mie), (coarse, fine, mie)
+
+
+def test_po_flat_plate():
+    """平板正入射 PO：σ = 4πA²/λ²（经典解析锚点）。"""
+    L = 1.0
+    verts = np.array([[0, 0, 0], [L, 0, 0], [L, L, 0], [0, L, 0]],
+                     dtype=float)
+    faces = np.array([[0, 1, 2], [0, 2, 3]], dtype=int)
+    norms = np.array([[0, 0, -1], [0, 0, -1]], dtype=float)
+    f = 10e9
+    lam = 299792458.0 / f
+    k = 2.0 * np.pi / lam
+    # 平板法向 -ẑ 朝向光源（k̂_i=+ẑ），E 用 x̂ 极化
+    sigma = po_backscatter_sigma(verts, faces, k,
+                                 khat=np.array([0.0, 0.0, 1.0]),
+                                 normals=norms, e0=np.array([1.0, 0.0, 0.0]))
+    expected = 4.0 * np.pi * L ** 4 / lam ** 2
+    assert abs(sigma - expected) / expected < 1e-6, (sigma, expected)
+
+
+if __name__ == "__main__":
+    test_po_sphere_matches_mie()
+    test_po_mesh_convergence()
+    print("po3d tests passed")

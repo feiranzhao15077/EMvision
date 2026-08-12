@@ -61,12 +61,12 @@ def main():
     papers = len([f for f in os.listdir(os.path.join(DATA, "paper_text"))
                   if f.endswith(".txt")])
     q_count = len(re.findall(r"^\d+\.\s", qa, re.M))
-    check("计数：40 图", figs == 40, "figures=%d" % figs)
-    check("计数：23 脚本", demos == 23, "demos=%d" % demos)
-    check("计数：18 测试", tests == 18, "tests=%d" % tests)
-    check("计数：11 JSON", jsons == 11, "jsons=%d" % jsons)
+    check("计数：43 图", figs == 43, "figures=%d" % figs)
+    check("计数：25 脚本", demos == 25, "demos=%d" % demos)
+    check("计数：21 测试", tests == 21, "tests=%d" % tests)
+    check("计数：13 JSON", jsons == 13, "jsons=%d" % jsons)
     check("计数：27 文献", papers == 27, "papers=%d" % papers)
-    check("计数：53 题问答", q_count == 53, "qa=%d" % q_count)
+    check("计数：54 题问答", q_count == 54, "qa=%d" % q_count)
 
     # ---------- 2. 陈旧表述清零 ----------
     stale = {
@@ -211,6 +211,23 @@ def main():
                                     "test_drone_plasma.py"))
     check("test_drone_plasma 用 2π·2e9",
           "2.0 * np.pi * 2e9" in test_dp)
+
+    # ---------- 7. 3D PO 可行性原型 ----------
+    po3d = load_json("po3d_sphere_results.json")
+    check("3D PO 缓存含采样与收敛",
+          "po_sample" in po3d and "convergence" in po3d
+          and len(po3d["po_sample"]["ka"]) == 4)
+    check("3D PO 写入报告（4.17）", "4.17" in report and "PO" in report)
+    check("3D PO 写入 README", "可行性原型" in readme)
+
+    # ---------- 8. 3D 无人机网格与 PO RCS ----------
+    drone3d = load_json("drone3d_rcs.json")
+    check("3D 无人机缓存含 RCS 序列",
+          "rcs_yaw" in drone3d and "rcs_elev" in drone3d
+          and len(drone3d["rcs_yaw"]["deg"]) == 36)
+    check("3D 无人机写入报告（4.18）",
+          "4.18" in report and "fig42" in report and "fig43" in report)
+    check("3D 无人机写入 README", "fig42" in readme and "fig43" in readme)
 
     # ---------- 6. 汇总 ----------
     fails = [c for c in CHECKS if not c[1]]
