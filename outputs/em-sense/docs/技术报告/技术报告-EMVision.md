@@ -140,6 +140,13 @@ Drude 等离子体鞘套建模、无人机目标几何建模与旋翼微多普�
 - 共形壳 RCS 稳定在裸机（4.3）与不透明 PEC 外边界（10.9）之间，
   不随 fp 崩塌；解析"平板 T²"在高 fp 预测崩塌——模型边界诚实披露。
 
+### 4.11 多特征融合：互补性成立，但拼接融合会被损坏通道拖累（fig35）
+- 四分类（叶片数×散射中心数）：微多普勒→叶片数（稳健），
+  HRRP→散射中心数（敏感）；
+- 无鞘套：融合 78.5% > 微多普勒 54.2% > HRRP 40.3%；
+- 71 km 鞘套：HRRP 崩到 25.0%，微多普勒 54.2% 稳健，
+  拼接融合 42.4% 反被拖累 → 需要可靠性加权/决策级融合。
+
 ## 5 结论与展望
 
 - 结论：完整链路可行；鞘套对可探测性"双刃剑"；可解释特征 + 浅层网络
@@ -170,6 +177,7 @@ Drude 等离子体鞘套建模、无人机目标几何建模与旋翼微多普�
 | fig32 | 识别率 fp×ν×SNR 曲面 | demo_recognition_3d.py |
 | fig33 | 时变鞘套×HRRP | demo_hr_timevarying.py |
 | fig34 | FDTD 共形壳包覆无人机 | demo_drone_plasma.py |
+| fig35 | 多特征融合对比 | demo_fusion.py |
 
 ## 附录 B 复现说明
 
@@ -200,6 +208,7 @@ python scripts/demo_hr_profile.py
 python scripts/demo_recognition_3d.py
 python scripts/demo_hr_timevarying.py
 python scripts/demo_drone_plasma.py
+python scripts/demo_fusion.py
 ```
 
 ## 附录 C 文献列表
