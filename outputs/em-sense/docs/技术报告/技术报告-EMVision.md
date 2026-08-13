@@ -462,7 +462,7 @@ flowchart TB
 
 ## 附录 B 复现说明
 
-测试（18 个，全绿）：
+测试（22 个，全绿）：
 ```bash
 python tests/test_bessel.py
 python tests/test_fdtd1d.py
@@ -506,7 +506,7 @@ python scripts/demo_drone3d_recognition.py
 ```
 
 可复现性说明：识别链路（数据/划分/模型）全部固定种子；关键数字均有
-JSON 缓存（data/ 下 14 个）；fig33/34/35/39/41-44 由对应脚本直接再生。
+JSON 缓存（data/ 下 15 个）；fig33/34/35/39/41-45 由对应脚本直接再生。
 
 ## 附录 C 文献列表
 

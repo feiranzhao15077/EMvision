@@ -245,13 +245,15 @@ def main():
     # ---------- 10. 计数与 3D 数字跨文档一致性（第三轮复审） ----------
     plan = doc_text(os.path.join(DOCS, "项目规划与复试准备.md"))
     cur_docs = {"README": readme, "技术报告": report, "证据链": evid,
-                "规划": plan, "问答": qa}
+                "规划": plan, "问答": qa,
+                "流程图": doc_text(os.path.join(DOCS, "项目流程图.md"))}
     stale_counts = ["40 图", "41 图", "43 图", "41 张成果图",
                     "43 张成果图", "20 个测试全绿", "21 个测试全绿",
                     "20 个单元测试", "21 个单元测试", "23 个 demo",
                     "24 个 demo", "25 个 demo", "53 题", "11 个缓存",
                     "40 张成果图", "23 个脚本", "共 20 个", "27 篇",
-                    "44 图", "44 张成果图", "14 缓存", "54 题"]
+                    "44 图", "44 张成果图", "14 缓存", "14 个缓存",
+                    "18 个测试", "54 题", "全失效（衰减>40 dB"]
     for name, txt in cur_docs.items():
         for needle in stale_counts:
             if needle in txt:

@@ -368,7 +368,7 @@ flowchart TB
 em-sense/
 ├── README.md
 ├── requirements.txt          # numpy + matplotlib（纯本地可跑，无 SciPy 依赖）
-├── data/                     # 参数扫描/统计/识别数据（json/npz，14 个缓存）
+├── data/                     # 参数扫描/统计/识别数据（json/npz，15 个缓存）
 ├── src/
 │   ├── constants.py          # 物理常数
 │   ├── bessel.py             # 纯 NumPy 贝塞尔函数（Miller 递推 + 积分表示）
