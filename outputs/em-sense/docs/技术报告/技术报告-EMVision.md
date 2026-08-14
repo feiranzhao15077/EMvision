@@ -133,7 +133,8 @@ flowchart TB
 - TF/SF 平面波注入（1D 辅助阵列 + 时间对齐）；
 - 近场-远场变换（NFFF）：轮廓等效电磁流 + DFT + 远场合成。
 - **单位约定**：RCS 为 2D 单位长度量 σ=(4/k0)|f(φ)|²（单位 dB·m，
-  相对 1 m），与 3D 的 dBsm 不同；全文 RCS 数字均为 2D TMz 口径。
+  相对 1 m），与 3D 的 dBsm 不同，2D 的每米长度散射量比三维少了
+  长度量纲，两者只做定性对照；全文 RCS 数字均为 2D TMz 口径。
 
 ### 2.2 解析验证基准（src/bessel.py, src/mie_cylinder.py）
 - 纯 NumPy 贝塞尔（Miller 递推 / 积分表示）；
