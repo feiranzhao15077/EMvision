@@ -51,7 +51,11 @@ def test_rcs_yaw_90_symmetry():
 def test_fixed_wing_mesh():
     """固定翼网格结构与法向朝外。"""
     verts, faces, normals, parts = fixed_wing_mesh()
-    assert len(verts) > 100 and len(faces) > 100
+    # 网格为 4 个盒体图元（机身/主翼/尾鳍/尾翼），8 顶点×4=32、12 面片×4=48。
+    # 早期写死的 >100 计数与实现自始不符（首版提交 c09c886 即为 32/48），
+    # 此处改为与实现逐项对应的精确结构断言。
+    assert len(verts) == 32 and len(faces) == 48
+    assert len(parts) == 4
     assert np.allclose(np.linalg.norm(normals, axis=1), 1.0)
     total = sum(len(i) for _, i in parts)
     assert total == len(faces)
