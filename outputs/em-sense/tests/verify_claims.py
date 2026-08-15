@@ -76,7 +76,9 @@ def main():
         "问答": qa,
     }
     stale_needles = [
-        "92.3%", "93.3%", "87.0%", "91.2±2.5", "87.5±2.4", "25 图",
+        # 注：93.3% 为现行正确值（time_varying_results.json 500 Hz=0.9333），
+        # 已从陈旧清单移除；保留其余旧识别率数字。
+        "92.3%", "87.0%", "91.2±2.5", "87.5±2.4", "25 图",
         "50 题", "39 图", "全失效（衰减>40 dB", "同工况对比",
         "NU / 1e9", "空白确认", "首个\"鞘套", "97~100%（透明区）",
         "fp≤8 GHz 97~100%",
@@ -188,10 +190,19 @@ def main():
     check("曲面 fp=14 范围 45.6~55.6",
           abs(float(acc[fi14].min()) - 0.456) < 0.01
           and abs(float(acc[fi14].max()) - 0.556) < 0.01)
-    check("曲面失效区衰减 41.0/47.4/56.1",
-          has(REPORT, "41.0/47.4/56.1")
-          or (has(REPORT, "41.0") and has(REPORT, "47.4")
-              and has(REPORT, "56.1")))
+    # 失效格平均衰减由缓存实测（2026-08-15 复核：50.8/47.4/56.1，
+    # 对应 SNR=5/10/20 dB，n=2/5/2）；旧值 41.0 与缓存不符，已修正。
+    fail_means = []
+    for s_i in range(acc.shape[2]):
+        m = acc[fp >= 12, :, s_i] < 0.5
+        fail_means.append(float(atten[fp >= 12, :][m].mean()) if m.sum() else None)
+    check("曲面失效区平均衰减（缓存对账）",
+          (fail_means[0] is not None and abs(fail_means[0] - 50.8) < 0.1)
+          and (fail_means[1] is not None and abs(fail_means[1] - 47.4) < 0.1)
+          and (fail_means[2] is not None and abs(fail_means[2] - 56.1) < 0.1),
+          "means=%s" % fail_means)
+    check("曲面失效区平均衰减写入报告（50.8/47.4/56.1）",
+          has(REPORT, "50.8") and has(REPORT, "47.4") and has(REPORT, "56.1"))
     check("曲面 meta 含失效定义",
           os.path.exists(os.path.join(DATA,
                                       "recognition_surface_meta.json")))
