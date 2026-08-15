@@ -186,9 +186,11 @@ flowchart TB
 
 ### 创新方向 A：鞘套 × 旋翼微多普勒（查新后立项）
 - 查新口径：已读 36 篇 CNKI + 国际库检索（IEEE/Elsevier/MDPI/arXiv 网页
-  定向）范围内未见该组合（查新记录 #8，2026-08-15）；相邻工作已披露
-  （Qian-Xia 2015 旋转高超微多普勒提取、Petervari 2026 尾迹等离子体
-  RCS/微多普勒实验、Bian 2020 DRCS 分类、时变鞘套 ISAR/脉冲内回波线）；
+  定向 + CrossRef/arXiv API 正式检索）范围内未见该组合（查新记录 #8/#9，
+  2026-08-15）；相邻工作已披露（Qian-Xia 2015 旋转高超微多普勒提取、
+  Petervari 2026 尾迹等离子体 RCS/微多普勒实验、Bian 2020 DRCS 分类、
+  Tang 2020 桨叶数奇偶识别、Sheleg 2026 叶片编码识别、时变鞘套
+  ISAR/脉冲内回波线）；
 - 复合回波：s_plasma(t) = T(f0)²·s_rotor(t)，T 为 1D Drude 平板单程
   透射复系数（解析解，已 FDTD 验证）；窄带、平板在前近似（边界见
   技术报告 2.7）；
