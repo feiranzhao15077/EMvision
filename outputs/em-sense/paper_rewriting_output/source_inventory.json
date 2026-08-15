@@ -1,0 +1,2025 @@
+[
+  {
+    "path": ".mplcache/fontlist-v3.11.0.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "material",
+    "size_bytes": 147258
+  },
+  {
+    "path": "data/drone3d_fluctuation.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "material",
+    "size_bytes": 1121
+  },
+  {
+    "path": "data/drone3d_rcs.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "material",
+    "size_bytes": 4260
+  },
+  {
+    "path": "data/drone3d_recognition.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "material",
+    "size_bytes": 4885
+  },
+  {
+    "path": "data/drone_plasma_shell.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "material",
+    "size_bytes": 410
+  },
+  {
+    "path": "data/fusion_results.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "result",
+    "size_bytes": 341
+  },
+  {
+    "path": "data/hr_timevarying_results.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "result",
+    "size_bytes": 1351
+  },
+  {
+    "path": "data/layered_recognition_stats.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "material",
+    "size_bytes": 2271
+  },
+  {
+    "path": "data/layered_sensitivity.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "material",
+    "size_bytes": 419
+  },
+  {
+    "path": "data/paper_text/低速小型无人机气动特性和RCS计算分析-王瑶瑶.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 222055
+  },
+  {
+    "path": "data/paper_text/动态再入等离子体鞘套及太赫兹波传输特性理论与实验研究_欧阳文冲.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 507733
+  },
+  {
+    "path": "data/paper_text/动态等离子鞘套信道相干时间估计算法与实验验证_李小平(1).txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 31519
+  },
+  {
+    "path": "data/paper_text/动态等离子鞘套信道空时域特性与自适应编码研究_张琼杰.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 307822
+  },
+  {
+    "path": "data/paper_text/基于DLSTM与RCS特征融合的多机动目标跟踪_张永权.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 73453
+  },
+  {
+    "path": "data/paper_text/基于RCS特性统计分布的编队无人机群目标运动状态识别_田鹤.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 27936
+  },
+  {
+    "path": "data/paper_text/基于动态RCS的无人机航迹实时规划方法研究-丁晓东刘毅李为民.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 17480
+  },
+  {
+    "path": "data/paper_text/基于多普勒调制的无人机目标识别_姚璐.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 21738
+  },
+  {
+    "path": "data/paper_text/基于微多普勒效应的多旋翼无人机检测与跟踪技术研究_何佳婕.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 141850
+  },
+  {
+    "path": "data/paper_text/基于旋翼微动雷达特征的空中目标识别_陈行勇.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 20905
+  },
+  {
+    "path": "data/paper_text/基于无人机的雷达目标RCS标定方法研究-赵腾飞门涛郭伟娜郭璞王彭.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 21970
+  },
+  {
+    "path": "data/paper_text/基于时域有限差分的时变运动等离子体目标的电磁散射研究_李海燕.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 138090
+  },
+  {
+    "path": "data/paper_text/基于激光微多普勒的旋翼无人机探测和识别技术进展_张建隆.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 44580
+  },
+  {
+    "path": "data/paper_text/基于稀疏信号恢复的高速目标高分辨距离像重建与微动参数估计方法研究_董行.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 274656
+  },
+  {
+    "path": "data/paper_text/基于窄带雷达回波的旋翼参数估计及地面目标分类方法研究_李林森.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 125710
+  },
+  {
+    "path": "data/paper_text/基于等离子体喷射的高速飞行器一维距离像干扰技术研究_刘鑫.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 156350
+  },
+  {
+    "path": "data/paper_text/基于迭代物理光学和等效边缘电流方法的S形进气道雷达散射截面研究_李岳锋.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 23235
+  },
+  {
+    "path": "data/paper_text/增量学习方法研究及在雷达目标识别中的应用_李洋.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 301742
+  },
+  {
+    "path": "data/paper_text/复杂背景下无人机多特征联合检测方法研究_罗娇.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 168168
+  },
+  {
+    "path": "data/paper_text/大功率感应耦合等离子体发生器放电机理及特性分析_牛越.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 309026
+  },
+  {
+    "path": "data/paper_text/太赫兹波在时变等离子体中的频谱变化_刘兴鹏.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 16936
+  },
+  {
+    "path": "data/paper_text/太赫兹波在磁化等离子体中的3维传播与衰减特性_李应乐.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 29936
+  },
+  {
+    "path": "data/paper_text/旋翼无人机雷达回波特征分析与参数估计方法_刘鲁涛.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 53560
+  },
+  {
+    "path": "data/paper_text/无人机动态RCS测量及数据统计分析-黄勇孙嗣良张鑫鹏(1).txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 10649
+  },
+  {
+    "path": "data/paper_text/时变等离子体鞘套中EHF通讯信号的传输特性_杨小翠.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 385016
+  },
+  {
+    "path": "data/paper_text/电磁波在时变磁场调控的等离子体鞘套中传播特性研究_毛鸿昌.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 147745
+  },
+  {
+    "path": "data/paper_text/电磁波在等离子体鞘套中的传输特性研究_董畅.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 162748
+  },
+  {
+    "path": "data/paper_text/等离子体包覆下典型目标电磁散射特性研究-张宝贤.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 90807
+  },
+  {
+    "path": "data/paper_text/等离子体包覆目标电磁散射特性研究-张艳艳.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 148052
+  },
+  {
+    "path": "data/paper_text/等离子体鞘套中的电磁波传播与参数反演问题研究_王召迎(1).txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 275768
+  },
+  {
+    "path": "data/paper_text/等离子体鞘套包覆钝锥一维距离像研究_张海峰.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 13978
+  },
+  {
+    "path": "data/paper_text/等离子鞘套包覆目标雷达探测假目标抑制技术_赵东生.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 30613
+  },
+  {
+    "path": "data/paper_text/结合辅助信息的高分辨距离像目标识别方法研究_陈婷.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 331181
+  },
+  {
+    "path": "data/paper_text/雷达探测等离子体鞘套目标仿真研究_董文双.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 59148
+  },
+  {
+    "path": "data/paper_text/面向雷达无人机目标检测识别的深度学习方法综述_周玉军.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 111207
+  },
+  {
+    "path": "data/paper_text/高超声速飞行器等离子体鞘套包覆雷达回波特性研究_曹伯威.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 147654
+  },
+  {
+    "path": "data/po3d_sphere_results.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "result",
+    "size_bytes": 4008
+  },
+  {
+    "path": "data/real_case_71km.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "material",
+    "size_bytes": 258
+  },
+  {
+    "path": "data/recognition_dataset.npz",
+    "extension": ".npz",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 208441
+  },
+  {
+    "path": "data/recognition_stats.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "material",
+    "size_bytes": 3003
+  },
+  {
+    "path": "data/recognition_surface.npz",
+    "extension": ".npz",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 2452
+  },
+  {
+    "path": "data/recognition_surface_meta.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "material",
+    "size_bytes": 512
+  },
+  {
+    "path": "data/snr_matched_control.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "material",
+    "size_bytes": 2652
+  },
+  {
+    "path": "data/sweep_plasma_results.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "result",
+    "size_bytes": 1375
+  },
+  {
+    "path": "data/sweep_plasma_results.npz",
+    "extension": ".npz",
+    "file_type": "other",
+    "role_hint": "result",
+    "size_bytes": 1642
+  },
+  {
+    "path": "data/time_varying_results.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "result",
+    "size_bytes": 513
+  },
+  {
+    "path": "docs/review/交叉审稿综合-2026-08-12.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 9593
+  },
+  {
+    "path": "docs/review/交叉审稿综合-复审轮-2026-08-12.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 5781
+  },
+  {
+    "path": "docs/review/交叉审稿综合-第五轮-2026-08-14.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 4120
+  },
+  {
+    "path": "docs/review/交叉审稿综合-第四轮-2026-08-12.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 2799
+  },
+  {
+    "path": "docs/review/卓越复核报告-2026-08-12.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 4943
+  },
+  {
+    "path": "docs/review/审查资料包-2026-08-12.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 7258
+  },
+  {
+    "path": "docs/review/审查资料包-复审轮-2026-08-12.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 8684
+  },
+  {
+    "path": "docs/review/审查资料包-第三轮-2026-08-12.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 5135
+  },
+  {
+    "path": "docs/review/审查资料包-第五轮-2026-08-14.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 6598
+  },
+  {
+    "path": "docs/review/审稿报告-复审轮-R3-2026-08-12.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 16084
+  },
+  {
+    "path": "docs/review/审稿报告-工程技术复核-2026-08-12.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 16388
+  },
+  {
+    "path": "docs/review/审稿报告-第五轮-R1-2026-08-14.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 8881
+  },
+  {
+    "path": "docs/review/审稿报告-第五轮-R2-2026-08-14.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 7870
+  },
+  {
+    "path": "docs/review/审稿报告-第五轮-R3-2026-08-14.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 7080
+  },
+  {
+    "path": "docs/review/审稿报告-第五轮-单上下文三视角-2026-08-14.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 18686
+  },
+  {
+    "path": "docs/review/审稿报告-第四轮-R2-2026-08-12.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 13375
+  },
+  {
+    "path": "docs/review/审稿报告-第四轮-R3-2026-08-12.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 12181
+  },
+  {
+    "path": "docs/review/综合复审报告-第三轮-2026-08-12.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 3062
+  },
+  {
+    "path": "docs/交接说明.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 4279
+  },
+  {
+    "path": "docs/创新方向调研.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 30959
+  },
+  {
+    "path": "docs/复试答辩问答清单.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 12659
+  },
+  {
+    "path": "docs/技术报告/技术报告-EMVision.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 33537
+  },
+  {
+    "path": "docs/查新记录9-正式API检索-2026-08-15.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 22574
+  },
+  {
+    "path": "docs/论文要点与工程借鉴-微多普勒与识别.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 9862
+  },
+  {
+    "path": "docs/论文要点与工程借鉴.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 17166
+  },
+  {
+    "path": "docs/证据链核对表.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 9888
+  },
+  {
+    "path": "docs/进度记录-2026-08-08.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 43639
+  },
+  {
+    "path": "docs/项目流程图.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 4415
+  },
+  {
+    "path": "docs/项目规划与复试准备.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 17579
+  },
+  {
+    "path": "figures/fig10_drone_model.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 204715
+  },
+  {
+    "path": "figures/fig11_drone_snapshot.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 216614
+  },
+  {
+    "path": "figures/fig12_drone_rcs.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 237578
+  },
+  {
+    "path": "figures/fig13_drone_mono_vs_yaw.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 54327
+  },
+  {
+    "path": "figures/fig14_plasma_slab_sweep.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 160126
+  },
+  {
+    "path": "figures/fig15_sheath_rcs_vs_fp.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 78452
+  },
+  {
+    "path": "figures/fig16_sheath_rcs_vs_nu.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 77710
+  },
+  {
+    "path": "figures/fig17_sheath_rcs_heatmap.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 54728
+  },
+  {
+    "path": "figures/fig18_real_case_71km.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 90107
+  },
+  {
+    "path": "figures/fig19_microdoppler_single_rotor.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 283810
+  },
+  {
+    "path": "figures/fig1_pml_absorption.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 71238
+  },
+  {
+    "path": "figures/fig20_microdoppler_quadrotor.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 116693
+  },
+  {
+    "path": "figures/fig21_microdoppler_estimation.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 44654
+  },
+  {
+    "path": "figures/fig22_recognition_confusion.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 39868
+  },
+  {
+    "path": "figures/fig23_recognition_features.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 120788
+  },
+  {
+    "path": "figures/fig24_recognition_learning.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 87930
+  },
+  {
+    "path": "figures/fig25_recognition_snr.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 53139
+  },
+  {
+    "path": "figures/fig26_sheath_microdoppler.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 104712
+  },
+  {
+    "path": "figures/fig27_recognition_vs_sheath.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 83982
+  },
+  {
+    "path": "figures/fig28_time_varying_sheath.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 193062
+  },
+  {
+    "path": "figures/fig29_recognition_vs_fmod.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 72072
+  },
+  {
+    "path": "figures/fig2_dielectric_reflection.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 84708
+  },
+  {
+    "path": "figures/fig30_hrrp_false_target.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 116075
+  },
+  {
+    "path": "figures/fig31_hrrp_recognition.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 67249
+  },
+  {
+    "path": "figures/fig32_recognition_surface.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 314930
+  },
+  {
+    "path": "figures/fig33_hrrp_timevarying.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 187782
+  },
+  {
+    "path": "figures/fig34_drone_plasma_shell.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 66204
+  },
+  {
+    "path": "figures/fig35_fusion_comparison.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 60059
+  },
+  {
+    "path": "figures/fig36_statistics_errorbars.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 81091
+  },
+  {
+    "path": "figures/fig37_convergence.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 83866
+  },
+  {
+    "path": "figures/fig38_layered_sheath.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 147195
+  },
+  {
+    "path": "figures/fig39_layered_recognition.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 129768
+  },
+  {
+    "path": "figures/fig3_ez_snapshot.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 71600
+  },
+  {
+    "path": "figures/fig40_snr_matched_control.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 68980
+  },
+  {
+    "path": "figures/fig41_po3d_sphere.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 131371
+  },
+  {
+    "path": "figures/fig42_drone3d_mesh.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 170454
+  },
+  {
+    "path": "figures/fig43_drone3d_rcs.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 129127
+  },
+  {
+    "path": "figures/fig44_drone3d_recognition.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 177526
+  },
+  {
+    "path": "figures/fig45_drone3d_fluctuation.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 67524
+  },
+  {
+    "path": "figures/fig4_rcs_polar.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 216852
+  },
+  {
+    "path": "figures/fig5_rcs_freq.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 68326
+  },
+  {
+    "path": "figures/fig6_dielectric_rcs.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 278368
+  },
+  {
+    "path": "figures/fig7_plasma_slab.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 103359
+  },
+  {
+    "path": "figures/fig8_plasma_cylinder_rcs.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 217918
+  },
+  {
+    "path": "figures/fig9_plasma_sheath_rcs.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 278666
+  },
+  {
+    "path": "output/asset_manifest.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 1293
+  },
+  {
+    "path": "output/assets/figures/fig10_drone_model.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 204715
+  },
+  {
+    "path": "output/assets/figures/fig14_plasma_slab_sweep.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 160126
+  },
+  {
+    "path": "output/assets/figures/fig17_sheath_rcs_heatmap.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 54728
+  },
+  {
+    "path": "output/assets/figures/fig20_microdoppler_quadrotor.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 116693
+  },
+  {
+    "path": "output/assets/figures/fig22_recognition_confusion.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 39868
+  },
+  {
+    "path": "output/assets/figures/fig27_recognition_vs_sheath.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 83982
+  },
+  {
+    "path": "output/assets/figures/fig33_hrrp_timevarying.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 187782
+  },
+  {
+    "path": "output/assets/figures/fig34_drone_plasma_shell.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 66204
+  },
+  {
+    "path": "output/assets/figures/fig40_snr_matched_control.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 63299
+  },
+  {
+    "path": "output/assets/figures/fig4_rcs_polar.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 216852
+  },
+  {
+    "path": "output/build_ppt.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 21477
+  },
+  {
+    "path": "output/final_presentation_cn.pptx",
+    "extension": ".pptx",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 1221397
+  },
+  {
+    "path": "output/pptx_audit.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 3329
+  },
+  {
+    "path": "output/qa_report.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 2483
+  },
+  {
+    "path": "output/rendered/contact_sheet.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 858530
+  },
+  {
+    "path": "output/rendered/slide-1.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 123069
+  },
+  {
+    "path": "output/rendered/slide-10.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 227678
+  },
+  {
+    "path": "output/rendered/slide-11.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 136889
+  },
+  {
+    "path": "output/rendered/slide-12.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 92632
+  },
+  {
+    "path": "output/rendered/slide-13.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 74261
+  },
+  {
+    "path": "output/rendered/slide-2.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 193072
+  },
+  {
+    "path": "output/rendered/slide-3.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 89100
+  },
+  {
+    "path": "output/rendered/slide-4.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 160973
+  },
+  {
+    "path": "output/rendered/slide-5.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 211472
+  },
+  {
+    "path": "output/rendered/slide-6.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 133726
+  },
+  {
+    "path": "output/rendered/slide-7.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 155171
+  },
+  {
+    "path": "output/rendered/slide-8.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 148208
+  },
+  {
+    "path": "output/rendered/slide-9.png",
+    "extension": ".png",
+    "file_type": "image",
+    "role_hint": "material",
+    "size_bytes": 134784
+  },
+  {
+    "path": "output/zhipu_qa_batch1.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "material",
+    "size_bytes": 1171
+  },
+  {
+    "path": "output/zhipu_qa_batch2.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "material",
+    "size_bytes": 1427
+  },
+  {
+    "path": "output/zhipu_qa_batch3.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "material",
+    "size_bytes": 1005
+  },
+  {
+    "path": "output/zhipu_qa_results.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "result",
+    "size_bytes": 1449
+  },
+  {
+    "path": "paper_rewriting_output/paper_spine_config.json",
+    "extension": ".json",
+    "file_type": "data",
+    "role_hint": "draft",
+    "size_bytes": 1175
+  },
+  {
+    "path": "paper_rewriting_output/paper_spine_config.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "draft",
+    "size_bytes": 1125
+  },
+  {
+    "path": "README.md",
+    "extension": ".md",
+    "file_type": "word_text",
+    "role_hint": "material",
+    "size_bytes": 32069
+  },
+  {
+    "path": "requirements.txt",
+    "extension": ".txt",
+    "file_type": "word_text",
+    "role_hint": "requirement",
+    "size_bytes": 82
+  },
+  {
+    "path": "scripts/__pycache__/demo_convergence.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 6952
+  },
+  {
+    "path": "scripts/__pycache__/demo_drone3d_recognition.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 18863
+  },
+  {
+    "path": "scripts/__pycache__/demo_drone_plasma.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 8877
+  },
+  {
+    "path": "scripts/__pycache__/demo_fusion.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 10892
+  },
+  {
+    "path": "scripts/__pycache__/demo_hr_profile.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 11500
+  },
+  {
+    "path": "scripts/__pycache__/demo_hr_timevarying.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 13174
+  },
+  {
+    "path": "scripts/__pycache__/demo_layered_recognition.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 11991
+  },
+  {
+    "path": "scripts/__pycache__/demo_layered_sheath.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 9369
+  },
+  {
+    "path": "scripts/__pycache__/demo_real_case.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 8596
+  },
+  {
+    "path": "scripts/__pycache__/demo_recognition.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 9600
+  },
+  {
+    "path": "scripts/__pycache__/demo_recognition_3d.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 11601
+  },
+  {
+    "path": "scripts/__pycache__/demo_sheath_microdoppler.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 12253
+  },
+  {
+    "path": "scripts/__pycache__/demo_snr_matched_control.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 14902
+  },
+  {
+    "path": "scripts/__pycache__/demo_statistics.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 13168
+  },
+  {
+    "path": "scripts/__pycache__/demo_time_varying_sheath.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 12784
+  },
+  {
+    "path": "scripts/__pycache__/zhipu_proxy.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 6054
+  },
+  {
+    "path": "scripts/demo_1d.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 3428
+  },
+  {
+    "path": "scripts/demo_2d_rcs.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 5210
+  },
+  {
+    "path": "scripts/demo_convergence.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 4432
+  },
+  {
+    "path": "scripts/demo_dielectric.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 2446
+  },
+  {
+    "path": "scripts/demo_drone.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 6323
+  },
+  {
+    "path": "scripts/demo_drone3d.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 5619
+  },
+  {
+    "path": "scripts/demo_drone3d_recognition.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 11591
+  },
+  {
+    "path": "scripts/demo_drone_plasma.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 6132
+  },
+  {
+    "path": "scripts/demo_fusion.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 6841
+  },
+  {
+    "path": "scripts/demo_hr_profile.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 6902
+  },
+  {
+    "path": "scripts/demo_hr_timevarying.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 8616
+  },
+  {
+    "path": "scripts/demo_layered_recognition.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 6980
+  },
+  {
+    "path": "scripts/demo_layered_sheath.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 5758
+  },
+  {
+    "path": "scripts/demo_micro_doppler.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 7664
+  },
+  {
+    "path": "scripts/demo_plasma.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 2805
+  },
+  {
+    "path": "scripts/demo_plasma2d.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 4215
+  },
+  {
+    "path": "scripts/demo_plasma_sweep.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 9517
+  },
+  {
+    "path": "scripts/demo_po3d_sphere.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 4523
+  },
+  {
+    "path": "scripts/demo_real_case.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 5256
+  },
+  {
+    "path": "scripts/demo_recognition.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 5516
+  },
+  {
+    "path": "scripts/demo_recognition_3d.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 6913
+  },
+  {
+    "path": "scripts/demo_recognition_robustness.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 2554
+  },
+  {
+    "path": "scripts/demo_sheath_microdoppler.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 7506
+  },
+  {
+    "path": "scripts/demo_snr_matched_control.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 8820
+  },
+  {
+    "path": "scripts/demo_statistics.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 7916
+  },
+  {
+    "path": "scripts/demo_time_varying_sheath.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 7747
+  },
+  {
+    "path": "scripts/extract_paper_text.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "draft",
+    "size_bytes": 1275
+  },
+  {
+    "path": "scripts/extract_paper_text_new.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "draft",
+    "size_bytes": 1959
+  },
+  {
+    "path": "scripts/zhipu_proxy.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 3871
+  },
+  {
+    "path": "scripts/zhipu_see.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 2622
+  },
+  {
+    "path": "src/__init__.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 123
+  },
+  {
+    "path": "src/__pycache__/__init__.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 286
+  },
+  {
+    "path": "src/__pycache__/bessel.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 10780
+  },
+  {
+    "path": "src/__pycache__/constants.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 324
+  },
+  {
+    "path": "src/__pycache__/fdtd1d.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 6087
+  },
+  {
+    "path": "src/__pycache__/fdtd2d.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 25748
+  },
+  {
+    "path": "src/__pycache__/fdtd_plasma.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 7670
+  },
+  {
+    "path": "src/__pycache__/hr_profile.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 7081
+  },
+  {
+    "path": "src/__pycache__/micro_doppler.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 11793
+  },
+  {
+    "path": "src/__pycache__/mie3d.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 4652
+  },
+  {
+    "path": "src/__pycache__/mie_cylinder.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 7697
+  },
+  {
+    "path": "src/__pycache__/po3d.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 8430
+  },
+  {
+    "path": "src/__pycache__/recognition.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 9624
+  },
+  {
+    "path": "src/__pycache__/recognition_data.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 8764
+  },
+  {
+    "path": "src/__pycache__/sheath_microdoppler.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 6211
+  },
+  {
+    "path": "src/__pycache__/target3d.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 14128
+  },
+  {
+    "path": "src/__pycache__/target_geometry.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 7717
+  },
+  {
+    "path": "src/bessel.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 5548
+  },
+  {
+    "path": "src/constants.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 274
+  },
+  {
+    "path": "src/fdtd1d.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 3581
+  },
+  {
+    "path": "src/fdtd2d.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 16750
+  },
+  {
+    "path": "src/fdtd_plasma.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 4638
+  },
+  {
+    "path": "src/hr_profile.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 4996
+  },
+  {
+    "path": "src/micro_doppler.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 7047
+  },
+  {
+    "path": "src/mie3d.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 2331
+  },
+  {
+    "path": "src/mie_cylinder.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 4805
+  },
+  {
+    "path": "src/po3d.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 5280
+  },
+  {
+    "path": "src/recognition.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 5105
+  },
+  {
+    "path": "src/recognition_data.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 4884
+  },
+  {
+    "path": "src/sheath_microdoppler.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 4453
+  },
+  {
+    "path": "src/target3d.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 8101
+  },
+  {
+    "path": "src/target_geometry.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 5125
+  },
+  {
+    "path": "tests/__pycache__/test_bessel.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 2419
+  },
+  {
+    "path": "tests/__pycache__/test_convergence.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 1732
+  },
+  {
+    "path": "tests/__pycache__/test_drone.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 2754
+  },
+  {
+    "path": "tests/__pycache__/test_drone3d_recognition.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 5924
+  },
+  {
+    "path": "tests/__pycache__/test_drone_plasma.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 3206
+  },
+  {
+    "path": "tests/__pycache__/test_fdtd1d.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 1313
+  },
+  {
+    "path": "tests/__pycache__/test_fusion.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 2049
+  },
+  {
+    "path": "tests/__pycache__/test_hr_profile.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 3362
+  },
+  {
+    "path": "tests/__pycache__/test_hr_timevarying.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 3544
+  },
+  {
+    "path": "tests/__pycache__/test_layered_plasma.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 3964
+  },
+  {
+    "path": "tests/__pycache__/test_layered_recognition.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 2031
+  },
+  {
+    "path": "tests/__pycache__/test_micro_doppler.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 4845
+  },
+  {
+    "path": "tests/__pycache__/test_mie3d.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 1664
+  },
+  {
+    "path": "tests/__pycache__/test_plasma.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 2066
+  },
+  {
+    "path": "tests/__pycache__/test_po3d.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 4006
+  },
+  {
+    "path": "tests/__pycache__/test_rcs.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 4825
+  },
+  {
+    "path": "tests/__pycache__/test_recognition.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 3633
+  },
+  {
+    "path": "tests/__pycache__/test_recognition_3d.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 1459
+  },
+  {
+    "path": "tests/__pycache__/test_sheath_microdoppler.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 3923
+  },
+  {
+    "path": "tests/__pycache__/test_sweep.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 2879
+  },
+  {
+    "path": "tests/__pycache__/test_target3d.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 4884
+  },
+  {
+    "path": "tests/__pycache__/test_time_varying_sheath.cpython-312.pyc",
+    "extension": ".pyc",
+    "file_type": "other",
+    "role_hint": "material",
+    "size_bytes": 3157
+  },
+  {
+    "path": "tests/test_bessel.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 1481
+  },
+  {
+    "path": "tests/test_convergence.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 813
+  },
+  {
+    "path": "tests/test_drone.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 1583
+  },
+  {
+    "path": "tests/test_drone3d_recognition.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 3008
+  },
+  {
+    "path": "tests/test_drone_plasma.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 1637
+  },
+  {
+    "path": "tests/test_fdtd1d.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 612
+  },
+  {
+    "path": "tests/test_fusion.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 1093
+  },
+  {
+    "path": "tests/test_hr_profile.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 1896
+  },
+  {
+    "path": "tests/test_hr_timevarying.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 2075
+  },
+  {
+    "path": "tests/test_layered_plasma.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 2036
+  },
+  {
+    "path": "tests/test_layered_recognition.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 1052
+  },
+  {
+    "path": "tests/test_micro_doppler.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 2788
+  },
+  {
+    "path": "tests/test_mie3d.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 848
+  },
+  {
+    "path": "tests/test_plasma.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 970
+  },
+  {
+    "path": "tests/test_po3d.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 2523
+  },
+  {
+    "path": "tests/test_rcs.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 3070
+  },
+  {
+    "path": "tests/test_recognition.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 1813
+  },
+  {
+    "path": "tests/test_recognition_3d.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 715
+  },
+  {
+    "path": "tests/test_sheath_microdoppler.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 2020
+  },
+  {
+    "path": "tests/test_sweep.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 1810
+  },
+  {
+    "path": "tests/test_target3d.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 2709
+  },
+  {
+    "path": "tests/test_time_varying_sheath.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 1584
+  },
+  {
+    "path": "tests/verify_claims.py",
+    "extension": ".py",
+    "file_type": "code",
+    "role_hint": "material",
+    "size_bytes": 13865
+  }
+]
