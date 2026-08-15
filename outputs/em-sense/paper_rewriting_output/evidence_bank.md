@@ -20,6 +20,11 @@
 | E13 | 统计口径：MC 8 次×750（叶片）、6 次×250（鞘套）、6 次×120（融合）；CI 正态近似 1.96·SD/√n，n=6-8，未做正态性检验；t(n-1) 修正量级见 4.12 | 技术报告 2.8 骨架 + data/recognition_stats.json（ci_method 字段） | 2.8 / 4.12 |
 | E14 | 单位约定：FDTD ADE 的 ωp/ν 为 rad/s；解析入口为 Hz 并内部 ×2π；RCS 为 2D 单位长度（dB·m） | README 踩坑记录 + 技术报告骨架；test_plasma/test_drone_plasma/test_sweep 交叉验证 | 2.1 / 2.3 |
 | E15 | 网格收敛：PEC 20 cell/λ 与等离子体 30 cell/λ 均 <1.5 dB（3 频点平均） | test_convergence（_run_pec/_run_plasma） | 3.1 / 4.13 |
+| E16 | 2D 无人机单站 RCS：6 GHz 偏航 0° 为 1.39 dB·m；偏航 0°/90° 差 0.0 dB | 实测 simulate_cylinder_rcs(DroneModel, 20 cell/λ, nsteps=700) | 4.3 |
+| E17 | HRRP 峰值计数识别率：97.0%（fp=0/8）→ 51.0%（9.5）→ 18.7%（12/14）；HRRP-MLP 87.5→45.0→32.5→30.8；干净/穿鞘主峰 -7.1/-24.1 dB、PSLR -40.5/-39.2 dB | 实测 demo_hr_profile 协议复算（SNR=30，seed 同脚本） | 4.7 |
+| E18 | 曲面失效统计：fp≥12 GHz 共 9/30 格失效；失效格平均衰减 50.8/47.4/56.1 dB（SNR=5/10/20，n=2/5/2）；fp=9.5 识别率 48.9%~98.9% | 实测 data/recognition_surface.npz 复算 | 4.8 |
+| E19 | 分层衰减对比：6 GHz 峰值/分层/RMS=42.8/11.3/11.1 dB；10 GHz=18.2/4.4/3.0 dB | 实测 ramc_like_profile（exp=3.5，20 层）复算 | 4.14 |
+| E20 | 方向 A 单次识别率：9.5 GHz 92.0%、12 GHz 48.7%（固定噪声 SNR=10，250/类，hidden=32） | 实测 demo_sheath_microdoppler 协议复算 | 4.5 |
 
 ## 待补证据（后续章节填充时录入）
 
