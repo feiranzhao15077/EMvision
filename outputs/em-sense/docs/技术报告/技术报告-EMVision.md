@@ -994,5 +994,183 @@ JSON 缓存（data/ 下 15 个）；fig33/34/35/39/41-45 由对应脚本直接�
 
 ## 附录 C 文献列表
 
-见 `docs/论文要点与工程借鉴.md`、`docs/论文要点与工程借鉴-微多普勒与识别.md`
-末尾的引用格式与要点（共 36 篇）。
+> 格式：GB/T 7714-2015 顺序编码制。编号为草稿顺序（中文文献按正文引用
+> 与综述分组，国际文献按查新记录 #8/#9 书目），正文 [n] 标注将在最终
+> 排版时逐句对应校准。带【待补充】的字段需在投稿/提交前从原文补齐
+> （口径红线：缺文献卷期页码标【待补充真实文献】，不得臆造）。
+
+### C.1 中文文献（已读 36 篇）
+
+[1] 曹伯威. 高超声速飞行器等离子体鞘套包覆雷达回波特性研究[D]. 西安:
+西安电子科技大学, 2023.
+
+[2] 董畅. 电磁波在等离子体鞘套中的传输特性研究[D]. 西安: 西安电子科技
+大学, 2023.
+
+[3] 王召迎. 等离子体鞘套中的电磁波传播与参数反演问题研究[D]. 西安:
+西安电子科技大学, 2023.
+
+[4] 毛鸿昌. 电磁波在时变磁场调控的等离子体鞘套中传播特性研究[D].
+西安: 西安电子科技大学, 2023.
+
+[5] 欧阳文冲. 动态再入等离子体鞘套及太赫兹波传输特性理论与实验研究
+[D]. 合肥: 中国科学技术大学, 2023.
+
+[6] 刘鲁涛, 谢良正, 莫禹涵. 旋翼无人机雷达回波特征分析与参数估计方法
+[J]. 国防科技大学学报, 2025, 47(2): 202-211.
+
+[7] 何佳婕. 基于微多普勒效应的多旋翼无人机检测与跟踪技术研究[D].
+哈尔滨: 哈尔滨工业大学. 【待补充：年份】
+
+[8] 姚璐, 柴晓飞, 任哲毅, 等. 基于多普勒调制的无人机目标识别[J].
+火控雷达技术. 【待补充：年份/卷期/页码】
+
+[9] 张建隆, 等. 基于激光微多普勒的旋翼无人机探测和识别技术进展[J].
+【待补充：刊名/年份/卷期/页码】
+
+[10] 陈婷. 结合辅助信息的高分辨距离像目标识别方法研究[D]. 西安:
+西安电子科技大学. 【待补充：年份】
+
+[11] 董行. 基于稀疏信号恢复的高速目标高分辨距离像重建与微动参数估计
+方法研究[D]. 【待补充：单位/年份】
+
+[12] 周玉军, 欧阳可赛, 程强. 面向雷达无人机目标检测识别的深度学习方法
+综述[J]. 现代雷达, 2025, 47(11): 1-14.
+
+[13] 李洋. 增量学习方法研究及在雷达目标识别中的应用[D]. 【待补充：
+单位/年份】
+
+[14] 张永权, 朱英浩, 苏镇镇, 等. 基于DLSTM与RCS特征融合的多机动目标
+跟踪[J]. 西安电子科技大学学报. 【待补充：年份/卷期/页码】
+
+[15] 罗娇. 复杂背景下无人机多特征联合检测方法研究[D]. 【待补充：单位/
+年份】
+
+[16] 王瑶瑶. 低速小型无人机气动特性和RCS计算分析[D]. 哈尔滨: 哈尔滨
+工程大学, 2016.
+
+[17] 黄勇, 孙嗣良, 张鑫鹏. 无人机动态RCS测量及数据统计分析[J].
+航天测控技术, 2011. 【待补充：卷期/页码】
+
+[18] 田鹤, 王吉儿, 殷红成, 等. 基于RCS特性统计分布的编队无人机群目标
+运动状态识别[J]. 信号处理, 2025. 【待补充：卷期/页码】
+
+[19] 赵腾飞, 门涛, 郭伟娜, 等. 基于无人机的雷达目标RCS标定方法研究
+[J]. 现代雷达, 2021. 【待补充：卷期/页码】
+
+[20] 丁晓东, 刘毅, 李为民. 基于动态RCS的无人机航迹实时规划方法研究
+[J]. 系统工程与电子技术, 2008. 【待补充：卷期/页码】
+
+[21] 张宝贤. 等离子体包覆下典型目标电磁散射特性研究[D]. 西安: 西安
+电子科技大学. 【待补充：年份】
+
+[22] 张艳艳. 等离子体包覆目标电磁散射特性研究[D]. 西安: 西安电子科技
+大学, 2019.
+
+[23] 李岳锋, 杨青真, 高翔, 等. 基于迭代物理光学和等效边缘电流方法的
+S形进气道雷达散射截面研究[J]. 推进技术, 2013. 【待补充：卷期/页码】
+
+[24] 张琼杰. 动态等离子鞘套信道空时域特性与自适应编码研究[D]. 西安:
+西安电子科技大学. 【待补充：年份】
+
+[25] 赵东生. 等离子鞘套包覆目标雷达探测假目标抑制技术[J]. 电子科技,
+2026. 【待补充：卷期/页码】
+
+[26] 董文双. 雷达探测等离子体鞘套目标仿真研究[J]. 现代雷达, 2026.
+【待补充：卷期/页码】
+
+[27] 李小平. 动态等离子鞘套信道相干时间估计算法与实验验证[J].
+航空学报, 2025. 【待补充：卷期/页码】
+
+[28] 张海峰, 等. 等离子体鞘套包覆钝锥一维距离像研究[C]. 西安: 西安
+电子科技大学, 2022. 【待补充：会议名称/页码】
+
+[29] 刘鑫. 基于等离子体喷射的高速飞行器一维距离像干扰技术研究[D].
+西安: 西安电子科技大学, 2024.
+
+[30] 李海燕. 基于时域有限差分的时变运动等离子体目标的电磁散射研究
+[D]. 合肥: 安徽大学, 2024.
+
+[31] 杨小翠. 时变等离子体鞘套中EHF通讯信号的传输特性[D]. 【待补充：
+单位/年份】
+
+[32] 刘兴鹏. 太赫兹波在时变等离子体中的频谱变化[J]. 【待补充：刊名/
+年份/卷期/页码】
+
+[33] 李应乐, 等. 太赫兹波在磁化等离子体中的3维传播与衰减特性[J].
+现代应用物理, 2026. 【待补充：卷期/页码】
+
+[34] 牛越. 大功率感应耦合等离子体发生器放电机理及特性分析[D]. 西安:
+西安电子科技大学, 2026.
+
+[35] 陈行勇, 等. 基于旋翼微动雷达特征的空中目标识别[J]. 系统工程与
+电子技术, 2006, 28(3): 372-375.
+
+[36] 李林森. 基于窄带雷达回波的旋翼参数估计及地面目标分类方法研究
+[D]. 【待补充：单位/年份】
+
+### C.2 国际文献（查新记录 #8/#9 已核实书目）
+
+[37] QIAN B, XIA Z. Simulation of scattering by a rotating hypersonic
+object with plasma sheath[C]//2015 IEEE International Conference on
+Computational Electromagnetics (ICCEM). Hong Kong: IEEE, 2015: 258-260.
+[DOI: 10.1109/COMPEM.2015.7052626]
+
+[38] BIAN Z, LI J, GUO L. Simulation and feature extraction of the
+dynamic electromagnetic scattering of a hypersonic vehicle covered with
+plasma sheath[J]. Remote Sensing, 2020, 12(17): 2740.
+[DOI: 10.3390/rs12172740]
+
+[39] TANG Z, et al. Parity recognition of blade number and manoeuvre
+intention classification algorithm of rotor target based on micro-Doppler
+features using CNN[J]. Journal of Systems Engineering and Electronics,
+2020. 【待补充：作者全序/卷期/页码】[DOI: 10.23919/jsee.2020.000062]
+
+[40] SHELEG A, VOVCHUK D, GEYMAN S, et al. Artificial micro-Doppler
+flashes for aerial vehicle identification: drone vehicle identification
+number via blade coding[J]. IEEE Transactions on Radar Systems, 2026.
+[DOI: 10.1109/trs.2026.3698253]
+
+[41] PETERVARI R, KARL S, WAGNER A, et al. Radar characterization of
+hypersonic wake plasma in a high-enthalpy shock-tunnel flow: RCS,
+micro-doppler and electron-density analysis[J]. Aerospace Science and
+Technology, 2026, 172: 111682. [DOI: 10.1016/j.ast.2026.111682]
+
+[42] XIE Y, LI X, SHEN F, et al. Analysis of inverse synthetic aperture
+radar imaging in the presence of time-varying plasma sheath[J]. Plasma
+Science and Technology, 2022, 24(3): 035002.
+[DOI: 10.1088/2058-6272/ac1d98]
+
+[43] CHEN X, et al. Modeling method for intra-pulse radar echo of
+time-varying plasma sheath[J]. Plasma Science and Technology, 2026,
+28(5): 055301. [DOI: 10.1088/2058-6272/ae5b51]
+
+[44] VANĚK S, GÖTTHANS J, GÖTTHANS T. Micro-Doppler effect and
+determination of rotor blades by deep neural networks[C]//2022 32nd
+International Conference Radioelektronika. IEEE, 2022: 1-6.
+[DOI: 10.1109/radioelektronika54537.2022.9764934]
+
+[45] REGEV N, YOFFE I, WULICH D. Classification of single and multi
+propelled miniature drones using multilayer perceptron artificial neural
+network[C]//International Conference on Radar Systems (Radar 2017).
+IET, 2017. [DOI: 10.1049/cp.2017.0378]
+
+[46] HANIF A, et al. Micro-Doppler based target recognition with radars:
+a review[EB/OL]. TechRxiv, 2021. [DOI: 10.36227/techrxiv.17133611]
+
+[47] LI W, XIONG B, KUANG G. Target classification and recognition based
+on micro-Doppler radar signatures[C]//2017 Progress in Electromagnetics
+Research Symposium - Fall (PIERS-FALL). Singapore: IEEE, 2017:
+1679-1684. [DOI: 10.1109/PIERS-FALL.2017.8293404]
+
+[48] SUN Z, LIU Z, LIN X. Radar target recognition based on micro-Doppler
+effect[C]//2006 8th International Conference on Signal Processing.
+IEEE, 2006. [DOI: 10.1109/ICOSP.2006.345895]
+
+[49] BAI B, DING D, LI Y, et al. A radar detection method of
+plasma-sheath-covered target based on the improved keystone algorithm[J].
+Remote Sensing, 2022, 14(19): 4869. [DOI: 10.3390/rs14194869]
+
+[50] BIAN Z, LI J, GUO L. ISAR imaging analysis of a hypersonic vehicle
+covered with plasma sheath[J]. IEEE Transactions on Geoscience and Remote
+Sensing, 2022, 60: 2002413. [DOI: 10.1109/TGRS.2021.3112801]
