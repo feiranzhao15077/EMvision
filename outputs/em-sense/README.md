@@ -58,8 +58,8 @@ flowchart TB
     end
 
     subgraph assets ["🗂️ 工程资产"]
-        figs["🗂️ 45 图 / 15 缓存 / 22 测试"]
-        review["🔍 四轮审稿闭环"]
+        figs["🗂️ 45 图 / 15 JSON 缓存 / 22 测试"]
+        review["🔍 五轮审稿闭环"]
         ppt["📚 复试 PPT"]
     end
 
