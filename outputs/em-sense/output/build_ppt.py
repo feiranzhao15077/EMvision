@@ -176,7 +176,7 @@ add_textbox(s, 0.85, 2.25, 11.6, 0.45,
 add_fig(s, "fig10_drone_model.png", 4.52, 2.55, 4.3,
         caption=None, source="fig10_drone_model.png")
 add_textbox(s, 0.8, 6.85, 11.7, 0.4,
-            "工程目录 em-sense · 2026-08 · 22 个测试全绿 · 45 张成果图 · 15 个数据缓存可复现",
+            "工程目录 em-sense · 2026-08 · 22 个测试文件（可运行项全绿）· 45 张成果图 · 15 个数据缓存可复现",
             size=12, color=GRAY)
 add_notes(s, "30 秒开场：项目叫电磁慧眼，因为雷达本质就是用电磁波看目标。"
              "我从零实现了 2D FDTD 求解器并用 Mie 解析解验证，再扩展等离子体"
@@ -271,7 +271,7 @@ add_fig(s, "fig4_rcs_polar.png", 0.8, 3.25, 5.6,
         caption="PEC 圆柱 RCS vs Mie（fig4）", source="fig4_rcs_polar.png")
 add_bullets(s, [
     ("解析锚点", "Mie/Airy/TMM 三重基准，中位误差 <1 dB"),
-    ("可复现", "22 测试全绿，关键数字 14 个 JSON 缓存"),
+    ("可复现", "22 测试文件·可运行项全绿，关键数字 15 个 JSON 缓存"),
 ], 6.8, 3.3, 6.1, 3.0)
 add_strip(s, "自研清单：贝塞尔 → Mie → FDTD → 等离子体 → 微多普勒 → MLP")
 add_notes(s, "总览页：六阶段是答辩的主干。图 4 是求解器对 Mie 的验证，"
@@ -375,7 +375,7 @@ add_fig(s, "fig40_snr_matched_control.png", 0.45, 1.2, 7.2,
         caption="SNR 匹配对照：鞘套条件 vs 等有效 SNR 干净条件（fig40）",
         source="fig40_snr_matched_control.png")
 add_bullets(s, [
-    ("几乎重合", "平均绝对差 0.009（fp=9.5：96.7% vs 94.0%）"),
+    ("总体重合（MC n=6）", "平均绝对差 0.012±0.004；fp=14 极端档 +3.1±2.4 pp 已披露"),
     ("归因成立", "标量色散不额外破坏 7 维特征结构"),
     ("推论", "特征选择比信道补偿更关键"),
 ], 7.85, 1.25, 5.05, 4.3)

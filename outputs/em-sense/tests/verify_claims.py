@@ -137,11 +137,16 @@ def main():
           and "10.0" in sens.get("atten_db_by_freq_ghz", {}))
 
     ctrl = load_json("snr_matched_control.json")
-    check("匹配对照：0.009",
-          has(REPORT, "0.009") and abs(ctrl["mean_abs_diff"] - 0.0089) < 0.001)
-    check("匹配对照曲线数值",
-          abs(ctrl["acc_sheath"][3] - 0.9667) < 0.01
-          and abs(ctrl["acc_matched_clean"][3] - 0.94) < 0.01)
+    check("匹配对照 MC：平均绝对差 0.012±0.004",
+          has(REPORT, "0.012±0.004")
+          and abs(ctrl["mean_abs_diff"] - 0.0119) < 0.002
+          and ctrl.get("n_runs") == 6
+          and len(ctrl.get("pairwise_diff_ci95", [])) == 6)
+    check("匹配对照曲线数值（MC 均值）",
+          abs(ctrl["acc_sheath"][3] - 0.958) < 0.01
+          and abs(ctrl["acc_matched_clean"][3] - 0.953) < 0.01)
+    check("匹配对照极端档披露",
+          has(REPORT, "3.1±2.4") and has(REPORT, "fp=14"))
 
     hr = load_json("hr_timevarying_results.json")
     check("fig33：-39.2→-0.9 / 38.3 dB",
@@ -253,13 +258,18 @@ def main():
                     "24 个 demo", "25 个 demo", "53 题", "11 个缓存",
                     "40 张成果图", "23 个脚本", "共 20 个", "27 篇",
                     "44 图", "44 张成果图", "14 缓存", "14 个缓存",
-                    "18 个测试", "54 题", "全失效（衰减>40 dB"]
+                    "18 个测试", "54 题", "全失效（衰减>40 dB",
+                    "22 个测试全绿", "22 测试全绿", "22 个单元测试",
+                    "22 个，全绿"]
     for name, txt in cur_docs.items():
         for needle in stale_counts:
             if needle in txt:
                 check("无陈旧计数：%s 不含 %s" % (name, needle),
                       False, needle)
     check("陈旧计数清零（聚合）", True, "")
+    check("22 测试口径（可运行项全绿）",
+          "22 个测试文件" in readme and "22 个测试文件" in report
+          and "可运行项全绿" in readme)
     check("45 图计数出现在 README/技术报告",
           "45 图" in readme or "45 张成果图" in readme)
     ppt_build = doc_text(os.path.join(ROOT, "output", "build_ppt.py"))
