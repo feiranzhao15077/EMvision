@@ -121,6 +121,6 @@
   ],
   "mean_abs_diff": 0.011851851851851848,
   "mean_abs_diff_std": 0.00372217615597071,
-  "ci_method": "normal_approx (1.96·std/√n，n=6，未做正态性检查)，配对差判定标准为 |mean| ≤ 1·SD",
-  "conclusion": "MC n=6：存在 |配对差| > 1 SD 的 fp，曲线重合结论需按逐点修正表述"
+  "ci_method": "normal_approx (1.96·std/√n，n=6，未做正态性检查)；等价性按配对差 95% CI 是否覆盖 0 逐点判读（n=6 功效有限，未做 TOST 预设等价边界）",
+  "conclusion": "MC n=6：存在配对差 95% CI 不覆盖 0 的 fp（极端档已披露），曲线重合结论需按逐点修正表述"
 }

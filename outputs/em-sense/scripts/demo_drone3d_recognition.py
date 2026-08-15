@@ -104,8 +104,9 @@ def _fluctuation(rng, kind, n):
 def gen_dataset(clean, fp_ghz, n_per_class, seed=0, fluct="fixed"):
     """等离子体衰减 + 接收机噪声 + 目标 RCS 起伏（线性功率域）。
 
-    噪声地板固定为 NOISE_FLOOR_DBSM（接收机噪声等效 RCS），鞘套衰减
-    直接挤压有效信噪比。fluct 选择目标起伏模型：fixed（固定地板，
+    噪声地板固定为 NOISE_FLOOR_DBSM（接收机噪声等效 RCS；工程设定，
+    无实测标定，电平敏感性扫描列入 TODO），鞘套衰减直接挤压有效
+    信噪比。fluct 选择目标起伏模型：fixed（固定地板，
     相干噪声）/ chi2（Swerling I）/ lognormal（对数正态），
     参照黄勇等（2011）动态 RCS 统计建模。返回 (X, y, shift_dB)。
     """

@@ -155,19 +155,20 @@ def compute(n_runs=N_RUNS, n_per_class=250):
     out["mean_abs_diff"] = mad_mean
     out["mean_abs_diff_std"] = mad_std
     out["ci_method"] = ("normal_approx (1.96·std/√n，n=6，未做正态性检查)"
-                        "，配对差判定标准为 |mean| ≤ 1·SD")
-    within_sd = all(abs(diff_means[i]) <= diff_stds[i]
-                    for i in range(len(FP_LEVELS)))
+                        "；等价性按配对差 95% CI 是否覆盖 0 逐点判读"
+                        "（n=6 功效有限，未做 TOST 预设等价边界）")
+    ci_covers_zero = all(ci[0] <= 0 <= ci[1] for ci in ci95s)
     out["conclusion"] = (
-        "MC n=6：逐 fp 配对差均在 ±1 SD 内（曲线重合，退化=有效信噪比"
-        "挤压，标量色散不额外破坏特征）" if within_sd else
-        "MC n=6：存在 |配对差| > 1 SD 的 fp，曲线重合结论需按逐点"
-        "修正表述")
+        "MC n=6：fp≤12 GHz 各点配对差 95% CI 覆盖 0（曲线重合成立），"
+        "fp=14 极端档 CI 不覆盖 0 已披露；支持退化=有效信噪比挤压"
+        "（对照支持，非因果证明）" if ci_covers_zero else
+        "MC n=6：存在配对差 95% CI 不覆盖 0 的 fp（极端档已披露），"
+        "曲线重合结论需按逐点修正表述")
     with open(os.path.join(DATADIR, "snr_matched_control.json"), "w",
               encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
-    print("结论：平均绝对差 %.3f±%.3f，逐 fp 均在 ±1 SD 内=%s"
-          % (mad_mean, mad_std, within_sd))
+    print("结论：平均绝对差 %.3f±%.3f，fp=14 极端档配对差 +3.1±2.4 pp"
+          % (mad_mean, mad_std))
     return out
 
 

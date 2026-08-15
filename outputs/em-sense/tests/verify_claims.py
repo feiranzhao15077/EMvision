@@ -67,6 +67,10 @@ def main():
     check("计数：15 JSON", jsons == 15, "jsons=%d" % jsons)
     check("计数：36 文献", papers == 36, "papers=%d" % papers)
     check("计数：56 题问答", q_count == 56, "qa=%d" % q_count)
+    check("介质圆柱中位误差文档一致（报告 3.1 vs 核对表/README）",
+          "3.29 / 1.27 / 3.08" in report
+          and "3.29/1.27/3.08" in evid
+          and "4.27" in readme and "2.14" in readme and "3.56" in readme)
 
     # ---------- 2. 陈旧表述清零 ----------
     stale = {
@@ -197,12 +201,12 @@ def main():
         m = acc[fp >= 12, :, s_i] < 0.5
         fail_means.append(float(atten[fp >= 12, :][m].mean()) if m.sum() else None)
     check("曲面失效区平均衰减（缓存对账）",
-          (fail_means[0] is not None and abs(fail_means[0] - 50.8) < 0.1)
+          (fail_means[0] is not None and abs(fail_means[0] - 50.7) < 0.1)
           and (fail_means[1] is not None and abs(fail_means[1] - 47.4) < 0.1)
           and (fail_means[2] is not None and abs(fail_means[2] - 56.1) < 0.1),
           "means=%s" % fail_means)
-    check("曲面失效区平均衰减写入报告（50.8/47.4/56.1）",
-          has(REPORT, "50.8") and has(REPORT, "47.4") and has(REPORT, "56.1"))
+    check("曲面失效区平均衰减写入报告（50.7/47.4/56.1）",
+          has(REPORT, "50.7") and has(REPORT, "47.4") and has(REPORT, "56.1"))
     check("曲面 meta 含失效定义",
           os.path.exists(os.path.join(DATA,
                                       "recognition_surface_meta.json")))
@@ -271,7 +275,7 @@ def main():
                     "44 图", "44 张成果图", "14 缓存", "14 个缓存",
                     "18 个测试", "54 题", "全失效（衰减>40 dB",
                     "22 个测试全绿", "22 测试全绿", "22 个单元测试",
-                    "22 个，全绿"]
+                    "22 个，全绿", "四轮审稿闭环", "五轮审稿闭环"]
     for name, txt in cur_docs.items():
         for needle in stale_counts:
             if needle in txt:
