@@ -6,7 +6,9 @@
 与 2D 方向 A 的机制一致：透过鞘套识别退化来自有效信噪比挤压
 （本实验为一致性推断，非匹配对照）。
 
-产出：fig44_drone3d_recognition.png + data/drone3d_recognition.json
+产出：fig44_drone3d_recognition.png + fig45_drone3d_fluctuation.png +
+fig46_drone3d_floor_sensitivity.png + data/drone3d_recognition.json +
+data/drone3d_fluctuation.json + data/drone3d_floor_sensitivity.json
 """
 
 import json
@@ -52,6 +54,7 @@ NOISE_FLOOR_DBSM = -40.0
 N_RUNS = 6
 FLUCT_MODELS = ("fixed", "chi2", "lognormal")
 LOG_SIGMA = 0.5
+FLOOR_SCAN_DBSM = (-50.0, -45.0, -40.0, -35.0, -30.0)
 
 
 def _db(sigma):
@@ -101,20 +104,24 @@ def _fluctuation(rng, kind, n):
     raise ValueError(kind)
 
 
-def gen_dataset(clean, fp_ghz, n_per_class, seed=0, fluct="fixed"):
+def gen_dataset(clean, fp_ghz, n_per_class, seed=0, fluct="fixed",
+                noise_floor_dbsm=None):
     """等离子体衰减 + 接收机噪声 + 目标 RCS 起伏（线性功率域）。
 
-    噪声地板固定为 NOISE_FLOOR_DBSM（接收机噪声等效 RCS；工程设定，
-    无实测标定，电平敏感性扫描列入 TODO），鞘套衰减直接挤压有效
-    信噪比。fluct 选择目标起伏模型：fixed（固定地板，
+    噪声地板固定为 noise_floor_dbsm（默认 NOISE_FLOOR_DBSM，接收机噪声
+    等效 RCS 的工程设定，无实测标定；电平敏感性扫描见
+    run_floor_sensitivity），鞘套衰减直接挤压有效信噪比。
+    fluct 选择目标起伏模型：fixed（固定地板，
     相干噪声）/ chi2（Swerling I）/ lognormal（对数正态），
     参照黄勇等（2011）动态 RCS 统计建模。返回 (X, y, shift_dB)。
     """
+    if noise_floor_dbsm is None:
+        noise_floor_dbsm = NOISE_FLOOR_DBSM
     rng = np.random.default_rng(seed)
     factor = plasma_roundtrip_factor(FC, fp_ghz * 1e9, NU, THICK)
     shift = 10.0 * np.log10(factor + 1e-30)
     clean_lin = 10.0 ** (clean / 10.0)          # (3,36) m²
-    noise_lin = 10.0 ** (NOISE_FLOOR_DBSM / 10.0)
+    noise_lin = 10.0 ** (noise_floor_dbsm / 10.0)
     sigma_n = np.sqrt(noise_lin)
     X, y = [], []
     for ci in range(3):
@@ -183,6 +190,94 @@ def run_fluctuation_comparison(clean):
         json.dump(out, fh, ensure_ascii=False, indent=2)
     print("已保存 figures/fig45_drone3d_fluctuation.png")
     print("已缓存 data/drone3d_fluctuation.json")
+
+
+def run_floor_sensitivity(clean):
+    """噪声地板电平敏感性扫描（固定起伏协议，MC n=6），fig46。
+
+    第六轮审稿 R1-M1 的正式补齐：-40 dBsm 为工程设定、无实测标定，
+    这里扫描 -50/-45/-40/-35/-30 dBsm 五档，检验"fp=9.5 高位、
+    fp>=12 下降"的方向性结论对地板电平是否稳健，并量化退化曲线的
+    平移范围。-40 dBsm 档应与 data/drone3d_recognition.json 头条
+    数字一致（同种子同协议，确定性复现）。
+    """
+    out = dict(fc_hz=FC, nu_hz=NU, thickness_m=THICK,
+               fp_ghz=list(FP_LIST), floors=list(FLOOR_SCAN_DBSM),
+               n_runs=N_RUNS, fluct="fixed",
+               accuracy={})
+    out["roundtrip_atten_db"] = []
+    for fp in FP_LIST:
+        factor = plasma_roundtrip_factor(FC, fp * 1e9, NU, THICK)
+        out["roundtrip_atten_db"].append(
+            float(-10.0 * np.log10(factor + 1e-30)))
+
+    cmap = plt.cm.viridis(np.linspace(0.0, 1.0, len(FLOOR_SCAN_DBSM)))
+    fig, ax = plt.subplots(figsize=(7.8, 4.8))
+    for i, floor in enumerate(FLOOR_SCAN_DBSM):
+        means, stds = [], []
+        for fp in FP_LIST:
+            accs = []
+            for r in range(N_RUNS):
+                X, y, _ = gen_dataset(clean, fp, N_PER_CLASS, seed=r,
+                                      fluct="fixed",
+                                      noise_floor_dbsm=floor)
+                Xtr, ytr, Xte, yte = train_test_split(
+                    X, y, test_frac=0.2, seed=r)
+                Xtr, Xte, _ = standardize(Xtr, Xte)
+                m = MLP(3, hidden=32, lr=0.08, epochs=150, batch=32,
+                        seed=r).fit(Xtr, ytr)
+                accs.append(accuracy(yte, m.predict(Xte)))
+            means.append(float(np.mean(accs)))
+            stds.append(float(np.std(accs)))
+        out["accuracy"][str(floor)] = dict(accuracy_mean=means,
+                                           accuracy_std=stds)
+        base_line = floor == NOISE_FLOOR_DBSM
+        ax.errorbar(FP_LIST, [100 * m for m in means],
+                    yerr=[100 * s for s in stds], fmt="o-", lw=2.8 if
+                    base_line else 1.4, capsize=4,
+                    color="k" if base_line else cmap[i],
+                    label="地板 %d dBsm%s" % (int(floor),
+                                              "（基准）" if base_line
+                                              else ""))
+        print("地板 %4d dBsm: %s"
+              % (int(floor), ["%.1f±%.1f" % (100 * m, 100 * s)
+                              for m, s in zip(means, stds)]))
+    ax.axhline(100.0 / 3, color="k", ls="--", lw=1.0,
+               label="随机水平 33%")
+    ax.set_xlabel("等离子体频率 fp (GHz)")
+    ax.set_ylabel("识别率 (%)")
+    ax.set_ylim(0, 105)
+    ax.set_title("3D 识别率 vs fp：噪声地板电平敏感性"
+                 "（固定起伏，6 次重复 mean±std）")
+    ax.legend(fontsize=8)
+    ax.grid(alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(os.path.join(FIGDIR,
+                             "fig46_drone3d_floor_sensitivity.png"),
+                dpi=150, bbox_inches="tight")
+    plt.close(fig)
+
+    # 一致性校验：-40 dBsm 档应复现主缓存头条数字（确定性同种子）。
+    main_path = os.path.join(DATADIR, "drone3d_recognition.json")
+    out["validation_vs_main"] = None
+    if os.path.exists(main_path):
+        with open(main_path, encoding="utf-8") as fh:
+            base = json.load(fh)
+        s40 = out["accuracy"][str(NOISE_FLOOR_DBSM)]["accuracy_mean"]
+        diff_pp = [100.0 * abs(a - b)
+                   for a, b in zip(s40, base["accuracy_mean"])]
+        out["validation_vs_main"] = dict(
+            main_accuracy_mean=base["accuracy_mean"],
+            floor_minus40_accuracy_mean=s40,
+            max_abs_diff_pp=float(max(diff_pp)))
+        print("校验：-40 dBsm 档 vs 主缓存头条数字最大绝对差 %.2f pp"
+              % max(diff_pp))
+    with open(os.path.join(DATADIR,
+                           "drone3d_floor_sensitivity.json"), "w",
+              encoding="utf-8") as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=2)
+    print("已保存 figures/fig46_drone3d_floor_sensitivity.png")
+    print("已缓存 data/drone3d_floor_sensitivity.json")
 
 
 def main():
@@ -284,6 +379,7 @@ def main():
     print("已缓存 data/drone3d_recognition.json")
 
     run_fluctuation_comparison(clean)
+    run_floor_sensitivity(clean)
 
 
 if __name__ == "__main__":

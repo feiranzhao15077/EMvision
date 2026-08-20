@@ -61,10 +61,10 @@ def main():
     papers = len([f for f in os.listdir(os.path.join(DATA, "paper_text"))
                   if f.endswith(".txt")])
     q_count = len(re.findall(r"^\d+\.\s", qa, re.M))
-    check("计数：45 图", figs == 45, "figures=%d" % figs)
+    check("计数：46 图", figs == 46, "figures=%d" % figs)
     check("计数：26 脚本", demos == 26, "demos=%d" % demos)
     check("计数：22 测试", tests == 22, "tests=%d" % tests)
-    check("计数：15 JSON", jsons == 15, "jsons=%d" % jsons)
+    check("计数：16 JSON", jsons == 16, "jsons=%d" % jsons)
     check("计数：36 文献", papers == 36, "papers=%d" % papers)
     check("计数：56 题问答", q_count == 56, "qa=%d" % q_count)
     check("介质圆柱中位误差文档一致（报告 3.1 vs 核对表/README）",
@@ -275,7 +275,9 @@ def main():
                     "44 图", "44 张成果图", "14 缓存", "14 个缓存",
                     "18 个测试", "54 题", "全失效（衰减>40 dB",
                     "22 个测试全绿", "22 测试全绿", "22 个单元测试",
-                    "22 个，全绿", "四轮审稿闭环", "五轮审稿闭环"]
+                    "22 个，全绿", "四轮审稿闭环", "五轮审稿闭环",
+                    "45 图", "45 张成果图", "15 缓存", "15 个缓存",
+                    "15 个 JSON", "15 个数据缓存", "15 JSON"]
     for name, txt in cur_docs.items():
         for needle in stale_counts:
             if needle in txt:
@@ -285,8 +287,8 @@ def main():
     check("22 测试口径（可运行项全绿）",
           "22 个测试文件" in readme and "22 个测试文件" in report
           and "可运行项全绿" in readme)
-    check("45 图计数出现在 README/技术报告",
-          "45 图" in readme or "45 张成果图" in readme)
+    check("46 图计数出现在 README/技术报告",
+          "46 图" in readme or "46 张成果图" in readme)
     ppt_build = doc_text(os.path.join(ROOT, "output", "build_ppt.py"))
     check("build_ppt 无旧计数",
           all(x not in ppt_build for x in
@@ -312,6 +314,24 @@ def main():
                                     "-44.2~-10.7", "-27.5~-10.7")))
     check("平板锚点与 |T|^4 写入报告",
           "4πA²/λ²" in report and "|T(f)|⁴" in report)
+
+    # ---------- 13. 3D 噪声地板电平敏感性（第六轮 R1-M1 补齐） ----------
+    sens = load_json("drone3d_floor_sensitivity.json")
+    floors = sens.get("floors", [])
+    acc40 = sens.get("accuracy", {}).get(str(-40.0), {}).get(
+        "accuracy_mean", [])
+    main3d = load_json("drone3d_recognition.json")
+    diff_pp = [100.0 * abs(a - b) for a, b in
+               zip(acc40, main3d.get("accuracy_mean", []))]
+    check("地板敏感性缓存含五档且 -40 列复现主缓存",
+          sorted(floors) == [-50.0, -45.0, -40.0, -35.0, -30.0]
+          and len(acc40) == 5
+          and len(diff_pp) == 5 and max(diff_pp) <= 0.1,
+          "diff_pp=%s" % diff_pp)
+    check("fig46 与敏感性结果写入 README/报告",
+          "fig46" in readme and "fig46" in report
+          and "0.00 pp" in report
+          and "61.4%~32.1%" in report)
 
     # ---------- 6. 汇总 ----------
     fails = [c for c in CHECKS if not c[1]]

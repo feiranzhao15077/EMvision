@@ -58,7 +58,7 @@ flowchart TB
     end
 
     subgraph assets ["🗂️ 工程资产"]
-        figs["🗂️ 45 图 / 15 JSON 缓存 / 22 测试"]
+        figs["🗂️ 46 图 / 16 JSON 缓存 / 22 测试"]
         review["🔍 多轮审稿闭环"]
         ppt["📚 复试 PPT"]
     end
@@ -324,7 +324,7 @@ flowchart TB
 ### 成果整理（阶段 4 启动）
 - 证据链核对表：docs/证据链核对表.md（结论 ↔ 图/数据/测试 ↔ 口径与边界）；
 - 技术报告骨架：docs/技术报告/技术报告-EMVision.md（章节 + 验证表 +
-  45 图清单 + 复现命令）；
+  46 图清单 + 复现命令）；
 - 复试问答清单：docs/复试答辩问答清单.md（56 题，按模块分组，
   含审稿修复新增口径）；
 - 审查归档：docs/review/（资料包、R1/R2/R3 审稿报告、交叉综合）。
@@ -363,7 +363,8 @@ flowchart TB
   wing 类含盒体平板镜面伪影（技术报告 4.18），识别数字为原型量级；
 - 等离子体 3D 化：均匀层往返因子 |T|⁴（与 2D 方向 A 同口径）；
 - 3D 特征接入识别：三类目标（四旋翼/固定翼/球）的 RCS-偏航序列
-  （36 点）作特征，固定噪声地板（-40 dBsm）下训练 MLP；
+  （36 点）作特征，固定噪声地板（-40 dBsm，工程设定、无实测标定）下
+  训练 MLP；
 - 结果（6 次重复 mean±std）：fp=0/8/9.5/12/14 GHz →
   100.0±0.0 / 100.0±0.0 / 99.4±0.6 / 63.9±2.4 / 37.6±4.6%——
   3D 侧的退化模式与 2D 的"有效信噪比挤压"机制一致
@@ -373,7 +374,12 @@ flowchart TB
   地板才有退化（见进度记录）；
 - 噪声模型稳健性（fig45）：固定地板/χ²/对数正态三协议退化趋势一致
   （高 fp 档 38~48%），χ²/对数正态参照黄勇 2011 动态 RCS 统计；
-- 数据：data/drone3d_recognition.json；图：fig44。
+- 噪声地板电平敏感性（fig46，data/drone3d_floor_sensitivity.json）：
+  -50/-45/-40/-35/-30 dBsm 五档扫描，-40 dBsm 档与头条数字确定性一致
+  （最大偏差 0.00 pp）；方向性结论（fp=9.5 高位、fp≥12 下降）对地板
+  电平稳健，fp≥12 段定量数值依赖地板设定、仅作示意性参考；
+- 数据：data/drone3d_recognition.json / drone3d_floor_sensitivity.json；
+  图：fig44。
 
 ## 项目结构
 
@@ -381,7 +387,7 @@ flowchart TB
 em-sense/
 ├── README.md
 ├── requirements.txt          # numpy + matplotlib（纯本地可跑，无 SciPy 依赖）
-├── data/                     # 参数扫描/统计/识别数据（15 个 JSON 缓存 + 3 个 npz）
+├── data/                     # 参数扫描/统计/识别数据（16 个 JSON 缓存 + 3 个 npz）
 ├── src/
 │   ├── constants.py          # 物理常数
 │   ├── bessel.py             # 纯 NumPy 贝塞尔函数（Miller 递推 + 积分表示）
@@ -425,7 +431,7 @@ em-sense/
 │   └── demo_drone3d_recognition.py     # 3D RCS 序列识别（fig44）
 ├── tests/                    # 22 个测试文件（可运行项全绿，依赖 numpy+matplotlib）
 ├── docs/                     # 技术报告/证据链/问答/查新/规划
-└── figures/                  # 45 张成果图
+└── figures/                  # 46 张成果图
 ```
 
 ## 运行方法
@@ -505,7 +511,7 @@ python scripts/demo_dielectric.py
   对照 MC n=6 平均绝对差 0.012±0.004，逐点配对差披露见技术报告
   4.16）；HRRP（相位相干）对色散敏感、微多普勒（包络）稳健 →
   多特征融合与可靠性加权是自然方向。
-- **可展示**：45 张成果图 + 代码仓库 + 验证数据缓存 + 技术报告骨架。
+- **可展示**：46 张成果图 + 代码仓库 + 验证数据缓存 + 技术报告骨架。
 
 ## 下一步路线
 

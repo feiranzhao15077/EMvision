@@ -176,7 +176,7 @@ add_textbox(s, 0.85, 2.25, 11.6, 0.45,
 add_fig(s, "fig10_drone_model.png", 4.52, 2.55, 4.3,
         caption=None, source="fig10_drone_model.png")
 add_textbox(s, 0.8, 6.85, 11.7, 0.4,
-            "工程目录 em-sense · 2026-08 · 22 个测试文件（可运行项全绿）· 45 张成果图 · 15 个数据缓存可复现",
+    "工程目录 em-sense · 2026-08 · 22 个测试文件（可运行项全绿）· 46 张成果图 · 16 个数据缓存可复现",
             size=12, color=GRAY)
 add_notes(s, "30 秒开场：项目叫电磁慧眼，因为雷达本质就是用电磁波看目标。"
              "我从零实现了 2D FDTD 求解器并用 Mie 解析解验证，再扩展等离子体"
@@ -271,7 +271,7 @@ add_fig(s, "fig4_rcs_polar.png", 0.8, 3.25, 5.6,
         caption="PEC 圆柱 RCS vs Mie（fig4）", source="fig4_rcs_polar.png")
 add_bullets(s, [
     ("解析锚点", "Mie/Airy/TMM 三重基准，中位误差 <1 dB"),
-    ("可复现", "22 测试文件·可运行项全绿，关键数字 15 个 JSON 缓存"),
+    ("可复现", "22 测试文件·可运行项全绿，关键数字 16 个 JSON 缓存"),
 ], 6.8, 3.3, 6.1, 3.0)
 add_strip(s, "自研清单：贝塞尔 → Mie → FDTD → 等离子体 → 微多普勒 → MLP")
 add_notes(s, "总览页：六阶段是答辩的主干。图 4 是求解器对 Mie 的验证，"
@@ -424,7 +424,7 @@ for i, (head, body) in enumerate([
              "Tang 2020 等）"),
     ("边界", "窄带平板近似（共形壳已全波验证）；仿真级无实测；"
              "方向 C 与三维曲面为单次运行"),
-    ("工程资产", "45 图、22 测试、15 缓存、56 题问答、多轮审稿闭环"),
+    ("工程资产", "46 图、22 测试、16 缓存、56 题问答、多轮审稿闭环"),
 ]):
     y = 1.35 + i * 1.32
     add_textbox(s, 0.8, y, 2.0, 0.7, head, size=17, bold=True, color=BLUE)
