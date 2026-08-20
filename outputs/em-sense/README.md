@@ -58,7 +58,7 @@ flowchart TB
     end
 
     subgraph assets ["🗂️ 工程资产"]
-        figs["🗂️ 46 图 / 16 JSON 缓存 / 22 测试"]
+figs["🗂️ 47 图 / 17 JSON 缓存 / 22 测试"]
         review["🔍 多轮审稿闭环"]
         ppt["📚 复试 PPT"]
     end
@@ -324,7 +324,7 @@ flowchart TB
 ### 成果整理（阶段 4 启动）
 - 证据链核对表：docs/证据链核对表.md（结论 ↔ 图/数据/测试 ↔ 口径与边界）；
 - 技术报告骨架：docs/技术报告/技术报告-EMVision.md（章节 + 验证表 +
-  46 图清单 + 复现命令）；
+47 图清单 + 复现命令）；
 - 复试问答清单：docs/复试答辩问答清单.md（56 题，按模块分组，
   含审稿修复新增口径）；
 - 审查归档：docs/review/（资料包、R1/R2/R3 审稿报告、交叉综合）。
@@ -381,13 +381,23 @@ flowchart TB
 - 数据：data/drone3d_recognition.json / drone3d_floor_sensitivity.json；
   图：fig44。
 
+### 独立求解器交叉验证（阶段 6 启动，fig47）
+- 用开源全波 FDTD（openEMS v0.0.35-110）独立复算 PEC 球背向 RCS，
+  与自研 Mie 级数解（src/mie3d.py）逐频点对账；
+- 教程尺度（a=0.2 m，ka≤4.2，λ/20）：中位 |Δ| = 0.342 dB（PASS）；
+- 项目尺度（a=0.05 m，ka≈9.4~11.5）网格收敛：λ/20 → 1.20 dB、
+  λ/25 → 0.72 dB、λ/30 → 0.36 dB（PASS，< 0.5 dB 验收线）——
+  验证自研求解器经独立全波求解器交叉验证，且误差随网格收敛；
+- 数据：data/openems_crosscheck.json；脚本：scripts/demo_openems_crosscheck.py
+  （需 Python 3.11 + openEMS，见 docs/validation/openEMS安装指南.md）。
+
 ## 项目结构
 
 ```
 em-sense/
 ├── README.md
 ├── requirements.txt          # numpy + matplotlib（纯本地可跑，无 SciPy 依赖）
-├── data/                     # 参数扫描/统计/识别数据（16 个 JSON 缓存 + 3 个 npz）
+├── data/                     # 参数扫描/统计/识别数据（17 个 JSON 缓存 + 3 个 npz）
 ├── src/
 │   ├── constants.py          # 物理常数
 │   ├── bessel.py             # 纯 NumPy 贝塞尔函数（Miller 递推 + 积分表示）
@@ -431,7 +441,7 @@ em-sense/
 │   └── demo_drone3d_recognition.py     # 3D RCS 序列识别（fig44）
 ├── tests/                    # 22 个测试文件（可运行项全绿，依赖 numpy+matplotlib）
 ├── docs/                     # 技术报告/证据链/问答/查新/规划
-└── figures/                  # 46 张成果图
+└── figures/                  # 47 张成果图
 ```
 
 ## 运行方法
@@ -448,7 +458,7 @@ python tests/test_micro_doppler.py
 python tests/test_recognition.py
 # 其余测试见 tests/ 目录（共 22 个文件；6 个含图测试需 matplotlib，见技术报告附录 B）
 
-# 生成成果图（26 个脚本，见技术报告附录 B）
+# 生成成果图（27 个脚本，见技术报告附录 B）
 python scripts/demo_1d.py
 python scripts/demo_2d_rcs.py
 python scripts/demo_dielectric.py
@@ -511,7 +521,7 @@ python scripts/demo_dielectric.py
   对照 MC n=6 平均绝对差 0.012±0.004，逐点配对差披露见技术报告
   4.16）；HRRP（相位相干）对色散敏感、微多普勒（包络）稳健 →
   多特征融合与可靠性加权是自然方向。
-- **可展示**：46 张成果图 + 代码仓库 + 验证数据缓存 + 技术报告骨架。
+- **可展示**：47 张成果图 + 代码仓库 + 验证数据缓存 + 技术报告骨架。
 
 ## 下一步路线
 

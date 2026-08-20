@@ -1,0 +1,316 @@
+{
+  "presets": {
+    "benchmark_r20": {
+      "preset": "benchmark",
+      "a_m": 0.05,
+      "res_per_lambda": 20,
+      "note": "项目基准：a=0.05 m，9~11 GHz 九点（ka≈9.4~11.5）",
+      "median_abs_db": 1.2002543906924692,
+      "max_abs_db": 1.8938664000146561,
+      "points": [
+        {
+          "freq_hz": 9000000000.0,
+          "ka": 9.431302598782569,
+          "mie_sigma_over_pia2": 1.1154533738855918,
+          "openems_sigma_over_pia2": 1.29470026516942,
+          "err_db": 0.647178155238426
+        },
+        {
+          "freq_hz": 9250000000.0,
+          "ka": 9.693283226526528,
+          "mie_sigma_over_pia2": 1.1352963067504938,
+          "openems_sigma_over_pia2": 1.1839037804503942,
+          "err_db": 0.1820718230869774
+        },
+        {
+          "freq_hz": 9500000000.0,
+          "ka": 9.95526385427049,
+          "mie_sigma_over_pia2": 0.958720598443677,
+          "openems_sigma_over_pia2": 0.7160227630333517,
+          "err_db": -1.267652292835818
+        },
+        {
+          "freq_hz": 9750000000.0,
+          "ka": 10.217244482014449,
+          "mie_sigma_over_pia2": 0.8700559421559833,
+          "openems_sigma_over_pia2": 0.7391133892959485,
+          "err_db": -0.7083610768777757
+        },
+        {
+          "freq_hz": 10000000000.0,
+          "ka": 10.479225109758408,
+          "mie_sigma_over_pia2": 0.9983649438644886,
+          "openems_sigma_over_pia2": 1.4658543380860698,
+          "err_db": 1.6680149362999108
+        },
+        {
+          "freq_hz": 10250000000.0,
+          "ka": 10.74120573750237,
+          "mie_sigma_over_pia2": 1.1307989701549195,
+          "openems_sigma_over_pia2": 1.5617575273398343,
+          "err_db": 1.4022820353482157
+        },
+        {
+          "freq_hz": 10500000000.0,
+          "ka": 11.00318636524633,
+          "mie_sigma_over_pia2": 1.0629373069521886,
+          "openems_sigma_over_pia2": 0.8062731753801625,
+          "err_db": -1.2002543906924692
+        },
+        {
+          "freq_hz": 10750000000.0,
+          "ka": 11.26516699299029,
+          "mie_sigma_over_pia2": 0.9120441358211496,
+          "openems_sigma_over_pia2": 0.7525350608380659,
+          "err_db": -0.8348911665220906
+        },
+        {
+          "freq_hz": 11000000000.0,
+          "ka": 11.52714762073425,
+          "mie_sigma_over_pia2": 0.9150347499192261,
+          "openems_sigma_over_pia2": 1.4152208797915116,
+          "err_db": 1.8938664000146561
+        }
+      ],
+      "acceptance": "median |Δ|<0.5 dB",
+      "passed": false
+    },
+    "benchmark_r25": {
+      "preset": "benchmark",
+      "a_m": 0.05,
+      "res_per_lambda": 25,
+      "note": "项目基准：a=0.05 m，9~11 GHz 九点（ka≈9.4~11.5）",
+      "median_abs_db": 0.7183426423218787,
+      "max_abs_db": 1.3994114535186877,
+      "points": [
+        {
+          "freq_hz": 9000000000.0,
+          "ka": 9.431302598782569,
+          "mie_sigma_over_pia2": 1.1154533738855918,
+          "openems_sigma_over_pia2": 1.3503875416810012,
+          "err_db": 0.830070011875098
+        },
+        {
+          "freq_hz": 9250000000.0,
+          "ka": 9.693283226526528,
+          "mie_sigma_over_pia2": 1.1352963067504938,
+          "openems_sigma_over_pia2": 1.2697824399935402,
+          "err_db": 0.4862009181163609
+        },
+        {
+          "freq_hz": 9500000000.0,
+          "ka": 9.95526385427049,
+          "mie_sigma_over_pia2": 0.958720598443677,
+          "openems_sigma_over_pia2": 0.7388074697459902,
+          "err_db": -1.131607806944928
+        },
+        {
+          "freq_hz": 9750000000.0,
+          "ka": 10.217244482014449,
+          "mie_sigma_over_pia2": 0.8700559421559833,
+          "openems_sigma_over_pia2": 0.7912564080885794,
+          "err_db": -0.4122993720545638
+        },
+        {
+          "freq_hz": 10000000000.0,
+          "ka": 10.479225109758408,
+          "mie_sigma_over_pia2": 0.9983649438644886,
+          "openems_sigma_over_pia2": 1.3779405106727427,
+          "err_db": 1.3994114535186877
+        },
+        {
+          "freq_hz": 10250000000.0,
+          "ka": 10.74120573750237,
+          "mie_sigma_over_pia2": 1.1307989701549195,
+          "openems_sigma_over_pia2": 1.3935643636564317,
+          "err_db": 0.9074162769553294
+        },
+        {
+          "freq_hz": 10500000000.0,
+          "ka": 11.00318636524633,
+          "mie_sigma_over_pia2": 1.0629373069521886,
+          "openems_sigma_over_pia2": 0.9305606587889705,
+          "err_db": -0.5776296221420281
+        },
+        {
+          "freq_hz": 10750000000.0,
+          "ka": 11.26516699299029,
+          "mie_sigma_over_pia2": 0.9120441358211496,
+          "openems_sigma_over_pia2": 0.827228389043555,
+          "err_db": -0.42390425062872933
+        },
+        {
+          "freq_hz": 11000000000.0,
+          "ka": 11.52714762073425,
+          "mie_sigma_over_pia2": 0.9150347499192261,
+          "openems_sigma_over_pia2": 1.0796223128112712,
+          "err_db": 0.7183426423218787
+        }
+      ],
+      "acceptance": "median |Δ|<0.5 dB",
+      "passed": false
+    },
+    "benchmark_r30": {
+      "preset": "benchmark",
+      "a_m": 0.05,
+      "res_per_lambda": 30,
+      "note": "项目基准：a=0.05 m，9~11 GHz 九点（ka≈9.4~11.5）",
+      "median_abs_db": 0.35784802319950537,
+      "max_abs_db": 0.9623831910187706,
+      "points": [
+        {
+          "freq_hz": 9000000000.0,
+          "ka": 9.431302598782569,
+          "mie_sigma_over_pia2": 1.1154533738855918,
+          "openems_sigma_over_pia2": 1.3253565979883961,
+          "err_db": 0.7488132303703622
+        },
+        {
+          "freq_hz": 9250000000.0,
+          "ka": 9.693283226526528,
+          "mie_sigma_over_pia2": 1.1352963067504938,
+          "openems_sigma_over_pia2": 1.2328039787851772,
+          "err_db": 0.35784802319950537
+        },
+        {
+          "freq_hz": 9500000000.0,
+          "ka": 9.95526385427049,
+          "mie_sigma_over_pia2": 0.958720598443677,
+          "openems_sigma_over_pia2": 0.7681636272126465,
+          "err_db": -0.9623831910187706
+        },
+        {
+          "freq_hz": 9750000000.0,
+          "ka": 10.217244482014449,
+          "mie_sigma_over_pia2": 0.8700559421559833,
+          "openems_sigma_over_pia2": 0.812363070665176,
+          "err_db": -0.2979700490964156
+        },
+        {
+          "freq_hz": 10000000000.0,
+          "ka": 10.479225109758408,
+          "mie_sigma_over_pia2": 0.9983649438644886,
+          "openems_sigma_over_pia2": 1.2095504908227834,
+          "err_db": 0.8333467904483348
+        },
+        {
+          "freq_hz": 10250000000.0,
+          "ka": 10.74120573750237,
+          "mie_sigma_over_pia2": 1.1307989701549195,
+          "openems_sigma_over_pia2": 1.2482701019975344,
+          "err_db": 0.42923164316117063
+        },
+        {
+          "freq_hz": 10500000000.0,
+          "ka": 11.00318636524633,
+          "mie_sigma_over_pia2": 1.0629373069521886,
+          "openems_sigma_over_pia2": 1.0204532977448189,
+          "err_db": -0.17714516674352904
+        },
+        {
+          "freq_hz": 10750000000.0,
+          "ka": 11.26516699299029,
+          "mie_sigma_over_pia2": 0.9120441358211496,
+          "openems_sigma_over_pia2": 0.8496614259343038,
+          "err_db": -0.30769953282934337
+        },
+        {
+          "freq_hz": 11000000000.0,
+          "ka": 11.52714762073425,
+          "mie_sigma_over_pia2": 0.9150347499192261,
+          "openems_sigma_over_pia2": 0.9127334175835945,
+          "err_db": -0.01093635922008867
+        }
+      ],
+      "acceptance": "median |Δ|<0.5 dB",
+      "passed": true
+    },
+    "tutorial_r20": {
+      "preset": "tutorial",
+      "a_m": 0.2,
+      "res_per_lambda": 20,
+      "note": "openEMS 官方 RCS_Sphere 教程同尺度（a=0.2 m，0.1~1 GHz）",
+      "median_abs_db": 0.3416620647505243,
+      "max_abs_db": 1.7429307525288562,
+      "points": [
+        {
+          "freq_hz": 100000000.0,
+          "ka": 0.41916900439033633,
+          "mie_sigma_over_pia2": 0.26771417423102306,
+          "openems_sigma_over_pia2": 0.26886789926660437,
+          "err_db": 0.018675882534262667
+        },
+        {
+          "freq_hz": 200000000.0,
+          "ka": 0.8383380087806727,
+          "mie_sigma_over_pia2": 2.892892770052466,
+          "openems_sigma_over_pia2": 3.086944611736397,
+          "err_db": 0.28196501027161236
+        },
+        {
+          "freq_hz": 300000000.0,
+          "ka": 1.257507013171009,
+          "mie_sigma_over_pia2": 2.7464323655202834,
+          "openems_sigma_over_pia2": 2.8987471144158343,
+          "err_db": 0.2344142090295661
+        },
+        {
+          "freq_hz": 400000000.0,
+          "ka": 1.6766760175613453,
+          "mie_sigma_over_pia2": 0.34788869482249773,
+          "openems_sigma_over_pia2": 0.2470465413586732,
+          "err_db": -1.4866153774735031
+        },
+        {
+          "freq_hz": 500000000.0,
+          "ka": 2.095845021951682,
+          "mie_sigma_over_pia2": 1.4275755694815775,
+          "openems_sigma_over_pia2": 1.718002222762409,
+          "err_db": 0.8042461424992648
+        },
+        {
+          "freq_hz": 600000000.0,
+          "ka": 2.515014026342018,
+          "mie_sigma_over_pia2": 1.676316669600712,
+          "openems_sigma_over_pia2": 1.8386199818811857,
+          "err_db": 0.4013591192294363
+        },
+        {
+          "freq_hz": 700000000.0,
+          "ka": 2.9341830307323544,
+          "mie_sigma_over_pia2": 0.5101192086146332,
+          "openems_sigma_over_pia2": 0.34149048078134064,
+          "err_db": -1.7429307525288562
+        },
+        {
+          "freq_hz": 800000000.0,
+          "ka": 3.3533520351226906,
+          "mie_sigma_over_pia2": 1.3261526748354742,
+          "openems_sigma_over_pia2": 1.8999885048695695,
+          "err_db": 1.5615744784006866
+        },
+        {
+          "freq_hz": 900000000.0,
+          "ka": 3.7725210395130278,
+          "mie_sigma_over_pia2": 1.3062809742907753,
+          "openems_sigma_over_pia2": 1.3024271627463402,
+          "err_db": -0.01283156426603098
+        },
+        {
+          "freq_hz": 1000000000.0,
+          "ka": 4.191690043903364,
+          "mie_sigma_over_pia2": 0.6391652255424584,
+          "openems_sigma_over_pia2": 0.6630895233484699,
+          "err_db": 0.1595902752032256
+        }
+      ],
+      "acceptance": "median |Δ|<0.5 dB",
+      "passed": true
+    }
+  },
+  "meta": {
+    "solver": "openEMS",
+    "engine": "C:\\Users\\15077\\Documents\\Codex\\2026-08-08\\zh-2\\work\\tools\\openEMS\\openEMS",
+    "mie": "src/mie3d.py"
+  }
+}

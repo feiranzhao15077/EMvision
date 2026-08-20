@@ -61,10 +61,10 @@ def main():
     papers = len([f for f in os.listdir(os.path.join(DATA, "paper_text"))
                   if f.endswith(".txt")])
     q_count = len(re.findall(r"^\d+\.\s", qa, re.M))
-    check("计数：46 图", figs == 46, "figures=%d" % figs)
-    check("计数：26 脚本", demos == 26, "demos=%d" % demos)
+    check("计数：47 图", figs == 47, "figures=%d" % figs)
+    check("计数：27 脚本", demos == 27, "demos=%d" % demos)
     check("计数：22 测试", tests == 22, "tests=%d" % tests)
-    check("计数：16 JSON", jsons == 16, "jsons=%d" % jsons)
+    check("计数：17 JSON", jsons == 17, "jsons=%d" % jsons)
     check("计数：36 文献", papers == 36, "papers=%d" % papers)
     check("计数：56 题问答", q_count == 56, "qa=%d" % q_count)
     check("介质圆柱中位误差文档一致（报告 3.1 vs 核对表/README）",
@@ -277,7 +277,10 @@ def main():
                     "22 个测试全绿", "22 测试全绿", "22 个单元测试",
                     "22 个，全绿", "四轮审稿闭环", "五轮审稿闭环",
                     "45 图", "45 张成果图", "15 缓存", "15 个缓存",
-                    "15 个 JSON", "15 个数据缓存", "15 JSON"]
+                    "15 个 JSON", "15 个数据缓存", "15 JSON",
+                    "46 图", "46 张成果图", "46 图清单", "16 JSON",
+                    "16 个 JSON 缓存", "16 个数据缓存", "16 缓存",
+                    "16 个 JSON"]
     for name, txt in cur_docs.items():
         for needle in stale_counts:
             if needle in txt:
@@ -287,8 +290,8 @@ def main():
     check("22 测试口径（可运行项全绿）",
           "22 个测试文件" in readme and "22 个测试文件" in report
           and "可运行项全绿" in readme)
-    check("46 图计数出现在 README/技术报告",
-          "46 图" in readme or "46 张成果图" in readme)
+    check("47 图计数出现在 README/技术报告",
+          "47 图" in readme or "47 张成果图" in readme)
     ppt_build = doc_text(os.path.join(ROOT, "output", "build_ppt.py"))
     check("build_ppt 无旧计数",
           all(x not in ppt_build for x in
@@ -332,6 +335,24 @@ def main():
           "fig46" in readme and "fig46" in report
           and "0.00 pp" in report
           and "61.4%~32.1%" in report)
+
+    # ---------- 14. openEMS 独立求解器交叉验证（fig47） ----------
+    oems = load_json("openems_crosscheck.json").get("presets", {})
+    meds = {k: oems[k]["median_abs_db"]
+            for k in ("tutorial_r20", "benchmark_r20", "benchmark_r25",
+                      "benchmark_r30") if k in oems}
+    check("openEMS 交叉验证缓存齐（4 组）",
+          len(meds) == 4, "keys=%s" % sorted(oems))
+    check("openEMS 教程档 PASS（中位<0.5 dB）",
+          meds.get("tutorial_r20", 9.0) < 0.5,
+          "med=%.3f" % meds.get("tutorial_r20", -1))
+    check("openEMS 高频档网格收敛且 λ/30 PASS",
+          meds.get("benchmark_r20", 9.0) > meds.get("benchmark_r25", -1)
+          > meds.get("benchmark_r30", -1) >= 0
+          and meds.get("benchmark_r30", 9.0) < 0.5,
+          "meds=%s" % meds)
+    check("fig47 写入 README/报告",
+          "fig47" in readme and "fig47" in report)
 
     # ---------- 6. 汇总 ----------
     fails = [c for c in CHECKS if not c[1]]

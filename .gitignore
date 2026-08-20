@@ -10,3 +10,6 @@ __pycache__/
 
 # 知网论文全文抽取文本（版权，不纳入版本管理）
 outputs/em-sense/data/paper_text/
+
+# 本地工具链（openEMS 运行时 + 嵌入式 Python 3.11），体积大且可重建，不入库
+work/tools/
