@@ -61,10 +61,10 @@ def main():
     papers = len([f for f in os.listdir(os.path.join(DATA, "paper_text"))
                   if f.endswith(".txt")])
     q_count = len(re.findall(r"^\d+\.\s", qa, re.M))
-    check("计数：47 图", figs == 47, "figures=%d" % figs)
-    check("计数：27 脚本", demos == 27, "demos=%d" % demos)
+    check("计数：48 图", figs == 48, "figures=%d" % figs)
+    check("计数：28 脚本", demos == 28, "demos=%d" % demos)
     check("计数：22 测试", tests == 22, "tests=%d" % tests)
-    check("计数：17 JSON", jsons == 17, "jsons=%d" % jsons)
+    check("计数：18 JSON", jsons == 18, "jsons=%d" % jsons)
     check("计数：36 文献", papers == 36, "papers=%d" % papers)
     check("计数：56 题问答", q_count == 56, "qa=%d" % q_count)
     check("介质圆柱中位误差文档一致（报告 3.1 vs 核对表/README）",
@@ -280,7 +280,9 @@ def main():
                     "15 个 JSON", "15 个数据缓存", "15 JSON",
                     "46 图", "46 张成果图", "46 图清单", "16 JSON",
                     "16 个 JSON 缓存", "16 个数据缓存", "16 缓存",
-                    "16 个 JSON"]
+                    "16 个 JSON", "47 图", "47 张成果图", "47 图清单",
+                    "17 JSON", "17 个 JSON 缓存", "17 个数据缓存",
+                    "27 个 demo", "27 demo", "27 脚本", "27 个脚本"]
     for name, txt in cur_docs.items():
         for needle in stale_counts:
             if needle in txt:
@@ -290,8 +292,8 @@ def main():
     check("22 测试口径（可运行项全绿）",
           "22 个测试文件" in readme and "22 个测试文件" in report
           and "可运行项全绿" in readme)
-    check("47 图计数出现在 README/技术报告",
-          "47 图" in readme or "47 张成果图" in readme)
+    check("48 图计数出现在 README/技术报告",
+          "48 图" in readme or "48 张成果图" in readme)
     ppt_build = doc_text(os.path.join(ROOT, "output", "build_ppt.py"))
     check("build_ppt 无旧计数",
           all(x not in ppt_build for x in
@@ -353,6 +355,20 @@ def main():
           "meds=%s" % meds)
     check("fig47 写入 README/报告",
           "fig47" in readme and "fig47" in report)
+
+    # ---------- 15. openEMS Drude 共形壳球（fig48） ----------
+    plas = load_json("openems_plasma_shell.json")
+    rcs = plas.get("shell_rcs_db", {})
+    check("共形壳缓存含 5 个 fp",
+          set(rcs) == {"0.0", "4.0", "6.0", "9.5", "12.0"},
+          "keys=%s" % sorted(rcs))
+    nonmono = (rcs["4.0"] < rcs["0.0"] and rcs["6.0"] < rcs["0.0"]
+               and rcs["9.5"] > rcs["4.0"] and rcs["12.0"] > rcs["6.0"])
+    check("共形壳 RCS 非单调（吸收谷后回升）", nonmono,
+          "rcs=%s" % rcs)
+    check("fig48 写入 README/报告且含 tsf 口径",
+          "fig48" in readme and "fig48" in report
+          and "TimeStepFactor=0.2" in report)
 
     # ---------- 6. 汇总 ----------
     fails = [c for c in CHECKS if not c[1]]
