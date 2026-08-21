@@ -63,7 +63,7 @@ def main():
     q_count = len(re.findall(r"^\d+\.\s", qa, re.M))
     check("计数：49 图", figs == 49, "figures=%d" % figs)
     check("计数：29 脚本", demos == 29, "demos=%d" % demos)
-    check("计数：22 测试", tests == 22, "tests=%d" % tests)
+    check("计数：23 测试", tests == 23, "tests=%d" % tests)
     check("计数：19 JSON", jsons == 19, "jsons=%d" % jsons)
     check("计数：36 文献", papers == 36, "papers=%d" % papers)
     check("计数：56 题问答", q_count == 56, "qa=%d" % q_count)
@@ -285,15 +285,16 @@ def main():
                     "27 个 demo", "27 demo", "27 脚本", "27 个脚本",
                     "48 图", "48 张成果图", "48 图清单", "18 JSON",
                     "18 个 JSON 缓存", "18 个数据缓存",
-                    "28 个 demo", "28 demo", "28 脚本", "28 个脚本"]
+                    "28 个 demo", "28 demo", "28 脚本", "28 个脚本",
+                    "22 测试", "22 个测试", "22 个测试文件", "22 测试文件"]
     for name, txt in cur_docs.items():
         for needle in stale_counts:
             if needle in txt:
                 check("无陈旧计数：%s 不含 %s" % (name, needle),
                       False, needle)
     check("陈旧计数清零（聚合）", True, "")
-    check("22 测试口径（可运行项全绿）",
-          "22 个测试文件" in readme and "22 个测试文件" in report
+    check("23 测试口径（可运行项全绿）",
+          "23 个测试文件" in readme and "23 个测试文件" in report
           and "可运行项全绿" in readme)
     check("49 图计数出现在 README/技术报告",
           "49 图" in readme or "49 张成果图" in readme)
@@ -383,6 +384,21 @@ def main():
     check("四旋翼 RCS 非单调（吸收谷后回升）", dmono, "rcs=%s" % drcs)
     check("fig49 写入 README/报告",
           "fig49" in readme and "fig49" in report)
+
+    # ---------- 17. 涂层球 Mie 解析解 vs openEMS（基准 2 升级） ----------
+    plas2 = load_json("openems_plasma_shell.json")
+    ana = plas2.get("analytic_rcs_db", {})
+    bias = plas2.get("mesh_bias_db", {})
+    check("解析涂层球 Mie 已入缓存（5 点）",
+          set(ana) == {"0.0", "4.0", "6.0", "9.5", "12.0"},
+          "keys=%s" % sorted(ana))
+    biases = [abs(bias[k]) for k in bias]
+    check("openEMS vs 解析中位偏差 < 1.5 dB",
+          len(biases) == 5 and np.median(biases) < 1.5,
+          "median=%.3f %s" % (np.median(biases) if biases else -1, biases))
+    check("解析与 openEMS 趋势一致（fp=4/6 谷，fp=9.5/12 回升）",
+          ana["4.0"] < ana["0.0"] and ana["6.0"] < ana["0.0"]
+          and ana["9.5"] > ana["6.0"] and ana["12.0"] > ana["9.5"])
 
     # ---------- 6. 汇总 ----------
     fails = [c for c in CHECKS if not c[1]]

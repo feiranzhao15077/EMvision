@@ -58,7 +58,7 @@ flowchart TB
     end
 
     subgraph assets ["🗂️ 工程资产"]
-figs["🗂️ 49 图 / 19 JSON 缓存 / 22 测试"]
+figs["🗂️ 49 图 / 19 JSON 缓存 / 23 测试"]
         review["🔍 多轮审稿闭环"]
         ppt["📚 复试 PPT"]
     end
@@ -402,6 +402,9 @@ figs["🗂️ 49 图 / 19 JSON 缓存 / 22 测试"]
   不会低于外边界 PEC），量化了共形曲率效应；
 - 关键工程发现：openEMS v0.0.35 EC-FDTD 的 Drude 需 TimeStepFactor=0.2
   保证稳定（默认 CFL 步长下高 fp 发散）；
+- 解析升级：新增涂层球 Mie 解析解（src/mie_coated.py，PEC 核+Drude 壳），
+  与 openEMS 全波对账中位偏差 0.90 dB、最大 1.39 dB（λ/20 网格阶梯偏差），
+  趋势完全一致，基准 2 达到"解析解对账"强度；
 - 数据：data/openems_plasma_shell.json；脚本：scripts/demo_openems_plasma_shell.py。
 
 ### openEMS 3D 全波：四旋翼共形等离子体壳（阶段 6，fig49）
@@ -462,7 +465,7 @@ em-sense/
 │   ├── demo_po3d_sphere.py             # 3D PO vs Mie 可行性原型（fig41）
 │   ├── demo_drone3d.py                 # 3D 无人机网格 + PO RCS（fig42-43）
 │   └── demo_drone3d_recognition.py     # 3D RCS 序列识别（fig44）
-├── tests/                    # 22 个测试文件（可运行项全绿，依赖 numpy+matplotlib）
+├── tests/                    # 23 个测试文件（可运行项全绿，依赖 numpy+matplotlib）
 ├── docs/                     # 技术报告/证据链/问答/查新/规划
 └── figures/                  # 49 张成果图
 ```

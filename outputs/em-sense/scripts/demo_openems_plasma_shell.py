@@ -44,6 +44,7 @@ import matplotlib.pyplot as plt
 
 sys.path.insert(0, ROOT)
 from src.fdtd_plasma import plasma_eps_r, slab_t_r
+from src.mie_coated import plasma_shell_sigma
 from src.mie3d import backscatter_sigma
 from src.constants import C0 as C0_PROJ
 
@@ -227,13 +228,24 @@ def main():
         nu_ghz=NU_GHz, res_per_lambda=args.res, tsf=args.tsf,
         mie_bare_rcs_m2=mie_bare, mie_opaque_rcs_m2=mie_opaque,
         fp_grid_ghz=list(fp_grid), flat_T4=list(t4),
+        analytic_rcs_db={k: 10.0 * np.log10(max(
+            plasma_shell_sigma(F0, a_core, a_shell, float(k), NU_GHz),
+            1e-300)) for k in results},
+        analytic_curve_db=[10.0 * np.log10(max(
+            plasma_shell_sigma(F0, a_core, a_shell, fp, NU_GHz), 1e-300))
+            for fp in fp_grid],
+        mesh_bias_db={k: results[k]["rcs_db"] - (
+            10.0 * np.log10(max(
+                plasma_shell_sigma(F0, a_core, a_shell, float(k), NU_GHz),
+                1e-300))) for k in results},
         shell_rcs_m2={k: v["rcs_m2"] for k, v in results.items()},
         shell_rcs_db={k: v["rcs_db"] for k, v in results.items()},
         meta=dict(solver="openEMS v0.0.35-110",
                   drude_convention="openEMS e^{+jwt} ↔ 项目 e^{-iwt} 物理等价",
                   stability_note="TimeStepFactor=%.2f（EC-FDTD Drude 稳定）"
                                  % args.tsf,
-                  mie="src/mie3d.py", t4="src/fdtd_plasma.slab_t_r"),
+                  mie="src/mie3d.py", t4="src/fdtd_plasma.slab_t_r",
+                  coated_mie="src/mie_coated.py（PEC 核+壳解析解）"),
     )
     with open(cache_path, "w", encoding="utf-8") as fh:
         json.dump(cache, fh, ensure_ascii=False, indent=2)
@@ -249,6 +261,9 @@ def plot_figure(cache, results):
     t4 = np.array(cache["flat_T4"])
     mie_bare = cache["mie_bare_rcs_m2"]
     mie_opaque = cache["mie_opaque_rcs_m2"]
+    ana_curve = np.array(cache.get("analytic_curve_db", []))
+    ana_db = cache.get("analytic_rcs_db", {})
+    bias = cache.get("mesh_bias_db", {})
     # 以 openEMS 自身 fp=0（真空壳）为 T⁴ 基准，隔离网格阶梯偏差
     base_db = (results.get("0.0", {}).get("rcs_db")
                or 10.0 * np.log10(mie_bare))
@@ -261,6 +276,9 @@ def plot_figure(cache, results):
     ax.plot(fp_grid, base_db + 10.0 * np.log10(np.clip(t4, 1e-12, None)),
             color="#2ca02c", lw=1.4, alpha=0.85,
             label="平板 |T|⁴ 近似（20 mm）")
+    if len(ana_curve) == len(fp_grid):
+        ax.plot(fp_grid, ana_curve, color="#8c564b", lw=1.6, ls=":",
+                label="解析涂层球 Mie（PEC 核+Drude 壳）")
     fpx = [results[k]["fp_ghz"] for k in results]
     sdb = [results[k]["rcs_db"] for k in results]
     ax.plot(fpx, sdb, "o-", ms=7, lw=1.8, color="#d62728",
@@ -272,24 +290,25 @@ def plot_figure(cache, results):
     ax.grid(alpha=0.3)
 
     ax = axes[1]
-    t4_db = 10.0 * np.log10(np.clip(t4, 1e-12, None))
     for k in results:
         fp = results[k]["fp_ghz"]
         if fp <= 0:
             continue
-        # 差异 = openEMS 共形壳相对平板近似的偏差（用 RCS 比值）
-        t4_at = abs(np.interp(fp, fp_grid, t4))
-        pred_db = base_db + 10.0 * np.log10(max(t4_at, 1e-12))
-        diff = results[k]["rcs_db"] - pred_db
-        ax.plot([fp], [diff], "s", ms=8, color="#2ca02c")
+        diff = bias.get(str(fp), np.nan)
+        ax.plot([fp], [diff], "s", ms=8, color="#d62728")
+    ax.axhspan(-0.5, 0.5, color="gray", alpha=0.12,
+               label="±0.5 dB（解析精度带）")
+    ax.axhline(-0.9, color="#1f77b4", ls="--", lw=1.0,
+               label="fp=0 网格偏差参考（-0.9 dB）")
     ax.axhline(0.0, color="k", lw=0.8)
     ax.set_xlabel("电子密度 fp (GHz)")
-    ax.set_ylabel("openEMS − 平板 |T|⁴ 近似 (dB)")
-    ax.set_title("(b) 共形壳与平板近似差异")
+    ax.set_ylabel("openEMS − 解析涂层球 Mie (dB)")
+    ax.set_title("(b) 全波 vs 解析解（网格偏差）")
+    ax.legend(fontsize=8)
     ax.grid(alpha=0.3)
     ax.set_xlim(0, 13)
 
-    fig.suptitle("openEMS 3D 全波：Drude 共形壳球 vs 裸核/不透明极限/平板 |T|⁴",
+    fig.suptitle("openEMS 3D 全波 vs 解析涂层球 Mie：Drude 共形壳球",
                  y=1.03)
     fig.tight_layout()
     fig.savefig(os.path.join(FIGDIR, "fig48_openems_plasma_shell.png"),
