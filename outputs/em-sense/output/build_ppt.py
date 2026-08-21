@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """EMVision 复试 PPT 构建脚本（nature-paper2ppt 流程）。
 
-13 页 16:9 中文复试版：methods（问题→解决方案）弧线。
+14 页 16:9 中文复试版：methods（问题→解决方案）弧线，含独立
+全波交叉验证页（openEMS 三基准）。
 输出：output/final_presentation_cn.pptx + output/assets/figures/ +
 output/asset_manifest.md
 """
@@ -43,6 +44,9 @@ SELECTED = [
     "fig40_snr_matched_control.png",
     "fig33_hrrp_timevarying.png",
     "fig34_drone_plasma_shell.png",
+    "fig47_openems_crosscheck.png",
+    "fig48_openems_plasma_shell.png",
+    "fig49_openems_drone_shell.png",
 ]
 
 prs = Presentation()
@@ -176,7 +180,7 @@ add_textbox(s, 0.85, 2.25, 11.6, 0.45,
 add_fig(s, "fig10_drone_model.png", 4.52, 2.55, 4.3,
         caption=None, source="fig10_drone_model.png")
 add_textbox(s, 0.8, 6.85, 11.7, 0.4,
-    "工程目录 em-sense · 2026-08 · 22 个测试文件（可运行项全绿）· 46 张成果图 · 16 个数据缓存可复现",
+    "工程目录 em-sense · 2026-08 · 23 个测试文件（可运行项全绿）· 49 张成果图 · 19 个数据缓存可复现",
             size=12, color=GRAY)
 add_notes(s, "30 秒开场：项目叫电磁慧眼，因为雷达本质就是用电磁波看目标。"
              "我从零实现了 2D FDTD 求解器并用 Mie 解析解验证，再扩展等离子体"
@@ -271,7 +275,7 @@ add_fig(s, "fig4_rcs_polar.png", 0.8, 3.25, 5.6,
         caption="PEC 圆柱 RCS vs Mie（fig4）", source="fig4_rcs_polar.png")
 add_bullets(s, [
     ("解析锚点", "Mie/Airy/TMM 三重基准，中位误差 <1 dB"),
-    ("可复现", "22 测试文件·可运行项全绿，关键数字 16 个 JSON 缓存"),
+    ("可复现", "23 测试文件·可运行项全绿，关键数字 19 个 JSON 缓存"),
 ], 6.8, 3.3, 6.1, 3.0)
 add_strip(s, "自研清单：贝塞尔 → Mie → FDTD → 等离子体 → 微多普勒 → MLP")
 add_notes(s, "总览页：六阶段是答辩的主干。图 4 是求解器对 Mie 的验证，"
@@ -400,7 +404,7 @@ add_notes(s, "诚实披露：fig33 下半两条曲线任务和 SNR 不同，是�
 
 # ---------------- S11 全波验证 ----------------
 s = slide()
-add_title(s, "全波验证：平板 T² 近似对共形壳不适用")
+add_title(s, "全波验证：自研 FDTD 证明平板 T² 对共形壳不适用")
 add_fig(s, "fig34_drone_plasma_shell.png", 0.45, 1.2, 6.7,
         caption="FDTD 共形等离子体壳包覆无人机 RCS（fig34）",
         source="fig34_drone_plasma_shell.png")
@@ -411,9 +415,32 @@ add_bullets(s, [
 ], 7.35, 1.25, 5.55, 4.3)
 add_strip(s, "模型适用边界主动披露，是审稿中反复验证的加分项")
 add_notes(s, "这是复核中主动补的缺口：平板近似只适用‘平板在前’几何，"
-             "共形壳必须全波。连单位（rad/s vs Hz）都用测试锁死。")
+             "共形壳必须全波。连单位（rad/s vs Hz）都用测试锁死。"
+             "独立求解器（openEMS）的交叉验证见下一页。")
 
-# ---------------- S12 创新与边界 ----------------
+# ---------------- S12 独立交叉验证 ----------------
+s = slide()
+add_title(s, "独立求解器交叉验证：解析解 × 全波双闭环（openEMS）")
+add_fig(s, "fig47_openems_crosscheck.png", 0.45, 1.2, 4.1,
+        caption="基准1 PEC 球 vs Mie：网格收敛 1.20→0.36 dB（fig47）",
+        source="fig47_openems_crosscheck.png")
+add_fig(s, "fig48_openems_plasma_shell.png", 4.6, 1.2, 4.1,
+        caption="基准2 共形壳球 vs 解析涂层球 Mie：中位 0.90 dB（fig48）",
+        source="fig48_openems_plasma_shell.png")
+add_fig(s, "fig49_openems_drone_shell.png", 8.75, 1.2, 4.1,
+        caption="基准3 四旋翼共形壳：吸收谷后回升（fig49）",
+        source="fig49_openems_drone_shell.png")
+add_bullets(s, [
+    ("三基准闭环", "球（0.342/0.36 dB）→ 共形壳球（中位 0.90 dB）→ 四旋翼（趋势一致）"),
+    ("解析锚点", "新增涂层球 Mie（真空壳/零厚壳退化 1e-9~1e-10，能量守恒）"),
+    ("工程门槛", "EC-FDTD Drude 需 TimeStepFactor=0.2；pyd 析构缺陷用子进程隔离"),
+], 0.55, 5.75, 12.3, 1.25, size=12.5)
+add_strip(s, "自研链路经第三方独立全波软件交叉验证，且壳球有解析解对账")
+add_notes(s, "三个基准对应三个证据强度：球对 Mie（解析）、壳球对涂层球 Mie"
+             "（解析+全波）、四旋翼对趋势+PO。工程上解决 Drude 稳定性与"
+             "绑定析构缺陷，体现的是把开源工具真正用起来的能力。")
+
+# ---------------- S13 创新与边界 ----------------
 s = slide()
 add_title(s, "创新定位：收窄到“鞘套 × 旋翼叶片 × 透过识别”")
 for i, (head, body) in enumerate([
@@ -422,9 +449,9 @@ for i, (head, body) in enumerate([
     ("查新", "已读 36 篇 CNKI 文献 + 国际库正式 API 检索（查新 #8/#9）"
              "未见组合；邻近“鞘套×微动散射”已有并已披露（ICCEM 2015、"
              "Tang 2020 等）"),
-    ("边界", "窄带平板近似（共形壳已全波验证）；仿真级无实测；"
+    ("边界", "窄带平板近似（共形壳已自研 FDTD + 独立 openEMS 双重全波验证）；仿真级无实测；"
              "方向 C 与三维曲面为单次运行"),
-    ("工程资产", "46 图、22 测试、16 缓存、56 题问答、多轮审稿闭环"),
+    ("工程资产", "49 图、23 测试、19 缓存、56 题问答、多轮审稿闭环"),
 ]):
     y = 1.35 + i * 1.32
     add_textbox(s, 0.8, y, 2.0, 0.7, head, size=17, bold=True, color=BLUE)
@@ -433,16 +460,17 @@ add_strip(s, "定位一句话：差异落在‘识别’维度，散射与参数
 add_notes(s, "讲创新时主动收窄，反而可信：我承认‘鞘套×旋转目标散射’已有人做，"
              "我的差异在旋翼叶片识别与有效信噪比归因。")
 
-# ---------------- S13 总结 ----------------
+# ---------------- S14 总结 ----------------
 s = slide()
 add_title(s, "总结：一条从物理到智能的可审计链路")
 for i, (head, body) in enumerate([
     ("全链路自研", "FDTD→Mie→等离子体→微多普勒→MLP，纯 NumPy，可复现"),
     ("定量规律", "鞘套三区非单调 + 71 km 保真对照，几何/等离子体分离"),
     ("机制证据", "SNR 匹配对照支撑“识别退化=信噪比挤压”"),
+    ("独立验证", "三基准经开源 openEMS 全波交叉验证，壳球另有解析解对账（中位 0.9 dB）"),
     ("证据链", "每条结论 ↔ 图 ↔ 测试 ↔ 数据缓存，多轮审稿闭环"),
 ]):
-    y = 1.5 + i * 1.25
+    y = 1.35 + i * 1.12
     add_textbox(s, 1.2, y, 2.4, 0.7, head, size=18, bold=True, color=BLUE)
     add_textbox(s, 3.8, y + 0.06, 8.9, 0.7, body, size=14, color=DARK)
 add_textbox(s, 1.2, 6.55, 10.9, 0.4,
@@ -469,6 +497,9 @@ slides_map = {
     "fig40_snr_matched_control.png": 9,
     "fig33_hrrp_timevarying.png": 10,
     "fig34_drone_plasma_shell.png": 11,
+    "fig47_openems_crosscheck.png": 12,
+    "fig48_openems_plasma_shell.png": 12,
+    "fig49_openems_drone_shell.png": 12,
 }
 for n in SELECTED:
     lines.append("| %s | figures/%s | %s | 无（整图） | 保留标题/轴/图例 |"

@@ -12,3 +12,6 @@
 | fig40_snr_matched_control.png | figures/fig40_snr_matched_control.png | 9 | 无（整图） | 保留标题/轴/图例 |
 | fig33_hrrp_timevarying.png | figures/fig33_hrrp_timevarying.png | 10 | 无（整图） | 保留标题/轴/图例 |
 | fig34_drone_plasma_shell.png | figures/fig34_drone_plasma_shell.png | 11 | 无（整图） | 保留标题/轴/图例 |
+| fig47_openems_crosscheck.png | figures/fig47_openems_crosscheck.png | 12 | 无（整图） | 保留标题/轴/图例 |
+| fig48_openems_plasma_shell.png | figures/fig48_openems_plasma_shell.png | 12 | 无（整图） | 保留标题/轴/图例 |
+| fig49_openems_drone_shell.png | figures/fig49_openems_drone_shell.png | 12 | 无（整图） | 保留标题/轴/图例 |
