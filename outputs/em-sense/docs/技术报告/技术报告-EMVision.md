@@ -194,7 +194,7 @@ flowchart TB
     end
 
     subgraph assets ["🗂️ 工程资产"]
-figs["🗂️ 48 图 / 18 JSON 缓存 / 22 测试"]
+figs["🗂️ 49 图 / 19 JSON 缓存 / 22 测试"]
         review["🔍 多轮审稿闭环"]
         ppt["📚 复试 PPT"]
     end
@@ -939,7 +939,7 @@ DLSTM+RCS 思路）。
 GB/T 7714 文献表；形成可提交的技术报告与期刊论文（引言按查新 #9 披露
 相邻工作并做三层差异定位）。
 
-## 附录 A 图表清单（当前 48 图，RCS 均 2D TMz 单位长度；fig41-48 为 3D）
+## 附录 A 图表清单（当前 49 图，RCS 均 2D TMz 单位长度；fig41-49 为 3D）
 | 图 | 内容 | 来源脚本 | 数据缓存 |
 |---|---|---|---|
 | fig1-2 | PML/介质 1D 验证 | demo_1d.py | - |
@@ -976,6 +976,7 @@ GB/T 7714 文献表；形成可提交的技术报告与期刊论文（引言按�
 | fig46 | 3D 识别噪声地板电平敏感性 | demo_drone3d_recognition.py | drone3d_floor_sensitivity.json |
 | fig47 | 独立求解器交叉验证（openEMS FDTD vs Mie） | demo_openems_crosscheck.py | openems_crosscheck.json |
 | fig48 | openEMS 3D 全波：Drude 共形壳球 vs 极限/平板 T⁴ | demo_openems_plasma_shell.py | openems_plasma_shell.json |
+| fig49 | openEMS 3D 全波：四旋翼共形等离子体壳 | demo_openems_drone_shell.py | openems_drone_shell.json |
 
 ## 附录 B 复现说明
 
@@ -993,6 +994,10 @@ GB/T 7714 文献表；形成可提交的技术报告与期刊论文（引言按�
 > 注：fig48 的 Drude 共形壳仿真需额外设置 TimeStepFactor=0.2（EC-FDTD
 > Drude 稳定性），参数与结果口径见
 > docs/validation/3D全波交叉验证-免费路线.md。
+>
+> 注：fig49 的四旋翼仿真使用 y=0 对称面 PMC 与 λ/12 网格
+> （EndCriteria=-40 dB），每个 fp 由独立子进程运行（openEMS pyd
+> 析构缺陷隔离），详见 demo_openems_drone_shell.py 头部。
 ```bash
 python tests/test_bessel.py
 python tests/test_fdtd1d.py
@@ -1005,7 +1010,7 @@ python tests/test_recognition.py
 # 其余见 tests/ 目录
 ```
 
-成果图（28 个脚本）：
+成果图（29 个脚本）：
 ```bash
 python scripts/demo_1d.py
 python scripts/demo_2d_rcs.py
@@ -1035,10 +1040,11 @@ python scripts/demo_drone3d.py
 python scripts/demo_drone3d_recognition.py
 python scripts/demo_openems_crosscheck.py   # 需 Python 3.11 + openEMS（见验证文档）
 python scripts/demo_openems_plasma_shell.py # 需 Python 3.11 + openEMS（见验证文档）
+python scripts/demo_openems_drone_shell.py  # 需 Python 3.11 + openEMS（见验证文档）
 ```
 
 可复现性说明：识别链路（数据/划分/模型）全部固定种子；关键数字均有
-JSON 缓存（data/ 下 18 个）；fig33/34/35/39/41-48 由对应脚本直接再生。
+JSON 缓存（data/ 下 19 个）；fig33/34/35/39/41-49 由对应脚本直接再生。
 
 ## 附录 C 文献列表
 
