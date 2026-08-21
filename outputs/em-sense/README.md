@@ -413,7 +413,8 @@ figs["🗂️ 49 图 / 19 JSON 缓存 / 23 测试"]
 - 结果（dBsm）：fp=0 → -1.42、fp=6 → -3.65（吸收谷）、fp=9.5 → +0.99、
   fp=12 → +1.60——与 2D fig34 的"透明→吸收谷→不透明回升"趋势一致；
 - 与 3D PO（一阶近似，-7.58 dBsm）对照：全波 FDTD 高 4~6 dB（边缘绕射/
-  多次散射），如实披露 PO 适用范围；y=0 对称面 PMC 与全域对照差 ≤1.2 dB；
+多次散射），如实披露 PO 适用范围；y=0 对称面 PMC 与全域对照差约 1.2 dB
+（含不同收敛档位）；
 - 工程处理：openEMS pyd 析构缺陷（崩溃/死锁）用"子进程 + os._exit"隔离；
 - 数据：data/openems_drone_shell.json；脚本：scripts/demo_openems_drone_shell.py。
 

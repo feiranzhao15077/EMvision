@@ -286,7 +286,8 @@ def main():
                     "48 图", "48 张成果图", "48 图清单", "18 JSON",
                     "18 个 JSON 缓存", "18 个数据缓存",
                     "28 个 demo", "28 demo", "28 脚本", "28 个脚本",
-                    "22 测试", "22 个测试", "22 个测试文件", "22 测试文件"]
+                    "22 测试", "22 个测试", "22 个测试文件", "22 测试文件",
+                    "全部 22 个\n测试文件", "全部 22 个"]
     for name, txt in cur_docs.items():
         for needle in stale_counts:
             if needle in txt:
