@@ -28,6 +28,7 @@ RED = RGBColor(0xD6, 0x27, 0x28)
 GRAY = RGBColor(0x6B, 0x72, 0x80)
 LIGHT = RGBColor(0xF3, 0xF6, 0xFA)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+NAVY = RGBColor(0x14, 0x50, 0x8A)
 CN = "微软雅黑"
 
 SLIDE_W = Inches(13.333)
@@ -91,21 +92,21 @@ def add_title(s, text, size=25):
 
 
 def add_textbox(s, left, top, width, height, text, size=14, bold=False,
-                color=DARK):
+                color=DARK, align=PP_ALIGN.LEFT):
     box = s.shapes.add_textbox(Inches(left), Inches(top), Inches(width),
                                Inches(height))
-    set_text(box, text, size=size, bold=bold, color=color)
+    set_text(box, text, size=size, bold=bold, color=color, align=align)
     return box
 
 
-def add_bullets(s, items, left, top, width, height, size=14):
+def add_bullets(s, items, left, top, width, height, size=14, space_after=8):
     box = s.shapes.add_textbox(Inches(left), Inches(top), Inches(width),
                                Inches(height))
     tf = box.text_frame
     tf.word_wrap = True
     for i, (head, body) in enumerate(items):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-        p.space_after = Pt(8)
+        p.space_after = Pt(space_after)
         r = p.add_run()
         r.text = ("● " + head) if body else head
         r.font.name = CN
@@ -121,7 +122,8 @@ def add_bullets(s, items, left, top, width, height, size=14):
     return box
 
 
-def add_fig(s, name, left, top, width, caption=None, source=None):
+def add_fig(s, name, left, top, width, caption=None, source=None,
+            cap_align=PP_ALIGN.LEFT, src_align=PP_ALIGN.LEFT):
     src = os.path.join(FIG, name)
     dst = os.path.join(ASSETS, name)
     if not os.path.exists(dst):
@@ -132,11 +134,11 @@ def add_fig(s, name, left, top, width, caption=None, source=None):
     y = top + height
     if caption:
         add_textbox(s, left, y + 0.04, width, 0.4, caption, size=11,
-                    color=DARK)
+                    color=DARK, align=cap_align)
     if source:
         add_textbox(s, left, y + (0.42 if caption else 0.04), width, 0.3,
                     "Source: %s（自研脚本生成）" % source, size=8.5,
-                    color=GRAY)
+                    color=GRAY, align=src_align)
     return pic, y
 
 
@@ -176,12 +178,12 @@ add_textbox(s, 0.8, 1.0, 11.7, 0.9,
             size=28, bold=True)
 add_textbox(s, 0.85, 2.25, 11.6, 0.45,
             "等离子体鞘套 × 旋翼微多普勒 × 纯 NumPy 识别", size=16,
-            color=BLUE)
+            color=NAVY)
 add_fig(s, "fig10_drone_model.png", 4.52, 2.55, 4.3,
-        caption=None, source="fig10_drone_model.png")
+        caption=None, source=None)
 add_textbox(s, 0.8, 6.85, 11.7, 0.4,
     "工程目录 em-sense · 2026-08 · 23 个测试文件（可运行项全绿）· 49 张成果图 · 19 个数据缓存可复现",
-            size=12, color=GRAY)
+            size=11, color=GRAY)
 add_notes(s, "30 秒开场：项目叫电磁慧眼，因为雷达本质就是用电磁波看目标。"
              "我从零实现了 2D FDTD 求解器并用 Mie 解析解验证，再扩展等离子体"
              "鞘套、无人机微多普勒，最后用仿真数据训练纯 NumPy 识别网络，"
@@ -354,6 +356,7 @@ add_bullets(s, [
     ("性能", "单次 91.3%，MC 92.7±1.9%（95% CI 91.3~94.0）"),
     ("物理歧义", "高速 2 叶片 ↔ 低速 4 叶片，靠带宽/峰度缓解"),
 ], 0.55, 5.75, 12.3, 1.2, size=12.5)
+add_strip(s, "三个验证点证明物理正确；识别数字以 MC 主口径为准")
 add_notes(s, "三个验证点证明模型物理正确；识别数字以 MC 为主口径。"
              "M·f 歧义是真实场景典型问题，讲它比讲 92% 更能体现理解。")
 
@@ -422,19 +425,22 @@ add_notes(s, "这是复核中主动补的缺口：平板近似只适用‘平板
 s = slide()
 add_title(s, "独立求解器交叉验证：解析解 × 全波双闭环（openEMS）")
 add_fig(s, "fig47_openems_crosscheck.png", 0.45, 1.2, 4.1,
-        caption="基准1 PEC 球 vs Mie：网格收敛 1.20→0.36 dB（fig47）",
-        source="fig47_openems_crosscheck.png")
+        caption="基准1 PEC 球 vs Mie（fig47）",
+        source="fig47_openems_crosscheck.png", cap_align=PP_ALIGN.CENTER,
+        src_align=PP_ALIGN.CENTER)
 add_fig(s, "fig48_openems_plasma_shell.png", 4.6, 1.2, 4.1,
-        caption="基准2 共形壳球 vs 解析涂层球 Mie：中位 0.90 dB（fig48）",
-        source="fig48_openems_plasma_shell.png")
+        caption="基准2 共形壳球 vs 涂层球 Mie（fig48）",
+        source="fig48_openems_plasma_shell.png", cap_align=PP_ALIGN.CENTER,
+        src_align=PP_ALIGN.CENTER)
 add_fig(s, "fig49_openems_drone_shell.png", 8.75, 1.2, 4.1,
-        caption="基准3 四旋翼共形壳：吸收谷后回升（fig49）",
-        source="fig49_openems_drone_shell.png")
+        caption="基准3 四旋翼共形壳（fig49）",
+        source="fig49_openems_drone_shell.png", cap_align=PP_ALIGN.CENTER,
+        src_align=PP_ALIGN.CENTER)
 add_bullets(s, [
     ("三基准闭环", "球（0.342/0.36 dB）→ 共形壳球（中位 0.90 dB）→ 四旋翼（趋势一致）"),
     ("解析锚点", "新增涂层球 Mie（真空壳/零厚壳退化 1e-9~1e-10，能量守恒）"),
     ("工程门槛", "EC-FDTD Drude 需 TimeStepFactor=0.2；pyd 析构缺陷用子进程隔离"),
-], 0.55, 5.75, 12.3, 1.25, size=12.5)
+], 0.55, 5.8, 12.3, 1.2, size=12.5, space_after=8)
 add_strip(s, "自研链路经第三方独立全波软件交叉验证，且壳球有解析解对账")
 add_notes(s, "三个基准对应三个证据强度：球对 Mie（解析）、壳球对涂层球 Mie"
              "（解析+全波）、四旋翼对趋势+PO。工程上解决 Drude 稳定性与"
