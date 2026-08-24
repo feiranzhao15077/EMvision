@@ -73,7 +73,7 @@ def stats_sheath_vs_fp(fps=(0.0, 8.0, 9.5, 12.0), n_runs=6, n=250):
             Xtr, ytr, Xte, yte = train_test_split(X, y, test_frac=0.2,
                                                   seed=r)
             Xtr, Xte, _ = standardize(Xtr, Xte)
-            m = MLP(3, hidden=32, lr=0.08, epochs=150, batch=32,
+            m = MLP(3, hidden=32, lr=0.08, epochs=200, batch=32,
                     seed=r).fit(Xtr, ytr)
             vals.append(accuracy(yte, m.predict(Xte)))
         out[fp] = _mean_std(vals)

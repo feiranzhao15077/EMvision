@@ -100,8 +100,8 @@ def main():
           has(REPORT, "92.7±1.9") and has(README, "92.7±1.9"))
     check("MC 叶片分类 89.2±1.8 出现在报告",
           has(REPORT, "89.2±1.8") and has(README, "89.2±1.8"))
-    check("MC 透过鞘套 95.9±1.1 / 51.3±3.4",
-          has(REPORT, "95.9±1.1") and has(REPORT, "51.3±3.4"))
+    check("MC 透过鞘套 95.8±0.9 / 52.3±3.3",
+          has(REPORT, "95.8±0.9") and has(REPORT, "52.3±3.3"))
     check("MC 融合 76.7±3.3 / 48.6±5.4 / 48.4±3.4",
           has(REPORT, "76.7±3.3") and has(REPORT, "48.6±5.4")
           and has(REPORT, "48.4±3.4"))

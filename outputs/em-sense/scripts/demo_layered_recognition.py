@@ -102,7 +102,7 @@ def _acc(fp_peak, model, n=250, n_runs=6):
         Xtr, ytr, Xte, yte = train_test_split(X, y, test_frac=0.2,
                                               seed=seed)
         Xtr, Xte, _ = standardize(Xtr, Xte)
-        m = MLP(3, hidden=32, lr=0.08, epochs=150, batch=32,
+        m = MLP(3, hidden=32, lr=0.08, epochs=200, batch=32,
                 seed=seed).fit(Xtr, ytr)
         vals.append(accuracy(yte, m.predict(Xte)))
     return float(np.mean(vals)), float(np.std(vals))
