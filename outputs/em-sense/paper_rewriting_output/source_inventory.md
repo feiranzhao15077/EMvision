@@ -52,7 +52,7 @@
 | `data/paper_text/高超声速飞行器等离子体鞘套包覆雷达回波特性研究_曹伯威.txt` | word_text | material | 147654 |
 | `data/po3d_sphere_results.json` | data | result | 4008 |
 | `data/real_case_71km.json` | data | material | 258 |
-| `data/recognition_dataset.npz` | other | material | 208441 |
+| `data/recognition_dataset.npz` | other | material | 104930 |
 | `data/recognition_stats.json` | data | material | 3003 |
 | `data/recognition_surface.npz` | other | material | 2452 |
 | `data/recognition_surface_meta.json` | data | material | 512 |

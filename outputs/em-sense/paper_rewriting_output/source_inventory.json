@@ -333,7 +333,7 @@
     "extension": ".npz",
     "file_type": "other",
     "role_hint": "material",
-    "size_bytes": 208441
+    "size_bytes": 104930
   },
   {
     "path": "data/recognition_stats.json",

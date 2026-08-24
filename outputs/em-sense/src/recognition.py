@@ -38,7 +38,7 @@ def confusion_matrix(y_true, y_pred, n_classes):
 class SoftmaxRegression:
     """线性 softmax 回归（批量梯度下降）。"""
 
-    def __init__(self, n_classes, lr=0.3, epochs=200, batch=64,
+    def __init__(self, n_classes, lr=0.3, epochs=200, batch=32,
                  momentum=0.9, seed=0):
         self.n_classes = n_classes
         self.lr = lr
@@ -86,8 +86,8 @@ class SoftmaxRegression:
 class MLP:
     """两层 MLP：输入 → ReLU 隐藏层 → softmax 输出（手写反向传播）。"""
 
-    def __init__(self, n_classes, hidden=48, lr=0.08, epochs=300,
-                 batch=64, momentum=0.9, seed=0):
+    def __init__(self, n_classes, hidden=32, lr=0.08, epochs=200,
+                 batch=32, momentum=0.9, seed=0):
         self.n_classes = n_classes
         self.hidden = hidden
         self.lr = lr

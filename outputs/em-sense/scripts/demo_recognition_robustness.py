@@ -29,7 +29,7 @@ plt.rcParams["axes.unicode_minus"] = False
 FIGDIR = os.path.join(ROOT, "figures")
 os.makedirs(FIGDIR, exist_ok=True)
 
-N_PER_CLASS = 400
+N_PER_CLASS = 250
 SNR_LEVELS = (5.0, 10.0, 15.0, 20.0, 25.0, 30.0)
 
 
@@ -38,9 +38,9 @@ def train_eval_at_snr(snr_db, seed=0):
                                snr_db_range=(snr_db, snr_db))
     Xtr, ytr, Xte, yte = train_test_split(X, y, test_frac=0.2, seed=1)
     Xtr, Xte, _ = standardize(Xtr, Xte)
-    sm = SoftmaxRegression(3, lr=0.3, epochs=250, batch=64,
+    sm = SoftmaxRegression(3, lr=0.3, epochs=200, batch=32,
                            seed=0).fit(Xtr, ytr)
-    mlp = MLP(3, hidden=48, lr=0.08, epochs=250, batch=64,
+    mlp = MLP(3, hidden=32, lr=0.08, epochs=200, batch=32,
               seed=0).fit(Xtr, ytr)
     return accuracy(yte, sm.predict(Xte)), accuracy(yte, mlp.predict(Xte))
 
@@ -58,11 +58,11 @@ def main():
     ax.plot(SNR_LEVELS, [100 * v for v in acc_sm], "o-", lw=1.6,
             label="Softmax 回归", color="#1f77b4")
     ax.plot(SNR_LEVELS, [100 * v for v in acc_mlp], "s-", lw=1.6,
-            label="MLP（隐藏层 48）", color="#d62728")
+            label="MLP（隐藏层 32）", color="#d62728")
     ax.set_xlabel("信噪比 SNR (dB)")
     ax.set_ylabel("测试准确率 (%)")
     ax.set_ylim(50, 100)
-    ax.set_title("微多普勒叶片数分类：准确率随信噪比变化（每点 1200 样本）")
+    ax.set_title("微多普勒叶片数分类：准确率随信噪比变化（每点 750 样本）")
     ax.grid(alpha=0.3)
     ax.legend()
     fig.tight_layout()

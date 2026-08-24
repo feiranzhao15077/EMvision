@@ -39,7 +39,7 @@ DATADIR = os.path.join(ROOT, "data")
 os.makedirs(FIGDIR, exist_ok=True)
 os.makedirs(DATADIR, exist_ok=True)
 
-N_PER_CLASS = 500
+N_PER_CLASS = 250
 N_BLADES = (2, 3, 4)
 FEAT_NAMES = ["闪烁频率(kHz)", "多普勒带宽(kHz)", "包络均值", "包络标准差",
               "包络峰度", "频谱熵", "直流占比"]
@@ -59,13 +59,13 @@ def main():
     Xtr, Xte, _ = standardize(Xtr, Xte)
 
     print("== 训练 SoftmaxRegression ==")
-    sm = SoftmaxRegression(len(N_BLADES), lr=0.3, epochs=300, batch=64,
+    sm = SoftmaxRegression(len(N_BLADES), lr=0.3, epochs=200, batch=32,
                            seed=0).fit(Xtr, ytr, Xte, yte)
     acc_sm = accuracy(yte, sm.predict(Xte))
     print("  测试准确率 %.2f%%" % (100 * acc_sm))
 
-    print("== 训练 MLP（隐藏层 48）==")
-    mlp = MLP(len(N_BLADES), hidden=48, lr=0.08, epochs=300, batch=64,
+    print("== 训练 MLP（隐藏层 32）==")
+    mlp = MLP(len(N_BLADES), hidden=32, lr=0.08, epochs=200, batch=32,
               seed=0).fit(Xtr, ytr, Xte, yte)
     acc_mlp = accuracy(yte, mlp.predict(Xte))
     print("  测试准确率 %.2f%%" % (100 * acc_mlp))
@@ -117,7 +117,7 @@ def main():
 
     fig, ax = plt.subplots(figsize=(7.6, 4.6))
     ax.plot(sm.acc_hist, label="Softmax 回归", color="#1f77b4")
-    ax.plot(mlp.acc_hist, label="MLP（隐藏层 48）", color="#d62728")
+    ax.plot(mlp.acc_hist, label="MLP（隐藏层 32）", color="#d62728")
     ax.set_xlabel("训练轮数 (epoch)")
     ax.set_ylabel("测试准确率")
     ax.set_ylim(0.5, 1.01)
