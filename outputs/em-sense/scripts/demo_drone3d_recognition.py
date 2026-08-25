@@ -183,7 +183,7 @@ def run_fluctuation_comparison(clean):
     ax.grid(alpha=0.3)
     fig.tight_layout()
     fig.savefig(os.path.join(FIGDIR, "fig45_drone3d_fluctuation.png"),
-                dpi=150, bbox_inches="tight")
+                dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")), bbox_inches="tight")
     plt.close(fig)
     with open(os.path.join(DATADIR, "drone3d_fluctuation.json"), "w",
               encoding="utf-8") as fh:
@@ -254,7 +254,7 @@ def run_floor_sensitivity(clean):
     fig.tight_layout()
     fig.savefig(os.path.join(FIGDIR,
                              "fig46_drone3d_floor_sensitivity.png"),
-                dpi=150, bbox_inches="tight")
+                dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")), bbox_inches="tight")
     plt.close(fig)
 
     # 一致性校验：-40 dBsm 档应复现主缓存头条数字（确定性同种子）。
@@ -373,7 +373,7 @@ def main():
                  y=1.03)
     fig.tight_layout()
     fig.savefig(os.path.join(FIGDIR, "fig44_drone3d_recognition.png"),
-                dpi=150, bbox_inches="tight")
+                dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")), bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig44_drone3d_recognition.png")
     print("已缓存 data/drone3d_recognition.json")

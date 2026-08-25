@@ -101,8 +101,10 @@ def fig14_slab_sweep():
         axes[1].axvline(fp, color=c, ls=":", lw=0.8, alpha=0.5)
     axes[0].set_title("透射系数 T（对数）")
     axes[1].set_title("反射系数 R（对数）")
+    axes[0].set_ylabel("透射系数 |T|（模值）")
+    axes[1].set_ylabel("反射系数 |R|（模值）")
     for ax in axes:
-        ax.set_xlabel("频率 (GHz)")
+        ax.set_xlabel("频率 f (GHz)")
         ax.set_ylim(1e-4, 1.2)
         ax.grid(True, which="both", alpha=0.3)
         ax.legend(fontsize=8)
@@ -110,7 +112,7 @@ def fig14_slab_sweep():
         "Drude 等离子体平板（厚 20 mm，ν=2 GHz）：黑障频段随电子密度移动",
         y=1.03)
     fig.tight_layout()
-    fig.savefig(os.path.join(FIGDIR, "fig14_plasma_slab_sweep.png"), dpi=150,
+    fig.savefig(os.path.join(FIGDIR, "fig14_plasma_slab_sweep.png"), dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")),
                 bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig14_plasma_slab_sweep.png")
@@ -136,7 +138,7 @@ def fig15_rcs_vs_fp(fp_ghz, nu_ghz, z):
     ax.grid(True, alpha=0.3)
     ax.legend(fontsize=8)
     fig.tight_layout()
-    fig.savefig(os.path.join(FIGDIR, "fig15_sheath_rcs_vs_fp.png"), dpi=150,
+    fig.savefig(os.path.join(FIGDIR, "fig15_sheath_rcs_vs_fp.png"), dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")),
                 bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig15_sheath_rcs_vs_fp.png")
@@ -157,7 +159,7 @@ def fig16_rcs_vs_nu(fp_ghz, nu_ghz, z):
     ax.grid(True, which="both", alpha=0.3)
     ax.legend(fontsize=8)
     fig.tight_layout()
-    fig.savefig(os.path.join(FIGDIR, "fig16_sheath_rcs_vs_nu.png"), dpi=150,
+    fig.savefig(os.path.join(FIGDIR, "fig16_sheath_rcs_vs_nu.png"), dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")),
                 bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig16_sheath_rcs_vs_nu.png")
@@ -179,7 +181,7 @@ def fig17_heatmap(fp_ghz, nu_ghz, z):
     cb = fig.colorbar(im, ax=ax)
     cb.set_label("单站 RCS (dB·m)")
     fig.tight_layout()
-    fig.savefig(os.path.join(FIGDIR, "fig17_sheath_rcs_heatmap.png"), dpi=150,
+    fig.savefig(os.path.join(FIGDIR, "fig17_sheath_rcs_heatmap.png"), dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")),
                 bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig17_sheath_rcs_heatmap.png")

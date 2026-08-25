@@ -141,7 +141,7 @@ def fig33():
                  "m=0.5，CPI=1 ms）", y=1.03)
     fig.tight_layout()
     fig.savefig(os.path.join(FIGDIR, "fig33_hrrp_timevarying.png"),
-                dpi=150, bbox_inches="tight")
+                dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")), bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig33_hrrp_timevarying.png")
 

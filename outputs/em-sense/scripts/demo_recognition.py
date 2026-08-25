@@ -91,7 +91,7 @@ def main():
     fig.colorbar(im, ax=ax)
     fig.tight_layout()
     fig.savefig(os.path.join(FIGDIR, "fig22_recognition_confusion.png"),
-                dpi=150, bbox_inches="tight")
+                dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")), bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig22_recognition_confusion.png")
 
@@ -111,7 +111,7 @@ def main():
     axes[1].set_title("闪烁频率 vs 包络峰度")
     fig.tight_layout()
     fig.savefig(os.path.join(FIGDIR, "fig23_recognition_features.png"),
-                dpi=150, bbox_inches="tight")
+                dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")), bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig23_recognition_features.png")
 
@@ -126,7 +126,7 @@ def main():
     ax.grid(alpha=0.3)
     fig.tight_layout()
     fig.savefig(os.path.join(FIGDIR, "fig24_recognition_learning.png"),
-                dpi=150, bbox_inches="tight")
+                dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")), bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig24_recognition_learning.png")
 

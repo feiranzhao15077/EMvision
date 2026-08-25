@@ -194,7 +194,7 @@ def plot(out):
     ax.grid(alpha=0.3)
     fig.tight_layout()
     fig.savefig(os.path.join(FIGDIR, "fig40_snr_matched_control.png"),
-                dpi=150, bbox_inches="tight")
+                dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")), bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig40_snr_matched_control.png")
 

@@ -124,7 +124,7 @@ def main():
     ax.grid(True, alpha=0.3)
     ax.legend(fontsize=8, loc="lower right")
     fig.tight_layout()
-    fig.savefig(os.path.join(FIGDIR, "fig18_real_case_71km.png"), dpi=150,
+    fig.savefig(os.path.join(FIGDIR, "fig18_real_case_71km.png"), dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")),
                 bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig18_real_case_71km.png")

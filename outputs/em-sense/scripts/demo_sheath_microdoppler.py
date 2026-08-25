@@ -91,7 +91,7 @@ def fig26_composite():
     fig.suptitle("鞘套 × 旋翼微多普勒复合回波（10 GHz，四旋翼 90~105 Hz）",
                  y=1.03)
     fig.savefig(os.path.join(FIGDIR, "fig26_sheath_microdoppler.png"),
-                dpi=150, bbox_inches="tight")
+                dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")), bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig26_sheath_microdoppler.png")
 
@@ -163,7 +163,7 @@ def fig27_recognition_vs_sheath():
     fig.legend(loc="lower right", fontsize=8)
     fig.tight_layout()
     fig.savefig(os.path.join(FIGDIR, "fig27_recognition_vs_sheath.png"),
-                dpi=150, bbox_inches="tight")
+                dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")), bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig27_recognition_vs_sheath.png")
 

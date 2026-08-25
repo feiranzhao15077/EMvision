@@ -174,7 +174,7 @@ def main():
                  "（71 km 峰值 fp=9.5 GHz，ν=2.4 GHz）", y=1.04)
     fig.tight_layout()
     fig.savefig(os.path.join(FIGDIR, "fig39_layered_recognition.png"),
-                dpi=150, bbox_inches="tight")
+                dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")), bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig39_layered_recognition.png")
 
