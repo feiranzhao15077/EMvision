@@ -357,6 +357,10 @@ figs["🗂️ 49 图 / 19 JSON 缓存 / 23 测试"]
   -27.5~-10.7 dBsm，符合小型四旋翼量级；
 - 简化披露：旋翼实心盘近似、PO 一阶（无多次散射/边缘绕射）；
 - 数据：data/drone3d_rcs.json；图：fig42（网格）、fig43（RCS）。
+- 展示精修（仅可视化，不进仿真）：scripts/drone_refined_viz.py 生成
+  docs/assets/refined_drone_preview.png（三层机身 / 八棱机臂 /
+  电机轴 + 桨叶 / 起落架 / 云台相机，1 094 顶点 / 1 944 面片），
+  不写数据缓存、不参与 PO/识别，不影响本节 RCS 数字。
 
 ### 3D 等离子体因子与 RCS 识别（阶段 5.3/5.4 完成，fig44）
 - 范围声明：本节沿用均匀层 |T|⁴ 保守上限口径（技术报告 4.19），且
@@ -465,6 +469,7 @@ em-sense/
 │   ├── demo_snr_matched_control.py     # SNR 匹配对照（fig40）
 │   ├── demo_po3d_sphere.py             # 3D PO vs Mie 可行性原型（fig41）
 │   ├── demo_drone3d.py                 # 3D 无人机网格 + PO RCS（fig42-43）
+│   ├── drone_refined_viz.py            # 精修四旋翼展示模型（仅可视化）
 │   └── demo_drone3d_recognition.py     # 3D RCS 序列识别（fig44）
 ├── tests/                    # 23 个测试文件（可运行项全绿，依赖 numpy+matplotlib）
 ├── docs/                     # 技术报告/证据链/问答/查新/规划
