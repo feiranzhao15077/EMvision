@@ -48,6 +48,7 @@ NU = 2.4e9
 THICK = 0.020
 T_DUR = 0.05
 FLASH_PERIOD = 1.0 / 200.0   # 2 叶片 100 Hz → 闪烁周期 5 ms
+N_RUNS = 6                     # MC 重复次数（与 fig36/39/40 同协议）
 
 
 def fig28_time_varying():
@@ -91,7 +92,7 @@ def fig28_time_varying():
                  y=1.06)
     fig.tight_layout()
     fig.savefig(os.path.join(FIGDIR, "fig28_time_varying_sheath.png"),
-                dpi=150, bbox_inches="tight")
+                dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")), bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig28_time_varying_sheath.png")
     print("闪烁周期=%.1f ms；慢波动 τ_c=%.0f ms（>>闪烁周期），"
@@ -133,37 +134,53 @@ def _gen_fmod_set(n_per_class, f_mod, seed=0):
 
 def fig29_recognition_vs_fmod():
     fmods = (0.0, 20.0, 50.0, 200.0, 500.0, 1000.0, 2000.0, 5000.0)
-    accs = []
+    acc_means, acc_stds, acc_runs = [], [], []
     for fm in fmods:
-        X, y = _gen_fmod_set(250, fm, seed=0)
-        Xtr, ytr, Xte, yte = train_test_split(X, y, test_frac=0.2, seed=1)
-        Xtr, Xte, _ = standardize(Xtr, Xte)
-        m = MLP(3, hidden=32, lr=0.08, epochs=200, batch=32,
-                seed=0).fit(Xtr, ytr)
-        a = accuracy(yte, m.predict(Xte))
-        accs.append(a)
-        print("f_mod=%5.0f Hz, τ_c=%7.2f ms -> 识别率 %.1f%%"
-              % (fm, coherence_time(fm) * 1e3 if fm > 0 else 0, 100 * a))
+        runs = []
+        for r in range(N_RUNS):
+            X, y = _gen_fmod_set(250, fm, seed=r)
+            Xtr, ytr, Xte, yte = train_test_split(X, y, test_frac=0.2,
+                                                  seed=r)
+            Xtr, Xte, _ = standardize(Xtr, Xte)
+            m = MLP(3, hidden=32, lr=0.08, epochs=200, batch=32,
+                    seed=r).fit(Xtr, ytr)
+            runs.append(accuracy(yte, m.predict(Xte)))
+        arr = np.asarray(runs)
+        acc_means.append(float(np.mean(arr)))
+        acc_stds.append(float(np.std(arr)))
+        acc_runs.append([float(v) for v in runs])
+        print("f_mod=%5.0f Hz, tau_c=%7.2f ms -> MC n=%d 识别率 %.1f±%.1f%%"
+              % (fm, coherence_time(fm) * 1e3 if fm > 0 else 0, N_RUNS,
+                 100 * float(np.mean(arr)), 100 * float(np.std(arr))))
 
+    lo = int(np.argmin(acc_means))
+    hi = int(np.argmax(acc_means))
     fig, ax = plt.subplots(figsize=(7.8, 4.8))
-    ax.semilogx([f if f > 0 else 0.5 for f in fmods],
-                [100 * v for v in accs], "o-", lw=1.6, color="#d62728")
+    ax.errorbar([f if f > 0 else 0.5 for f in fmods],
+                [100 * v for v in acc_means],
+                yerr=[100 * v for v in acc_stds],
+                fmt="o-", lw=1.6, capsize=3, color="#d62728")
     ax.axvline(1.0 / FLASH_PERIOD, color="#1f77b4", ls="--", lw=1.2)
     ax.text(1.0 / FLASH_PERIOD * 1.05, 55, "闪烁频率 200 Hz\n(周期 5 ms)",
             color="#1f77b4", fontsize=8)
     ax.set_xlabel("波动频率 f_mod (Hz，对数)")
     ax.set_ylabel("识别率 (%)")
     ax.set_ylim(40, 100)
-    ax.set_title("透过时变鞘套识别：识别率 vs 波动频率（fp0=9.5 GHz，m=0.5）")
+    ax.set_title("透过时变鞘套识别：识别率 vs 波动频率"
+                 "（fp0=9.5 GHz，m=0.5，MC n=%d）" % N_RUNS)
     ax.text(0.6, 60,
             "闪烁频率特征对乘性时变调制稳健\n"
-            "（92~99%，单次运行，波动 5 kHz 仍可识别）",
+            "（MC n=%d：%.1f±%.1f%% ~ %.1f±%.1f%%）"
+            % (N_RUNS,
+               100 * acc_means[lo], 100 * acc_stds[lo],
+               100 * acc_means[hi], 100 * acc_stds[hi]),
             fontsize=9, color="#333333",
             bbox=dict(boxstyle="round", fc="#fff7e0", ec="#d62728"))
     ax.grid(alpha=0.3, which="both")
     fig.tight_layout()
     fig.savefig(os.path.join(FIGDIR, "fig29_recognition_vs_fmod.png"),
-                dpi=150, bbox_inches="tight")
+                dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")),
+                bbox_inches="tight")
     plt.close(fig)
     print("已保存 figures/fig29_recognition_vs_fmod.png")
 
@@ -171,12 +188,14 @@ def fig29_recognition_vs_fmod():
               encoding="utf-8") as fh:
         json.dump(dict(fc_hz=FC, fp0_hz=FP0, nu_hz=NU, thickness_m=THICK,
                        mod_depth=0.5, t_dur_s=T_DUR,
-                       f_mods=list(fmods),
-                       accs=[float(v) for v in accs],
-                       note="单次运行（seed=0），MC 未重跑该组"),
+                       f_mods=list(fmods), n_runs=N_RUNS,
+                       seeds=list(range(N_RUNS)),
+                       accs=acc_means, accs_std=acc_stds,
+                       accs_runs=acc_runs,
+                       note="MC n=%d（seed 0-%d），mean±SD；数据生成/划分/"
+                            "初始化同 seed 对齐" % (N_RUNS, N_RUNS - 1)),
                   fh, ensure_ascii=False, indent=2)
-    print("已缓存 data/time_varying_results.json")
-
+    print("已缓存 data/time_varying_results.json（MC n=%d）" % N_RUNS)
 
 def main():
     fig28_time_varying()

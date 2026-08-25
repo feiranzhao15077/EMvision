@@ -80,7 +80,7 @@ def main():
         "问答": qa,
     }
     stale_needles = [
-        # 注：93.3% 为现行正确值（time_varying_results.json 500 Hz=0.9333），
+        # 注：93.3% 为 MLP 基线单次正确值（time_varying_results.json 500 Hz MC 均值 0.950），
         # 已从陈旧清单移除；保留其余旧识别率数字。
         "92.3%", "87.0%", "91.2±2.5", "87.5±2.4", "25 图",
         "50 题", "39 图", "全失效（衰减>40 dB", "同工况对比",
@@ -164,11 +164,12 @@ def main():
           "main_lobe_note" in hr)
 
     tv = load_json("time_varying_results.json")
-    check("时变识别率 92~99 出现在报告",
-          "92~99%" in report or "92~99" in report)
+    check("时变识别率 MC 范围出现在报告",
+          "93.9±1.9" in report and "99.0±0.7" in report)
     accs = tv["accs"]
-    check("时变缓存区间 92.0~99.3",
-          min(accs) >= 0.919 and max(accs) <= 0.994)
+    check("时变缓存 MC 均值区间 93.9~99.0（n_runs=6）",
+          tv.get("n_runs") == 6 and min(accs) >= 0.938
+          and max(accs) <= 0.991)
 
     sweep = np.load(os.path.join(DATA, "sweep_plasma_results.npz"),
                     allow_pickle=True)
