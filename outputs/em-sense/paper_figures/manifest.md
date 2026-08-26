@@ -17,3 +17,7 @@
 | 图8 | fig08_hrrp_vs_md.png | fig33 | 4473×1404 | 300 | — |
 | 图9 | fig09_shell_fullwave.png | fig34+fig47+fig48 | 6219×1417 | 300 | 拼版 (a)(b)(c)；fig47/48 源 150 dpi |
 | 图10 | fig10_3d_recognition.png | fig44 | 4591×1438 | 300 | — |
+| 图11 | fig11_cst_multifreq.png | CST 多频点 （cst_multi_freq_crosscheck.json） | 2100×930 | 300 | 期刊版：原生 GetList 提取 |
+| 图12 | fig12_cst_pol_elev.png | 双极化/俯仰 （cst_stage2_crosscheck.json） | 2100×930 | 300 | 期刊版 |
+| 图13 | fig13_cst_recognition.png | CST 全波识别外验 （cst_3d_recognition.json） | 2100×930 | 300 | 期刊版 |
+
