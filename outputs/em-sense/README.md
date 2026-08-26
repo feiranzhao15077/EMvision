@@ -436,6 +436,9 @@ figs["🗂️ 49 图 / 19 JSON 缓存 / 23 测试"]
   结论：PO 一阶近似的镜面可用性频率敏感——仅 10.01 GHz（≈3.7λ）≤1 dB，其余频点差异来自 PO 干涉零深（如 8 GHz 鼻向 -35.8 vs CST -16.7）与
   2.2~2.9λ 共振区效应；定量 RCS 以全波 CST 为准；数据：docs/validation/cst_multi_freq_native.json 与
   cst_multi_freq_crosscheck.json；脚本：scripts/cst_native_rcs_getlist.py 与 cst_multi_freq_crosscheck.py。
+- 双极化/俯仰抽查（2026-08-26）：Eφ（θ=90°）5 频点 + 俯仰 60°（10.01/14 GHz），全部原生提取；
+  结论：PO 仅近水平 Eθ 且 ≈3.7λ 镜面可用——Eφ 仅 90/270° 部分吻合（≤0.7 dB）、180° 后向差 15~29 dB，俯仰 60° 全面失效（平均差 ≈19 dB）；定量 RCS 以全波 CST 为准；
+  数据：docs/validation/cst_stage2_crosscheck.json；脚本：scripts/cst_stage2_analysis.py。
   （Python 3.11 + numpy/matplotlib，无需 CST）；原始 CST 工程与检查点：
   cst_work/。
 

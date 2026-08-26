@@ -455,6 +455,28 @@ def main():
     check("CST 多频点写入 README",
           "多频点" in readme and "cst_multi_freq_crosscheck" in readme)
 
+    # ---------- 20. 第 2 步：双极化 + 俯仰 ----------
+    s2_json = os.path.join(DOCS, "validation", "cst_stage2_crosscheck.json")
+    check("CST 第 2 步（Eφ/俯仰）缓存存在", os.path.exists(s2_json))
+    if os.path.exists(s2_json):
+        with open(s2_json, encoding="utf-8") as fh:
+            s2 = json.load(fh)
+        ephi10 = [c for c in s2.get("cases", [])
+                  if c.get("polarization") == "Ephi"
+                  and abs(c["freq_ghz"] - 10.01) < 1e-9]
+        th60 = [c for c in s2.get("cases", [])
+                if c.get("polarization") == "th60"]
+        if ephi10:
+            check("Eφ 10.01 GHz 存在 ≤1 dB 镜面方位",
+                  min(ephi10[0]["specular_abs_diff_db"]) <= 1.0,
+                  "spec=%s" % ephi10[0]["specular_abs_diff_db"])
+        check("俯仰 60° PO 全面失效（平均差 >15 dB）",
+              bool(th60) and all(c["mean_abs_diff_db"] > 15 for c in th60),
+              "means=%s" % [round(c["mean_abs_diff_db"], 1) for c in th60])
+    check("第 2 步写入报告/README",
+          "双极化" in report and "俯仰" in report
+          and "Eφ" in readme and "俯仰" in readme)
+
     # ---------- 6. 汇总 ----------
     fails = [c for c in CHECKS if not c[1]]
     print("证据链核验：%d 项通过，%d 项失败" % (len(CHECKS) - len(fails),
