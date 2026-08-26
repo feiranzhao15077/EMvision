@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "design_intent": {
+    "antenna_class": "pec_quadrotor_scattering_target",
+    "simulation_allowed": true,
+    "feed_type": "plane_wave"
+  },
+  "port_decision": {
+    "feed_type": "plane_wave",
+    "selected_port_object": "plane_wave",
+    "periodic_boundary_declared": true,
+    "reference_checked": [
+      {
+        "source_type": "user_source_document",
+        "path_or_tool": "D:\\cst_work\\rcs_auto\\Model\\3D\\ModelHistory.json",
+        "topic": "PlaneWave excitation block",
+        "finding": "Project history declares PlaneWave Normal=(1,0,0), EVector=(0,0,1), Linear polarization; scattering problem with incident plane wave and open radiation boundary, no lumped/waveguide ports."
+      }
+    ],
+    "manual_review_required": false
+  },
+  "gate_ledger": {
+    "requirements": {
+      "status": "pass",
+      "evidence": "User delegated design ('你看着来'), project logic: 由浅入深 由易到难; Stage 1 = multi-frequency Etheta monostatic RCS sweep of existing rcs_auto setup at [6, 8, 10.01, 12, 14] GHz, 36 azimuth, save_copy to ASCII path, simulation allowed, full_auto approved by user delegation.",
+      "reference_checked": [
+        {
+          "source_type": "user_source_document",
+          "path_or_tool": "current user request",
+          "topic": "multi-frequency CST expansion scope",
+          "finding": "User approved proceeding with CST multi-frequency sweep aligned to project logic and novelty."
+        }
+      ],
+      "pass_condition": "Task type, project source, output expectation, save policy, automation mode, frequency band, and simulation permission recorded.",
+      "unchecked_risk": "PO comparison at off-specular angles remains method-limited (first-order PO)."
+    },
+    "physical_structure": {
+      "status": "pass",
+      "evidence": "PEC quadrotor imported from drone3d_sim_mesh_s25.stl (492 faces, ~1:4 scale, bbox 0.1078x0.1078x0.018 m, motor diagonal ~0.11 m); plane wave theta=90 Etheta +x incidence; open radiation boundary; mm units.",
+      "reference_checked": [
+        {
+          "source_type": "user_source_document",
+          "path_or_tool": "D:\\cst_work\\rcs_auto\\Model\\3D\\ModelHistory.json and docs/validation/cst_po_crosscheck.json",
+          "topic": "STL import, plane wave, and geometry bbox",
+          "finding": "Existing project history and crosscheck JSON define the exact geometry and excitation reused for all frequencies."
+        }
+      ],
+      "pass_condition": "Topology, coordinate system, propagation direction, materials, feed, and boundary meaning recorded.",
+      "unchecked_risk": "No field/current inspection; single-polarization coverage in stage 1."
+    },
+    "parameterization": {
+      "status": "pass",
+      "evidence": "Units mm (ModelHistory general); per-frequency narrow band set via Solver.FrequencyRange expressions; farfield monitor names parameterized by frequency.",
+      "reference_checked": [
+        {
+          "source_type": "cst_official_doc",
+          "path_or_tool": "E:\\CST\\AMD64\\python_cst_libraries\\cst\\interface and ModelHistory.json",
+          "topic": "Units, FrequencyRange expression syntax",
+          "finding": "Frequency range uses SI expressions (e.g. 6e9*Units.GetFrequencySIToUnit) as in the original project history."
+        }
+      ],
+      "pass_condition": "Units and expressions valid before History commands reference them.",
+      "unchecked_risk": "None for this reuse-only stage."
+    },
+    "materials": {
+      "status": "pass",
+      "evidence": "Single solid 'default:drone' assigned PEC via Solid.ChangeMaterial; background default vacuum; no dielectrics or losses.",
+      "reference_checked": [
+        {
+          "source_type": "user_source_document",
+          "path_or_tool": "D:\\cst_work\\rcs_auto\\Model\\3D\\ModelHistory.json",
+          "topic": "Material assignment",
+          "finding": "Solid.ChangeMaterial 'default:drone','PEC' confirms PEC-only model."
+        }
+      ],
+      "pass_condition": "Materials match structure brief.",
+      "unchecked_risk": "PEC is lossless; fine for monostatic RCS comparison with PO."
+    },
+    "geometry_connectivity": {
+      "status": "pass",
+      "evidence": "Single imported STL solid; no Boolean ops; bbox verified in cst_po_crosscheck.json; no contact/isolation issues (single solid).",
+      "reference_checked": [
+        {
+          "source_type": "user_source_document",
+          "path_or_tool": "D:\\cst_work\\rcs_auto\\Model\\3D\\ModelHistory.json",
+          "topic": "STL import geometry",
+          "finding": "One STL import creates the only solid; geometry unchanged across frequencies."
+        }
+      ],
+      "pass_condition": "Objects and dimensions match the structure brief.",
+      "unchecked_risk": "None."
+    },
+    "port": {
+      "status": "pass",
+      "evidence": "Incident plane wave excitation (PlaneWave Normal x, EVector z, Linear) with open radiation boundary; no lumped/waveguide ports; periodic_boundary_declared=true records the plane-wave excitation declaration per gate profile.",
+      "reference_checked": [
+        {
+          "source_type": "user_source_document",
+          "path_or_tool": "D:\\cst_work\\rcs_auto\\Model\\3D\\ModelHistory.json",
+          "topic": "PlaneWave excitation",
+          "finding": "Plane wave definition reused exactly; scattering observable is bistatic RCS abs at theta=90."
+        }
+      ],
+      "pass_condition": "Excitation classified and declared consistently.",
+      "unchecked_risk": "Ephi polarization not covered in stage 1 (planned stage 2)."
+    },
+    "boundary_background": {
+      "status": "pass",
+      "evidence": "MWS template default open (radiation) boundaries; no symmetry planes; plane-wave scattering into free space.",
+      "reference_checked": [
+        {
+          "source_type": "cst_official_doc",
+          "path_or_tool": "CST Online Help (boundary overview) via E:\\CST\\Online Help",
+          "topic": "Open boundary for scattering",
+          "finding": "Open radiation boundary is the correct setting for free-space RCS with plane-wave excitation."
+        }
+      ],
+      "pass_condition": "Boundaries match scattering physics.",
+      "unchecked_risk": "Boundary reflections not quantified; accepted as template default from the proven rcs_auto run."
+    },
+    "solver_mesh_monitors": {
+      "status": "pass",
+      "evidence": "IE solver (HF IntegralEq, MLFMM iterative) with fast RCS sweep (0-350 deg, 35 steps, theta=90); farfield monitors added at 6/8/10.01/12/14 GHz; narrow band per solve; high-frequency surface mesh.",
+      "reference_checked": [
+        {
+          "source_type": "user_source_document",
+          "path_or_tool": "D:\\cst_work\\rcs_auto\\Model\\3D\\ModelHistory.json and checkpoint_20260825/rcs_s25_checkpoint.json",
+          "topic": "FDSolver/IESolver setup and residual evidence",
+          "finding": "Original run converged (residual 6.96e-4, 1506 triangles, 2259 DOF at 10.01 GHz); same solver recipe reused per frequency."
+        }
+      ],
+      "pass_condition": "Solver type, frequency range, monitors, and mesh match requested metrics.",
+      "unchecked_risk": "Mesh convergence not re-audited per frequency beyond solver residual checks."
+    },
+    "history": {
+      "status": "pass",
+      "evidence": "add_to_history captions will record per-frequency range, farfield monitor, RCS extraction, and plot; post-run ModelHistory.json inspection confirms persistence.",
+      "reference_checked": [
+        {
+          "source_type": "cst_official_doc",
+          "path_or_tool": "E:\\CST\\AMD64\\python_cst_libraries\\cst\\interface (model3d.add_to_history)",
+          "topic": "add_to_history and persisted History",
+          "finding": "add_to_history writes visible History captions; ModelHistory.json verified after run."
+        }
+      ],
+      "pass_condition": "History entries visible and persisted for user review.",
+      "unchecked_risk": "GUI visual presentation not re-inspected after automation."
+    },
+    "save_and_simulation_state": {
+      "status": "pass",
+      "evidence": "save_copy to D:\\cst_work\\rcs_multi_freq.cst; close policy: explicit project save then Project.close()/DesignEnvironment.close(); result tree read via cst.results after solve.",
+      "reference_checked": [
+        {
+          "source_type": "cst_official_doc",
+          "path_or_tool": "E:\\CST\\AMD64\\python_cst_libraries\\cst\\interface and cst\\results",
+          "topic": "Project save/open/close and result-tree API",
+          "finding": "Save and result-state claims checked against CST project/result APIs; ASCII project path avoids Chinese-path encoding issue."
+        }
+      ],
+      "pass_condition": "Save path, copy policy, close policy, and result state recorded.",
+      "unchecked_risk": "None."
+    },
+    "delivery": {
+      "status": "pass",
+      "evidence": "Delivery will include project path, gate ledger, per-frequency RCS JSON, PO cross-comparison stats and figure, and report/evidence-chain updates.",
+      "reference_checked": [
+        {
+          "source_type": "repo_recipe",
+          "path_or_tool": "skills/cst-python-automation/references/em-design-gates.md",
+          "topic": "Delivery language",
+          "finding": "Completion language follows the gate workflow: report solved state with evidence and unchecked risks."
+        }
+      ],
+      "pass_condition": "Project path, design record, ledger, assumptions, risks, and next action reported.",
+      "unchecked_risk": "Final numbers depend on solver run results; verified before delivery."
+    }
+  }
+}

@@ -428,6 +428,33 @@ def main():
     check("CST 写入报告（4.21）", "4.21" in report and "CST" in report)
     check("CST 写入 README", "CST" in readme and "MLFMM" in readme)
 
+    # ---------- 19. CST 多频点交叉验证（4.21 扩展） ----------
+    mf_json = os.path.join(DOCS, "validation", "cst_multi_freq_crosscheck.json")
+    check("CST 多频点交叉验证缓存存在",
+          os.path.exists(mf_json))
+    if os.path.exists(mf_json):
+        with open(mf_json, encoding="utf-8") as fh:
+            mf = json.load(fh)
+        cst_mf = mf.get("cst", {})
+        ratios = []
+        for f in ("6.0", "8.0", "10.01", "12.0", "14.0"):
+            ent = cst_mf.get(f, {})
+            if ent.get("total_rcs_integrated_mm2"):
+                ratios.append(ent["total_rcs_integrated_mm2"] /
+                              ent["official_total_rcs_mm2"])
+        check("CST 多频点 Total RCS 对账（0.85~1.15）",
+              len(ratios) == 5 and all(0.85 <= r <= 1.15 for r in ratios),
+              "ratios=%s" % [round(r, 3) for r in ratios])
+        spec10 = [x for c in mf.get("comparison", [])
+                  if abs(c["freq_ghz"] - 10.01) < 1e-9
+                  for x in c.get("specular_abs_diff_db", [99])]
+        check("CST 10.01 GHz 镜面 PO 吻合 ≤1.5 dB",
+              bool(spec10) and max(spec10) <= 1.5, "spec10=%s" % spec10)
+    check("CST 多频点写入报告（4.21）",
+          "多频点" in report and "6/8/10.01/12/14" in report)
+    check("CST 多频点写入 README",
+          "多频点" in readme and "cst_multi_freq_crosscheck" in readme)
+
     # ---------- 6. 汇总 ----------
     fails = [c for c in CHECKS if not c[1]]
     print("证据链核验：%d 项通过，%d 项失败" % (len(CHECKS) - len(fails),
