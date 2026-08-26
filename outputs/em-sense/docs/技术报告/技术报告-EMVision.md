@@ -1001,20 +1001,19 @@ Pearson r≈-0.58。重算 PO 与 08-25 检查点旧 PO 数值一致（平均绝
 求解）。**CST 数据输出三重复核**：① 10.01 GHz 与检查点一致（≤0.11 dB）；
 ② 逐频点 Total RCS 积分与 CST 官方值对账比值 0.91~0.99（偏差 ≤0.4 dB）；
 ③ 8 GHz 鼻向 -16.7 dBsm 与平板镜面解析 4πA²/λ²（前脸面积 0.00145 m²，
--17.2 dB）一致——均确认 CST 输出可信。对比结果：PO 与 CST 的镜面方向绝对差在
-6/8/10.01/12/14 GHz 分别为 5.6~9.6 / 5.0~19.1 / 0.4~0.8 / 2.8~3.0 /
-4.8~13.1 dB，仅 10.01 GHz（≈3.7λ）≤1 dB。差异机理：一阶 PO 在部分频点出现
+-17.2 dB）一致——均确认 CST 输出可信。对比结果（CST 取原生 GetList 逐角值）：PO 与 CST 的镜面方向绝对差在
+6/8/10.01/12/14 GHz 分别为 5.6~9.6 / 4.4~19.1 / 0.3~0.9 / 2.7~2.9 /
+5.0~13.2 dB，仅 10.01 GHz（≈3.7λ）≤1 dB。差异机理：一阶 PO 在部分频点出现
 深度干涉零（如 8 GHz 鼻向 -35.8 dBsm），全波 CST 因边缘绕射/多次散射保持
 平板镜面量级（-16.7 dBsm），即 PO 的零深不可信；2.2~2.9λ 又叠加共振区效应。
 结论：PO 仅镜面/主瓣量级可用且频率敏感，定量 RCS 一律以全波 CST 为准。
-输出边界：θ≈90° 切片受远场网格分辨率限制偏差 ≤1°（6 GHz 精确 90°，其余
-88.97°/90.57°），引入误差约 0.1~0.3 dB。
-提取方法说明：主方法为解析 CST 远场 .fie（场分量）+ 10.01 GHz 标定与
-(f/10.01)² 频率修正；10.01 GHz 已用 CST 原生 ASCIIExport 逐角对照
-（平均差 0.11 dB、最大 0.24 dB，原生文件归档 cst_work/multifreq/
-native_rcs_10.01.txt）；其余频点的原生逐角导出需 GUI “Export > XY
-Data Exchange”，自动化未复现，故披露逐角误差约 0.1~0.4 dB——远小于
-PO 差异（5~19 dB），不影响结论。数据：
+提取方法（已修复为全原生）：在会话内重新求解后，用 CST 官方
+FarfieldPlot.GetList('spherical abs') 逐角读取 θ=90°、φ=0~350°（10° 步进）
+的 RCS（dBsm），5 个频点全部原生导出，无标定假设；10.01 GHz 与检查点/
+原生 ASCIIExport 双对照平均差 ≤0.11 dB、最大 0.24 dB；原 .fie 标定法
+仅作对照（各频点平均差 0.08~0.90 dB，6 GHz 粗网格最大 4.47 dB 已由原生值
+修正）。原生数据 docs/validation/cst_multi_freq_native.json，提取脚本
+scripts/cst_native_rcs_getlist.py。数据：
 docs/validation/cst_multi_freq_crosscheck.json；脚本：
 scripts/cst_multi_freq_crosscheck.py；原始求解副本与远场 .fie 归档：
 cst_work/multifreq/（工程本体在 D:\cst_work\rcs_f*）。

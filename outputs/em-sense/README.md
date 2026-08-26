@@ -432,11 +432,10 @@ figs["🗂️ 49 图 / 19 JSON 缓存 / 23 测试"]
   Pearson ≈-0.58），定量 RCS 以全波为准，PO 仅作镜面级交叉参考（如实披露）；
 - 数据：docs/validation/cst_po_crosscheck.json；对比图：
   docs/assets/cst_po_crosscheck.png；脚本：scripts/cst_po_crosscheck.py
-- 多频点扩展（2026-08-26）：6/8/10.01/12/14 GHz × Eθ × 36 方位；CST 输出三重复核通过（检查点 ≤0.11 dB、
-  Total RCS 对账 0.91~0.99、8 GHz 鼻向平板解析一致）；结论：PO 一阶近似的镜面可用性频率敏感——
-  仅 10.01 GHz（≈3.7λ）≤1 dB，其余频点差异来自 PO 干涉零深（如 8 GHz 鼻向 -35.8 vs CST -16.7）与
-  2.2~2.9λ 共振区效应；定量 RCS 以全波 CST 为准；数据：docs/validation/cst_multi_freq_crosscheck.json；
-  脚本：scripts/cst_multi_freq_crosscheck.py。
+- 多频点扩展（2026-08-26）：6/8/10.01/12/14 GHz × Eθ × 36 方位；CST 值全部原生 GetList 提取（无标定），10.01 GHz 与检查点/ASCIIExport 双对照 ≤0.11 dB；
+  结论：PO 一阶近似的镜面可用性频率敏感——仅 10.01 GHz（≈3.7λ）≤1 dB，其余频点差异来自 PO 干涉零深（如 8 GHz 鼻向 -35.8 vs CST -16.7）与
+  2.2~2.9λ 共振区效应；定量 RCS 以全波 CST 为准；数据：docs/validation/cst_multi_freq_native.json 与
+  cst_multi_freq_crosscheck.json；脚本：scripts/cst_native_rcs_getlist.py 与 cst_multi_freq_crosscheck.py。
   （Python 3.11 + numpy/matplotlib，无需 CST）；原始 CST 工程与检查点：
   cst_work/。
 
