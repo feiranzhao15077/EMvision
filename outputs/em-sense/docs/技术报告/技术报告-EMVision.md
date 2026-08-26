@@ -1008,7 +1008,13 @@ Pearson r≈-0.58。重算 PO 与 08-25 检查点旧 PO 数值一致（平均绝
 平板镜面量级（-16.7 dBsm），即 PO 的零深不可信；2.2~2.9λ 又叠加共振区效应。
 结论：PO 仅镜面/主瓣量级可用且频率敏感，定量 RCS 一律以全波 CST 为准。
 输出边界：θ≈90° 切片受远场网格分辨率限制偏差 ≤1°（6 GHz 精确 90°，其余
-88.97°/90.57°），引入误差约 0.1~0.3 dB。数据：
+88.97°/90.57°），引入误差约 0.1~0.3 dB。
+提取方法说明：主方法为解析 CST 远场 .fie（场分量）+ 10.01 GHz 标定与
+(f/10.01)² 频率修正；10.01 GHz 已用 CST 原生 ASCIIExport 逐角对照
+（平均差 0.11 dB、最大 0.24 dB，原生文件归档 cst_work/multifreq/
+native_rcs_10.01.txt）；其余频点的原生逐角导出需 GUI “Export > XY
+Data Exchange”，自动化未复现，故披露逐角误差约 0.1~0.4 dB——远小于
+PO 差异（5~19 dB），不影响结论。数据：
 docs/validation/cst_multi_freq_crosscheck.json；脚本：
 scripts/cst_multi_freq_crosscheck.py；原始求解副本与远场 .fie 归档：
 cst_work/multifreq/（工程本体在 D:\cst_work\rcs_f*）。

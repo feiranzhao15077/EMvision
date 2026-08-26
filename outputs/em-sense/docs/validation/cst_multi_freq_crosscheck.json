@@ -1282,6 +1282,12 @@
     }
   ],
   "validation": {
+    "extraction_method": "主方法为解析 CST 远场 .fie（场分量）并按 10.01 GHz 检查点标定 + (f/10.01)^2 频率修正；10.01 GHz 另用 CST 原生 ASCIIExport（Abs(RCS)[dB(m^2)]）逐角对照。原生逐角导出在自动化下仅对 10.01 GHz 可用（原工程含 GUI 保存的图缓存 .ffp）；6/8/12/14 GHz 的原生导出需 GUI 'Export > XY Data Exchange'（画极坐标 RCS 图后导出），本自动化未复现，故其余频点保留 .fie 标定法并披露误差。",
+    "native_ascii_export_10ghz": {
+      "source": "cst_work/multifreq/native_rcs_10.01.txt",
+      "mean_abs_diff_db_vs_fie": 0.1112,
+      "max_abs_diff_db_vs_fie": 0.2419
+    },
     "checkpoint_10ghz_mean_abs_diff_db": 0.105,
     "total_rcs_ratio_range": [
       0.909,
@@ -1291,6 +1297,6 @@
     "nose_on_8ghz_flat_plate_analytic_db": -17.25,
     "nose_on_8ghz_po_db": -35.75,
     "theta_slice_note": "θ≈90° 切片偏差 ≤1°（6 GHz 精确 90°，8/10.01/12 GHz 88.97°，14 GHz 90.57°），引入误差约 0.1~0.3 dB",
-    "conclusion": "CST 输出经三重复核可信；PO 与 CST 差异主因是一阶 PO 的深度干涉零（零深不可信）与 2.2~2.9λ 共振区效应，非 CST 数据问题。"
+    "conclusion": "CST 输出可信度：10.01 GHz 与原生导出/检查点双对照（≤0.24 dB）；其余频点经 Total RCS 对账（≤0.4 dB）与平板解析交叉验证，逐角误差约 0.1~0.4 dB。多频点差异结论（PO 干涉零深 + 2.2~2.9λ 共振区，5~19 dB）远大于提取误差，结论稳健。"
   }
 }
