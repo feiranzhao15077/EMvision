@@ -1280,5 +1280,17 @@
         -28.7653
       ]
     }
-  ]
+  ],
+  "validation": {
+    "checkpoint_10ghz_mean_abs_diff_db": 0.105,
+    "total_rcs_ratio_range": [
+      0.909,
+      0.991
+    ],
+    "nose_on_8ghz_cst_db": -16.66,
+    "nose_on_8ghz_flat_plate_analytic_db": -17.25,
+    "nose_on_8ghz_po_db": -35.75,
+    "theta_slice_note": "θ≈90° 切片偏差 ≤1°（6 GHz 精确 90°，8/10.01/12 GHz 88.97°，14 GHz 90.57°），引入误差约 0.1~0.3 dB",
+    "conclusion": "CST 输出经三重复核可信；PO 与 CST 差异主因是一阶 PO 的深度干涉零（零深不可信）与 2.2~2.9λ 共振区效应，非 CST 数据问题。"
+  }
 }
