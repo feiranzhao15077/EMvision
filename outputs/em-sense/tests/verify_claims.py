@@ -477,6 +477,27 @@ def main():
           "双极化" in report and "俯仰" in report
           and "Eφ" in readme and "俯仰" in readme)
 
+    # ---------- 21. 第 3 步：CST 全波 RCS 序列接入识别 ----------
+    s3_json = os.path.join(DOCS, "validation", "cst_3d_recognition.json")
+    check("CST 第 3 步（识别外验）缓存存在", os.path.exists(s3_json))
+    if os.path.exists(s3_json):
+        with open(s3_json, encoding="utf-8") as fh:
+            s3 = json.load(fh)
+        ctl = s3.get("control_vs_published", {})
+        check("第 3 步对照组复现官方头条（≤0.01 pp）",
+              ctl.get("max_abs_diff_pp") is not None
+              and ctl["max_abs_diff_pp"] <= 0.01,
+              "diff=%s" % ctl.get("max_abs_diff_pp"))
+        cacc = s3.get("cst_quad", {}).get("accuracy_mean", [])
+        check("第 3 步 CST 全波退化趋势稳健",
+              len(cacc) == 5 and cacc[0] == 1.0 and cacc[1] == 1.0
+              and cacc[3] < cacc[2] and cacc[4] < cacc[3],
+              "cacc=%s" % cacc)
+    check("第 3 步写入报告/README",
+          "全波 RCS 序列接入" in report
+          and "四旋翼类" in report
+          and "CST 全波" in readme and "96.7" in readme)
+
     # ---------- 6. 汇总 ----------
     fails = [c for c in CHECKS if not c[1]]
     print("证据链核验：%d 项通过，%d 项失败" % (len(CHECKS) - len(fails),

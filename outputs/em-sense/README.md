@@ -439,6 +439,8 @@ figs["🗂️ 49 图 / 19 JSON 缓存 / 23 测试"]
 - 双极化/俯仰抽查（2026-08-26）：Eφ（θ=90°）5 频点 + 俯仰 60°（10.01/14 GHz），全部原生提取；
   结论：PO 仅近水平 Eθ 且 ≈3.7λ 镜面可用——Eφ 仅 90/270° 部分吻合（≤0.7 dB）、180° 后向差 15~29 dB，俯仰 60° 全面失效（平均差 ≈19 dB）；定量 RCS 以全波 CST 为准；
   数据：docs/validation/cst_stage2_crosscheck.json；脚本：scripts/cst_stage2_analysis.py。
+- 第 3 步（2026-08-26）：CST 全波四旋翼 RCS 序列接入 3D 识别（对照 PO）；对照组精确复现官方头条，
+  全波序列下识别率 100/100/96.7±1.5/63.1±2.7/36.2±6.1%——高 fp 退化趋势与 2D 有效 SNR 机制一致，fig44 结论稳健；数据：docs/validation/cst_3d_recognition.json；脚本：scripts/cst_3d_recognition.py。
   （Python 3.11 + numpy/matplotlib，无需 CST）；原始 CST 工程与检查点：
   cst_work/。
 
