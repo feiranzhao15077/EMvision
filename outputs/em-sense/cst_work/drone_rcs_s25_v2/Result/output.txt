@@ -1,0 +1,28 @@
+_______________________________________________________________________________________________________________________
+    Message output from D:\cst_work\drone_rcs_s25_v2
+    Build: 2024.0 Release from 2023-09-01 (change 1164796)
+_______________________________________________________________________________________________________________________
+
+_______________________________________________________________________________________________________________________
+ERROR:
+History update failed for command (Step 3):
+FarfieldPlot.Reset
+FarfieldPlot.SetPlotMode "rcs"
+FarfieldPlot.SetScaleLinear "True"
+FarfieldPlot.SetFrequency 10.01
+Dim k As Integer
+For k = 0 To 35
+  StoreParameter "cst_rcs_" & CStr(k), CStr(FarfieldPlot.CalculatePoint(90, 180 + 10*k, "Theta", "farfield (f=10.01) [pw]"))
+Next k
+>>> Error text: (&H8000ffff) Error: The corresponding farfield tree entry 'farfield (f=10.01) [pw]' is not selected.
+(StoreParameter "cst_rcs_" & CStr(k), CStr(FarfieldPlot.CalculatePoint(90, 180 + 10*k, "Theta", "farfield (f=10.01) [pw]")))
+
+
+_______________________________________________________________________________________________________________________
+ERROR:
+History update failed for command (Step 3):
+StoreParameter "test_pt", CStr(FarfieldPlot.CalculatePoint(90, 180, "Theta", "farfield (f=10.01) [pw]"))
+>>> Error text: (&H8000ffff) Error: The corresponding farfield tree entry 'farfield (f=10.01) [pw]' is not selected.
+(StoreParameter "test_pt", CStr(FarfieldPlot.CalculatePoint(90, 180, "Theta", "farfield (f=10.01) [pw]")))
+
+

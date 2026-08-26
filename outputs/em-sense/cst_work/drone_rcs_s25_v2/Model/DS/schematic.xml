@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SchematicTopology Version="2.5" Seed="1" Grid="25">
+    <Block Id="1" ForeignId="1024012900" Class="MWSSCHEM">
+        <Size Height="150" Width="150"/>
+        <Image IconPosition="TopRight" FileName="C:/Users/15077/AppData/Local/Temp/CSTDE1/Temp/DE/Untitled_0/Model/3D/Model.dib" Scale="AutoFit">
+            <Size Height="-1" Width="-1"/>
+        </Image>
+        <Pos X="100" Y="0"/>
+        <ToolTip>CST MICROWAVE STUDIO schematic block MWSSCHEM1</ToolTip>
+    </Block>
+</SchematicTopology>

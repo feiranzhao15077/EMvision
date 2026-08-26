@@ -1,0 +1,15 @@
+FeatureKeywords:string:modeler:construction_info:object_names, monitor:farfield:single freq, block:type:saved:MWSSCHEM, mesh::background::boolean, meshloading:problem_class_only, mesh:workflow:cadsurf, mesh:workflow:nru, mesh:workflow:boolean, mesh:workflow:boolean:advanced, mesh:workflow:cad2srf, acceleration:cpu:8, acceleration:cpudevices:1, solver:hf:ie:i, mesh:surface:i, units:Length:mm, units:Frequency:GHz, boundary:open, boundary:open (add space), source:planewave, lineqssolver:iterative:MLFMM, lineqssolver:setting:iterative:MLFMM, la:precond:pdss7, acceleration:gpu:0, monitor:resultfilemap:save, monitor:resultfilemap:load, DELETERESULTS:M000, DELETERESULTS:M0P0
+LastWorkflowState:string:tetmesh:success
+solver_hf_int_fd/InitialFreePhysicalInMB:int:5185
+solver_hf_int_fd/MaxResidentSizeInMB:int:47
+solver_hf_int_fd/MaxResidentSizeMiB:int:305
+solver_hf_int_fd/MinFreePhysicalInMB:int:5178
+solver_pp/InitialFreePhysicalInMB:int:5190
+solver_pp/MaxResidentSizeInMB:int:26
+solver_pp/MaxResidentSizeMiB:int:6
+solver_pp/MinFreePhysicalInMB:int:5189
+tetmesh/InitialFreePhysicalInMB:int:5215
+tetmesh/MaxResidentSizeInMB:int:65
+tetmesh/MaxResidentSizeMiB:int:37
+tetmesh/MinFreePhysicalInMB:int:5214
+---

@@ -1,0 +1,430 @@
+// Not empty
+////////////////////////////////////////////
+// Background and object media data file: //
+////////////////////////////////////////////
+
+////////////////////////////////////////////////////
+// >>InfoNote: BACKGROUND_TYPE input codes:       //
+// ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^       //
+// >>-1 --> Internal void (a NULL background)     //
+// >> 0 --> Regular Unbounded                     //
+// >> 1 --> Image Plane Unbounded                 //
+// >> 2 --> Planar Stratified                     //
+// >> 3 --> Image Planar Stratified               //
+//                                                //
+// >>InfoNote: MEDIA_TYPE input codes:            //
+// ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^            //
+// >> 0 --> Homog Lossless Isotropic              //
+// >> 1 --> Homog Lossy Isotropic                 //
+// >> 2 --> Uniaxial Anisotropic Media            //
+//                                                //
+// >>InfoNote: PLANEWAVE_TYPE input codes:        //
+// ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^        //
+// Note: MUST follow BACKGROUND_TYPE input codes: //
+//                                                //
+// >> 0 --> Regular Unbounded Plane Wave          //
+// >> 1 --> Image Plane Unbounded Plane Wave      //
+// >> 2 --> Planar Stratified Plane Wave          //
+////////////////////////////////////////////////////
+// #BACKGROUNDS:
+// ^^^^^^^^^^^^^
+   1
+
+// Total# Incident Plane Waves from ALL backgrounds:
+// ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   0
+
+// BackgroundID, TypeCode:
+// ^^^^^^^^^^^^^^^^^^^^^^
+   1           0
+
+// #Media layers in this background:
+// ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1
+
+// >>MediaNo , TypeCode
+0  0
+
+// >>Media name descriptor:
+air_0
+
+// #Plane wave excitations in this background:
+// ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    0
+
+
+////////////////////////////////////////////////
+// >>InfoNote: EDGE_TYPE (WIRE) Input Codes:  //
+// >>0 --> PEC wire                           //
+// >>1 --> LossyConductor wire                //
+////////////////////////////////////////////////
+
+// #WIRES:
+// ^^^^^^^
+0
+
+// Edge-WireID, TypeCode, BackgroundID:
+// ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+// Orig #SURFACE Types:
+// ^^^^^^^^^^^^^^^^^^^^
+   166
+
+///////////////////////////////////////////
+// >>InfoNote: SURFACE_TYPE Input Codes: //
+// ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ //
+// >>0 --> Material Interface (MI)       //
+// >>1 --> Open PEC                      //
+// >>2 --> Open PEC_MI                   //
+// >>3 --> Open Z-OHM                    //
+// >>4 --> Open Z-OHM_MI                 //
+// >>5 --> Open LossyCond                //
+// >>6 --> Open LossyCond_MI             //
+// >>7 --> Closed PEC                    //
+// >>8 --> Closed Z-OHM                  //
+// >>9 --> Closed LossyCond              //
+// >>10--> WGPORT                        //
+// >>11--> OPEN_PEC_MI1                  //
+// >>12--> OPEN_ZOHM_MI1                 //
+// >>13--> OPEN_LOSSYCOND_MI1            //
+// >>14--> Aperture                      //
+// >>16--> Open Thin Panel               //
+// >>17--> Closed Thin Panel             //
+// >>18--> OPEN_THIN_PANEL_MI1           //
+///////////////////////////////////////////
+
+
+// OrigSurfaceID, TypeCode:
+// ^^^^^^^^^^^^^^^^^^^^^^^^
+   1 7 
+PEC
+   2 7 
+PEC
+   3 7 
+PEC
+   4 7 
+PEC
+   5 7 
+PEC
+   6 7 
+PEC
+   7 7 
+PEC
+   8 7 
+PEC
+   9 7 
+PEC
+   10 7 
+PEC
+   11 7 
+PEC
+   12 7 
+PEC
+   13 7 
+PEC
+   14 7 
+PEC
+   15 7 
+PEC
+   16 7 
+PEC
+   17 7 
+PEC
+   18 7 
+PEC
+   19 7 
+PEC
+   20 7 
+PEC
+   21 7 
+PEC
+   22 7 
+PEC
+   23 7 
+PEC
+   24 7 
+PEC
+   25 7 
+PEC
+   26 7 
+PEC
+   27 7 
+PEC
+   28 7 
+PEC
+   29 7 
+PEC
+   30 7 
+PEC
+   31 7 
+PEC
+   32 7 
+PEC
+   33 7 
+PEC
+   34 7 
+PEC
+   35 7 
+PEC
+   36 7 
+PEC
+   37 7 
+PEC
+   38 7 
+PEC
+   39 7 
+PEC
+   40 7 
+PEC
+   41 7 
+PEC
+   42 7 
+PEC
+   43 7 
+PEC
+   44 7 
+PEC
+   45 7 
+PEC
+   46 7 
+PEC
+   47 7 
+PEC
+   48 7 
+PEC
+   49 7 
+PEC
+   50 7 
+PEC
+   51 7 
+PEC
+   52 7 
+PEC
+   53 7 
+PEC
+   54 7 
+PEC
+   55 7 
+PEC
+   56 7 
+PEC
+   57 7 
+PEC
+   58 7 
+PEC
+   59 7 
+PEC
+   60 7 
+PEC
+   61 7 
+PEC
+   62 7 
+PEC
+   63 7 
+PEC
+   64 7 
+PEC
+   65 7 
+PEC
+   66 7 
+PEC
+   67 7 
+PEC
+   68 7 
+PEC
+   69 7 
+PEC
+   70 7 
+PEC
+   71 7 
+PEC
+   72 7 
+PEC
+   73 7 
+PEC
+   74 7 
+PEC
+   75 7 
+PEC
+   76 7 
+PEC
+   77 7 
+PEC
+   78 7 
+PEC
+   79 7 
+PEC
+   80 7 
+PEC
+   81 7 
+PEC
+   82 7 
+PEC
+   83 7 
+PEC
+   84 7 
+PEC
+   85 7 
+PEC
+   86 7 
+PEC
+   87 7 
+PEC
+   88 7 
+PEC
+   89 7 
+PEC
+   90 7 
+PEC
+   91 7 
+PEC
+   92 7 
+PEC
+   93 7 
+PEC
+   94 7 
+PEC
+   95 7 
+PEC
+   96 7 
+PEC
+   97 7 
+PEC
+   98 7 
+PEC
+   99 7 
+PEC
+   100 7 
+PEC
+   101 7 
+PEC
+   102 7 
+PEC
+   103 7 
+PEC
+   104 7 
+PEC
+   105 7 
+PEC
+   106 7 
+PEC
+   107 7 
+PEC
+   108 7 
+PEC
+   109 7 
+PEC
+   110 7 
+PEC
+   111 7 
+PEC
+   112 7 
+PEC
+   113 7 
+PEC
+   114 7 
+PEC
+   115 7 
+PEC
+   116 7 
+PEC
+   117 7 
+PEC
+   118 7 
+PEC
+   119 7 
+PEC
+   120 7 
+PEC
+   121 7 
+PEC
+   122 7 
+PEC
+   123 7 
+PEC
+   124 7 
+PEC
+   125 7 
+PEC
+   126 7 
+PEC
+   127 7 
+PEC
+   128 7 
+PEC
+   129 7 
+PEC
+   130 7 
+PEC
+   131 7 
+PEC
+   132 7 
+PEC
+   133 7 
+PEC
+   134 7 
+PEC
+   135 7 
+PEC
+   136 7 
+PEC
+   137 7 
+PEC
+   138 7 
+PEC
+   139 7 
+PEC
+   140 7 
+PEC
+   141 7 
+PEC
+   142 7 
+PEC
+   143 7 
+PEC
+   144 7 
+PEC
+   145 7 
+PEC
+   146 7 
+PEC
+   147 7 
+PEC
+   148 7 
+PEC
+   149 7 
+PEC
+   150 7 
+PEC
+   151 7 
+PEC
+   152 7 
+PEC
+   153 7 
+PEC
+   154 7 
+PEC
+   155 7 
+PEC
+   156 7 
+PEC
+   157 7 
+PEC
+   158 7 
+PEC
+   159 7 
+PEC
+   160 7 
+PEC
+   161 7 
+PEC
+   162 7 
+PEC
+   163 7 
+PEC
+   164 7 
+PEC
+   165 7 
+PEC
+   166 7 
+PEC
+

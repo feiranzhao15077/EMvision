@@ -1,0 +1,234 @@
+[19:14:02] -------- TetMesher Log --------
+[19:14:02] Build Number: 20230901; ID: 2024.0 Release from 2023-09-01 (change 1164796); Date: 2023-09-01; ACIS version: 33.0.1, SPAresabs & SPAresnor: 1e-06, 1e-10; Problem class: High Frequency
+[19:14:02] - Reading information
+[19:14:02] - Building single body
+[19:14:02] Found 164 faces.
+[19:14:02] Choosing Advanced Boolean Loop...
+[19:14:02] Volume Attributes enabled
+[19:14:02] Attaching Volume Attributes
+[19:14:02] Sorted out 1 special bodies.
+[19:14:02] Processing 13 entities.
+[19:14:02] Queue Size: 1
+[19:14:02] Combining solid default:drone and solid default:drone (Pair #1 out of 6)
+[19:14:02] Combining solid default:drone and solid default:drone (Pair #2 out of 6)
+[19:14:02] Combining solid default:drone and solid default:drone (Pair #3 out of 6)
+[19:14:02] Combining solid default:drone and solid default:drone (Pair #4 out of 6)
+[19:14:02] Combining solid default:drone and solid default:drone (Pair #5 out of 6)
+[19:14:02] Combining solid default:drone and solid default:drone (Pair #6 out of 6)
+[19:14:02] Processing 7 entities.
+[19:14:02] Queue Size: 1
+[19:14:02] Combining Compound Body and Compound Body (Pair #1 out of 3)
+[19:14:02] Combining Compound Body and solid default:drone (Pair #2 out of 3)
+[19:14:02] Adding Compound Body to Compound Body (Pair #3 out of 3)
+[19:14:02] Processing 4 entities.
+[19:14:02] Queue Size: 1
+[19:14:02] Adding Compound Body to Compound Body (Pair #1 out of 2)
+[19:14:02] Adding Compound Body to Compound Body (Pair #2 out of 2)
+[19:14:02] Processing 2 entities.
+[19:14:02] Queue Size: 1
+[19:14:02] Adding Compound Body to Compound Body (Pair #1 out of 1)
+[19:14:02] Exiting Boolean Unite Module.
+[19:14:02] Added Compound Body (ID: 604, 28, 175, 523, 202, 577, 832, 658, 376, 229, 631, 550, 685) to model
+[19:14:02] Added background material (ID: 1) to model
+[19:14:02] - Storing model cells
+[19:14:02] - OK
+[19:14:02] Temporary directory: "D:\cst_work\rcs_auto\Temp\1-temp.tet"
+[19:14:02] [CADSurf] - Mesh sizes: global mesh size near to model = 5.9898591008991007e+00
+              min requested = 5.9898591008991007e+00
+              max requested = 9.9830985014985014e+00
+[19:14:02] [CADSurf] MeshGems Version: MeshGems-Core 2.15-1
+[19:14:02] [CADSurf] === Begin: PreCAD-related parameters ===
+[19:14:02] [CADSurf] == CADSurf Parameters == 
+[19:14:02] [CADSurf] meshgems_cadsurf_set_param(css, "use_precad",  "yes")
+[19:14:02] [CADSurf] Bounding box diagonal = 1.5348552685792623e+02
+[19:14:02] [CADSurf] meshgems_cadsurf_set_param(css, "remove_nano_edges",  "0")
+[19:14:02] [CADSurf] meshgems_cadsurf_set_param(css, "discard_input_topology",  "0")
+[19:14:02] [CADSurf] meshgems_cadsurf_set_param(css, "process_3d_topology",  "0")
+[19:14:02] [CADSurf] meshgems_cadsurf_set_param(css, "discard_input_2d_topology",  "0")
+[19:14:02] [CADSurf] Default periodic tolerance (1e-4*diag) = 1.5348552685792624e-02
+[19:14:02] [CADSurf] Minimum periodic tolerance = 1.0000000000000001e-05
+[19:14:02] [CADSurf] Setting it to max( 1.0000000000000001e-05, 1.5348552685792624e-02 )
+[19:14:02] [CADSurf] meshgems_cadsurf_set_param(css, "periodic_tolerance",  "0.015348552685792624")
+[19:14:02] [CADSurf] meshgems_cadsurf_set_param(css, "remove_duplicate_cad_faces",  "0")
+[19:14:02] [CADSurf] meshgems_cadsurf_set_param(css, "remove_tiny_uv_edges",  "0")
+[19:14:02] [CADSurf] === End: PreCAD-related parameters ===
+[19:14:02] [CADSurf] ==
+[19:14:02] [CADSurf] == CADSurf Parameters == 
+[19:14:02] [CADSurf] meshgems_cadsurf_set_param(css, "verbose",  "3")
+[19:14:02] [CADSurf] meshgems_cadsurf_set_param(css, "geometric_size_mode",  "local")
+[19:14:02] [CADSurf] meshgems_cadsurf_set_param(css, "physical_size_mode",  "local")
+[19:14:02] [CADSurf] 	 Max user size    = 9.9830985014985014e+00
+[19:14:02] [CADSurf] 	 Global size near = 5.9898591008991007e+00
+[19:14:02] [CADSurf] 	 Global size far  = 9.9830985014985014e+00
+[19:14:02] [CADSurf] 	 Upper size bound = 9.9830985014985014e+00
+[19:14:02] [CADSurf] meshgems_cadsurf_set_param(css, "max_size",  "9.9830985014985014")
+[19:14:02] [CADSurf] 	Calculating min. mesh size for CADSurf...
+[19:14:03] [CADSurf] 	Diagonal of model + background box: 1.5348552685792623e+02
+[19:14:03] [CADSurf] 	Min. mesh size by diagonal (1e-3 x diagonal): 1.5348552685792624e-01
+[19:14:03] [CADSurf] 	Diagonal of model: 1.5348552685792623e+02
+[19:14:03] [CADSurf] 	Min. mesh size of model: 5.9898591008991007e+00
+[19:14:03] [CADSurf] 	Max. cell defined by user (near to model): 5.9898591008991007e+00
+[19:14:03] [CADSurf] 	Min. cell defined by user: 0.0000000000000000e+00
+[19:14:03] [CADSurf] 	Min. cell used for calculation: 5.9898591008991010e-02
+[19:14:03] [CADSurf] 	Note: min. mesh size by diagonal is too large, consider using (0.01 x max. cell = 5.9898591008991003e-02)
+[19:14:03] [CADSurf] Geometric refinement uses "min_size" setting.
+[19:14:03] [CADSurf] CADSurf "min_size" is set to min. cell: 5.9898591008991010e-02
+[19:14:03] [CADSurf] meshgems_cadsurf_set_param(css, "min_size",  "0.05989859100899101")
+[19:14:03] [CADSurf] meshgems_cadsurf_set_param(css, "max_number_of_points_per_patch",  "0")
+[19:14:03] [CADSurf] meshgems_cadsurf_set_param(css, "element_generation",  "local")
+[19:14:03] [CADSurf] Setting Triangle as default element type
+[19:14:03] [CADSurf] meshgems_cadsurf_set_param(css, "gradation",  "2")
+[19:14:03] [CADSurf] meshgems_cadsurf_set_param(css, "volume_gradation",  "2")
+[19:14:03] [CADSurf] meshgems_cadsurf_set_param(css, "patch_independent",  "0")
+[19:14:03] [CADSurf] meshgems_cadsurf_set_param(css, "remove_tiny_edges",  "0")
+[19:14:03] [CADSurf] meshgems_cadsurf_set_param(css, "optimise_tiny_edges",  "0")
+[19:14:03] [CADSurf] meshgems_cadsurf_set_param(css, "tiny_edge_respect_geometry",  "1")
+[19:14:03] [CADSurf] meshgems_cadsurf_set_param(css, "CheckWellDefined",  "8")
+[19:14:03] [CADSurf] meshgems_cadsurf_set_param(css, "anisotropic",  "1")
+[19:14:03] [CADSurf] meshgems_cadsurf_set_param(css, "anisotropic_ratio",  "5")
+[19:14:03] [CADSurf] meshgems_cadsurf_set_param(css, "correct_surface_intersections",  "0")
+[19:14:03] [CADSurf] meshgems_cadsurf_set_param(css, "intersection_processing_max_cost",  "15")
+[19:14:03] [CADSurf] ==
+[19:14:03] [CADSurf] Status: OK
+[19:14:03] [CADSurf] Number of intersecting edges: 0, total edge count: 688
+[19:14:03] [CADSurf] Number of intersecting faces: 0
+[19:14:03] [CADSurf] - Mesh stats: N=755, E=688, T=1506, Q=0
+[19:14:03] Checking for duplicate edges.
+[19:14:03] Done.
+[19:14:03] Checking for duplicate faces.
+[19:14:03] Done.
+[19:14:03] Writing 3d file
+[19:14:03] Surface Mesh Output: DetectTouchingClosedPECs
+[19:14:03] =====================
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:03] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Touching PECs: 30 30
+[19:14:04] Done
+[19:14:04] Done
+[19:14:04] Writing BC file
+[19:14:04] Done
+[19:14:04] Writing ObjectId file
+[19:14:04] Done
+[19:14:04] Writing surface mesh to slim mesh file
+[19:14:04] Running model geometry simplification... 
+[19:14:04] Model geometry simplification: 0 seconds
+[19:14:04] Writing topot.tet...
+[19:14:04] Done (topot.tet)
+[19:14:04] Writing moegeom.tet ...
+[19:14:04] Done (moegeom.tet) 
+[19:14:04] Writing gex file for srf mesh
+[19:14:04] Mesh curving:
+[19:14:04]     available cores:   8
+[19:14:04]     number of threads: 8
+[19:14:04] 
+#### Feedback Report Begins ####
+#### Feedback Report Ends ####
+
+[19:14:04] Done

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CSTAuxiliaryGeometry version="20170928">
+  <Objects>
+    <Object name="Long Edges 88" id="4294967295">
+      <Sphere position="47.7290154 -47.8908691 7.23501778" dimension="4 4 4" material="$ErrorMaterial$"/>
+      <Sphere position="47.730648 -47.8908691 8.51303864" dimension="4 4 4" material="$ErrorMaterial$"/>
+      <Sphere position="47.8908691 -47.730648 8.51303864" dimension="4 4 4" material="$ErrorMaterial$"/>
+      <Sphere position="47.8908691 -47.7290154 7.23501778" dimension="4 4 4" material="$ErrorMaterial$"/>
+      <Sphere position="-47.7290154 -47.8908691 7.23501778" dimension="4 4 4" material="$ErrorMaterial$"/>
+      <Sphere position="-47.730648 -47.8908691 8.51303864" dimension="4 4 4" material="$ErrorMaterial$"/>
+      <Sphere position="-47.8908691 -47.730648 8.51303864" dimension="4 4 4" material="$ErrorMaterial$"/>
+      <Sphere position="-47.8908691 -47.7290154 7.23501778" dimension="4 4 4" material="$ErrorMaterial$"/>
+      <Sphere position="47.8908691 47.7290154 7.23501778" dimension="4 4 4" material="$ErrorMaterial$"/>
+      <Sphere position="47.8908691 47.730648 8.51303864" dimension="4 4 4" material="$ErrorMaterial$"/>
+      <Sphere position="47.730648 47.8908691 8.51303864" dimension="4 4 4" material="$ErrorMaterial$"/>
+      <Sphere position="47.7290154 47.8908691 7.23501778" dimension="4 4 4" material="$ErrorMaterial$"/>
+      <Sphere position="-47.8908691 47.730648 8.51303864" dimension="4 4 4" material="$ErrorMaterial$"/>
+      <Sphere position="-47.8908691 47.7290154 7.23501778" dimension="4 4 4" material="$ErrorMaterial$"/>
+      <Sphere position="-47.7290154 47.8908691 7.23501778" dimension="4 4 4" material="$ErrorMaterial$"/>
+      <Sphere position="-47.730648 47.8908691 8.51303864" dimension="4 4 4" material="$ErrorMaterial$"/>
+    </Object>
+  </Objects>
+  <Materials/>
+  <Groups/>
+</CSTAuxiliaryGeometry>

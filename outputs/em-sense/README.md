@@ -422,6 +422,19 @@ figs["🗂️ 49 图 / 19 JSON 缓存 / 23 测试"]
 - 工程处理：openEMS pyd 析构缺陷（崩溃/死锁）用"子进程 + os._exit"隔离；
 - 数据：data/openems_drone_shell.json；脚本：scripts/demo_openems_drone_shell.py。
 
+### CST Studio Suite 2024 独立全波交叉验证（阶段 6，MLFMM，2026-08-25）
+
+- 用商业全波求解器 CST 2024（HF IntegralEq / MLFMM 迭代）复算 3D 四旋翼
+  单站 RCS（10.01 GHz、θ=90° 水平入射、垂直极化、36 方位），几何与 PO
+  严格同一份 STL（492 面片，约 1:4 缩比，电机对角线 ≈0.11 m）；
+- 镜面方向（0/90/180/270°）PO 与 CST 绝对差 0.32/0.91/0.27/0.91 dB
+  （≤1 dB）；离轴方向一阶 PO 与全波存在系统性差异（平均 ≈10.9 dB、
+  Pearson ≈-0.58），定量 RCS 以全波为准，PO 仅作镜面级交叉参考（如实披露）；
+- 数据：docs/validation/cst_po_crosscheck.json；对比图：
+  docs/assets/cst_po_crosscheck.png；脚本：scripts/cst_po_crosscheck.py
+  （Python 3.11 + numpy/matplotlib，无需 CST）；原始 CST 工程与检查点：
+  cst_work/。
+
 ## 项目结构
 
 ```

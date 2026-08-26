@@ -403,6 +403,31 @@ def main():
           ana["4.0"] < ana["0.0"] and ana["6.0"] < ana["0.0"]
           and ana["9.5"] > ana["6.0"] and ana["12.0"] > ana["9.5"])
 
+    # ---------- 18. CST Studio Suite 独立全波交叉验证（4.21） ----------
+    cst_json = os.path.join(DOCS, "validation", "cst_po_crosscheck.json")
+    check("CST 交叉验证缓存存在",
+          os.path.exists(cst_json))
+    if os.path.exists(cst_json):
+        with open(cst_json, encoding="utf-8") as fh:
+            cst_cross = json.load(fh)
+        spec = cst_cross.get("stats", {}).get("specular_abs_diff_db", [99.0])
+        stats_cst = cst_cross.get("stats", {})
+        old = cst_cross.get("old_po_from_checkpoint", {})
+        check("CST 镜面方向 PO 吻合 ≤1.5 dB",
+              bool(spec) and max(spec) <= 1.5, "spec=%s" % spec)
+        check("CST 重算 PO 与检查点可复现",
+              abs(stats_cst.get("mean_abs_diff_db", 99.0) - old.get(
+                  "mean_abs_diff_db", 0.0)) < 0.05
+              and abs(stats_cst.get("max_abs_diff_db", 99.0) - old.get(
+                  "max_abs_diff_db", 0.0)) < 0.1,
+              "new_mean=%.4f old_mean=%.4f"
+              % (stats_cst.get("mean_abs_diff_db", -1.0),
+                 old.get("mean_abs_diff_db", -1.0)))
+        check("CST 统计写入报告（10.9 dB / ≤1 dB）",
+              "10.9" in report and "≤1 dB" in report)
+    check("CST 写入报告（4.21）", "4.21" in report and "CST" in report)
+    check("CST 写入 README", "CST" in readme and "MLFMM" in readme)
+
     # ---------- 6. 汇总 ----------
     fails = [c for c in CHECKS if not c[1]]
     print("证据链核验：%d 项通过，%d 项失败" % (len(CHECKS) - len(fails),

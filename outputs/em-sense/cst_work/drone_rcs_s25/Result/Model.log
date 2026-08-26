@@ -1,0 +1,12 @@
+2026-08-25 18:08:01   The following farfield monitor(s) have been adjusted to model box [-54.6406,
+                      54.6406, -54.6406, 54.6406, -5.94554, 13.7357]:
+                        farfield (f=10.01).
+                      For further information please check the page "Special Solver Parameters -
+                      Solver" in the Online Help.
+
+                      ------------------------------------------------------------------------------
+2026-08-25 18:08:51   *** Error ***
+
+                      Time Domain Solver (HEX): Terminated abnormally
+
+                      ------------------------------------------------------------------------------

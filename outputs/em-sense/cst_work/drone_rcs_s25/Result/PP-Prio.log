@@ -1,0 +1,26 @@
+=========================================
+== CST Matrix Calculation Priority Log ==
+=========================================
+Priorities are sorted in ascending order beginning with the lowest priority
+ 
+Group | Shape-ID | ShapeName | Material | User-priority | 2D/3D-Geometry | Material-attributes | Shape-attributes | Feature-ID | Schemetype
+1 | 14 | </cst/Boundaries/> Low^X | $NFSMaterial$ | n/a | no | normal.vacuum. | boundary. | n/a | FIT_TD
+1 | 15 | </cst/Boundaries/> Low^Y | $NFSMaterial$ | n/a | no | normal.vacuum. | boundary. | n/a | FIT_TD
+1 | 16 | </cst/Boundaries/> Low^Z | $NFSMaterial$ | n/a | no | normal.vacuum. | boundary. | n/a | FIT_TD
+1 | 17 | </cst/Boundaries/> Up^X | $NFSMaterial$ | n/a | no | normal.vacuum. | boundary. | n/a | FIT_TD
+1 | 18 | </cst/Boundaries/> Up^Y | $NFSMaterial$ | n/a | no | normal.vacuum. | boundary. | n/a | FIT_TD
+1 | 19 | </cst/Boundaries/> Up^Z | $NFSMaterial$ | n/a | no | normal.vacuum. | boundary. | n/a | FIT_TD
+2 | 1 | default:drone | PEC | n/a | yes | pec. | solid. | n/a | FIT_TD
+2 | 2 | default:drone (Lump 2) | PEC | n/a | yes | pec. | solid. | n/a | FIT_TD
+2 | 3 | default:drone (Lump 3) | PEC | n/a | yes | pec. | solid. | n/a | FIT_TD
+2 | 4 | default:drone (Lump 4) | PEC | n/a | yes | pec. | solid. | n/a | FIT_TD
+2 | 5 | default:drone (Lump 5) | PEC | n/a | yes | pec. | solid. | n/a | FIT_TD
+2 | 6 | default:drone (Lump 6) | PEC | n/a | yes | pec. | solid. | n/a | FIT_TD
+2 | 7 | default:drone (Lump 7) | PEC | n/a | yes | pec. | solid. | n/a | FIT_TD
+2 | 8 | default:drone (Lump 8) | PEC | n/a | yes | pec. | solid. | n/a | FIT_TD
+2 | 9 | default:drone (Lump 9) | PEC | n/a | yes | pec. | solid. | n/a | FIT_TD
+2 | 10 | default:drone (Lump 10) | PEC | n/a | yes | pec. | solid. | n/a | FIT_TD
+2 | 11 | default:drone (Lump 11) | PEC | n/a | yes | pec. | solid. | n/a | FIT_TD
+2 | 12 | default:drone (Lump 12) | PEC | n/a | yes | pec. | solid. | n/a | FIT_TD
+2 | 13 | default:drone (Lump 13) | PEC | n/a | yes | pec. | solid. | n/a | FIT_TD
+=========================================
