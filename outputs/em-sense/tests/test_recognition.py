@@ -142,6 +142,31 @@ def test_macro_f1_distinguishes_single_class_collapse():
     assert classification_metrics(y, y)["macro_f1"] == 1.
 
 
+def test_generalization_domains_preserve_pairing_and_holdout_ranges():
+    import json
+    from pathlib import Path
+    from src.robustness_diagnostics import generate_bank
+    from src.robustness_generalization import generate_domain_bank
+    root = Path(__file__).resolve().parents[1]
+    config = json.loads((root / "docs/validation/robustness_stage2_protocol.json").read_text())
+    original = dict(rotation_hz=[60., 120.], length_m=[.05, .12], beta_deg=[30., 90.])
+    old = generate_bank(2, 9, config, augmentation_seed=19)
+    new = generate_domain_bank(2, 9, config, original, augmentation_seed=19)
+    for key in ("raw", "rms", "y", "latent", "noise_raw", "aug_raw", "sample_snr_db"):
+        assert np.allclose(old[key], new[key], atol=1e-12, rtol=1e-12), key
+    base = generate_domain_bank(2, 10, config, config["train_ranges"])
+    for name, override in config["test_domains"].items():
+        ranges = dict(config["train_ranges"], **override)
+        bank = generate_domain_bank(2, 10, config, ranges)
+        assert np.array_equal(base["noise_raw"], bank["noise_raw"])
+        assert np.array_equal(base["latent"][:, 4:], bank["latent"][:, 4:])
+        for key, column, factor in (("rotation_hz", 1, 1), ("length_m", 2, 1), ("beta_deg", 3, 180/np.pi)):
+            values = bank["latent"][:, column]*factor
+            assert np.all(values >= ranges[key][0]) and np.all(values <= ranges[key][1])
+            if key in override:
+                assert ranges[key][0] > config["train_ranges"][key][1]
+
+
 if __name__ == "__main__":
     for name, test in list(globals().items()):
         if name.startswith("test_") and callable(test):
