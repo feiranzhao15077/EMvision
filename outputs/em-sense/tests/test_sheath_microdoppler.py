@@ -55,9 +55,23 @@ def test_transmission_bounded():
         assert abs(t) <= 1.0 + 1e-9, (fp, abs(t))
 
 
+def test_sideband_vacuum_response_has_only_return_path_frequency_shift():
+    from scripts.check_sideband_flatness import calculate
+    from src.constants import C0
+    config, bands, rows, arrays = calculate()
+    for name in bands:
+        prefix = name + "__fp_0.0"
+        offset = arrays[prefix + "__offset_hz"]
+        expected = np.exp(1j * 2*np.pi * offset * config["thickness_m"] / C0)
+        assert np.allclose(arrays[prefix + "__relative_response"], expected,
+                           rtol=0, atol=5e-14)
+    assert all(max(row["uniform_tmm_relative_errors"]) < 1e-9 for row in rows)
+
+
 if __name__ == "__main__":
     test_vacuum_identity()
     test_attenuation_increases_with_fp()
     test_flash_freq_preserved()
     test_transmission_bounded()
+    test_sideband_vacuum_response_has_only_return_path_frequency_shift()
     print("sheath microdoppler tests passed")

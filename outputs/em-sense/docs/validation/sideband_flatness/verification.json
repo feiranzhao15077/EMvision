@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "checks": 59,
+  "results_sha256": "544723cc8dc80f1db08adcb965968a7ec540528e39573574ba3824347770f04e",
+  "verifier_sha256": "d124ae8bdb54a7cf0730b40418eeba32e9a60defa23785b538a844697b5e1fe3",
+  "scope": "Analytic rerun, stored-array metrics, vacuum phase and uniform TMM consistency; not physical validation."
+}

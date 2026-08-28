@@ -1,0 +1,432 @@
+{
+  "status": "complete",
+  "model": "stationary uniform slab; H(fd)=T(f0)*T(f0+fd)",
+  "carrier_hz": 10000000000.0,
+  "collision_hz": 2400000000.0,
+  "thickness_m": 0.02,
+  "bands": {
+    "tip_instantaneous_doppler_scale": 6036.033663220843,
+    "sampled_nyquist_interval": 100000.0
+  },
+  "rows": [
+    {
+      "band": "tip_instantaneous_doppler_scale",
+      "half_width_hz": 6036.033663220843,
+      "fp_ghz": 0.0,
+      "center_roundtrip_attenuation_db": 1.9286549331065743e-15,
+      "grid_checks": [
+        {
+          "points": 129,
+          "max_complex_relative_difference": 2.5301182216045245e-06,
+          "amplitude_span_db": 3.857309866213148e-15,
+          "max_phase_difference_rad": 2.5301182216051996e-06,
+          "nonlinear_phase_residual_rad": 8.631142912743969e-16
+        },
+        {
+          "points": 257,
+          "max_complex_relative_difference": 2.5301182216045245e-06,
+          "amplitude_span_db": 4.821637332766436e-15,
+          "max_phase_difference_rad": 2.5301182216051996e-06,
+          "nonlinear_phase_residual_rad": 9.075458280390948e-16
+        },
+        {
+          "points": 513,
+          "max_complex_relative_difference": 2.5301182216045245e-06,
+          "amplitude_span_db": 6.75029226587301e-15,
+          "max_phase_difference_rad": 2.5301182216051996e-06,
+          "nonlinear_phase_residual_rad": 1.0484629937046485e-15
+        }
+      ],
+      "uniform_tmm_relative_errors": [
+        8.473409486550036e-16,
+        5.236911533344271e-16,
+        4.002966042486721e-16
+      ]
+    },
+    {
+      "band": "tip_instantaneous_doppler_scale",
+      "half_width_hz": 6036.033663220843,
+      "fp_ghz": 4.0,
+      "center_roundtrip_attenuation_db": 1.4458763027257646,
+      "grid_checks": [
+        {
+          "points": 129,
+          "max_complex_relative_difference": 2.722290514736913e-06,
+          "amplitude_span_db": 1.6871580594642354e-06,
+          "max_phase_difference_rad": 2.720557650877347e-06,
+          "nonlinear_phase_residual_rad": 8.629274019249147e-14
+        },
+        {
+          "points": 257,
+          "max_complex_relative_difference": 2.722290514736913e-06,
+          "amplitude_span_db": 1.6871580594642354e-06,
+          "max_phase_difference_rad": 2.720557650877347e-06,
+          "nonlinear_phase_residual_rad": 8.659259790263249e-14
+        },
+        {
+          "points": 513,
+          "max_complex_relative_difference": 2.722290514736913e-06,
+          "amplitude_span_db": 1.6871580594642354e-06,
+          "max_phase_difference_rad": 2.720557650877347e-06,
+          "nonlinear_phase_residual_rad": 8.688281129563607e-14
+        }
+      ],
+      "uniform_tmm_relative_errors": [
+        2.4131658748134467e-15,
+        3.952364577700588e-15,
+        3.815549526964442e-16
+      ]
+    },
+    {
+      "band": "tip_instantaneous_doppler_scale",
+      "half_width_hz": 6036.033663220843,
+      "fp_ghz": 8.0,
+      "center_roundtrip_attenuation_db": 9.000839665813938,
+      "grid_checks": [
+        {
+          "points": 129,
+          "max_complex_relative_difference": 3.697151781948847e-06,
+          "amplitude_span_db": 2.0495574429412426e-05,
+          "max_phase_difference_rad": 3.5038470292792694e-06,
+          "nonlinear_phase_residual_rad": 3.2444192875707664e-13
+        },
+        {
+          "points": 257,
+          "max_complex_relative_difference": 3.697151781948847e-06,
+          "amplitude_span_db": 2.0495574429412426e-05,
+          "max_phase_difference_rad": 3.5038470292792694e-06,
+          "nonlinear_phase_residual_rad": 3.2576522546068245e-13
+        },
+        {
+          "points": 513,
+          "max_complex_relative_difference": 3.697151781948847e-06,
+          "amplitude_span_db": 2.0495574429412426e-05,
+          "max_phase_difference_rad": 3.5038470292792694e-06,
+          "nonlinear_phase_residual_rad": 3.263701645331502e-13
+        }
+      ],
+      "uniform_tmm_relative_errors": [
+        1.5925503208311292e-15,
+        8.335779523776042e-16,
+        8.335769689076807e-16
+      ]
+    },
+    {
+      "band": "tip_instantaneous_doppler_scale",
+      "half_width_hz": 6036.033663220843,
+      "fp_ghz": 9.5,
+      "center_roundtrip_attenuation_db": 18.22198362224324,
+      "grid_checks": [
+        {
+          "points": 129,
+          "max_complex_relative_difference": 3.7690078422341065e-06,
+          "amplitude_span_db": 3.864682582003234e-05,
+          "max_phase_difference_rad": 3.042391551547381e-06,
+          "nonlinear_phase_residual_rad": 1.4562149885963911e-12
+        },
+        {
+          "points": 257,
+          "max_complex_relative_difference": 3.7690078422341065e-06,
+          "amplitude_span_db": 3.864682582003234e-05,
+          "max_phase_difference_rad": 3.042391551547381e-06,
+          "nonlinear_phase_residual_rad": 1.4619480307264776e-12
+        },
+        {
+          "points": 513,
+          "max_complex_relative_difference": 3.7690078422341065e-06,
+          "amplitude_span_db": 3.864682582003234e-05,
+          "max_phase_difference_rad": 3.042391551547381e-06,
+          "nonlinear_phase_residual_rad": 1.4648309755486099e-12
+        }
+      ],
+      "uniform_tmm_relative_errors": [
+        2.004429483361604e-15,
+        4.81948564524636e-16,
+        1.8479844509322783e-15
+      ]
+    },
+    {
+      "band": "tip_instantaneous_doppler_scale",
+      "half_width_hz": 6036.033663220843,
+      "fp_ghz": 12.0,
+      "center_roundtrip_attenuation_db": 41.511447917505855,
+      "grid_checks": [
+        {
+          "points": 129,
+          "max_complex_relative_difference": 2.972760901197399e-06,
+          "amplitude_span_db": 4.3664468417181515e-05,
+          "max_phase_difference_rad": 1.5872787413159478e-06,
+          "nonlinear_phase_residual_rad": 8.777678085842075e-13
+        },
+        {
+          "points": 257,
+          "max_complex_relative_difference": 2.972760901197399e-06,
+          "amplitude_span_db": 4.3664468417181515e-05,
+          "max_phase_difference_rad": 1.5872787413159478e-06,
+          "nonlinear_phase_residual_rad": 8.812146799905344e-13
+        },
+        {
+          "points": 513,
+          "max_complex_relative_difference": 2.972760901197399e-06,
+          "amplitude_span_db": 4.3664468417181515e-05,
+          "max_phase_difference_rad": 1.5872787413159478e-06,
+          "nonlinear_phase_residual_rad": 8.829480270379719e-13
+        }
+      ],
+      "uniform_tmm_relative_errors": [
+        7.802647838032997e-16,
+        8.639036543168511e-16,
+        1.9538623507652978e-15
+      ]
+    },
+    {
+      "band": "tip_instantaneous_doppler_scale",
+      "half_width_hz": 6036.033663220843,
+      "fp_ghz": 14.0,
+      "center_roundtrip_attenuation_db": 61.04479758900126,
+      "grid_checks": [
+        {
+          "points": 129,
+          "max_complex_relative_difference": 2.4372053148955338e-06,
+          "amplitude_span_db": 3.889111428276214e-05,
+          "max_phase_difference_rad": 9.63296552964672e-07,
+          "nonlinear_phase_residual_rad": 4.990973202841656e-13
+        },
+        {
+          "points": 257,
+          "max_complex_relative_difference": 2.4372053148955338e-06,
+          "amplitude_span_db": 3.889111428276214e-05,
+          "max_phase_difference_rad": 9.63296552964672e-07,
+          "nonlinear_phase_residual_rad": 5.010500151953823e-13
+        },
+        {
+          "points": 513,
+          "max_complex_relative_difference": 2.4372053148955338e-06,
+          "amplitude_span_db": 3.889111428276214e-05,
+          "max_phase_difference_rad": 9.63296552964672e-07,
+          "nonlinear_phase_residual_rad": 5.020357313647829e-13
+        }
+      ],
+      "uniform_tmm_relative_errors": [
+        5.825740931745117e-16,
+        1.459923224589332e-15,
+        5.210677766186036e-16
+      ]
+    },
+    {
+      "band": "sampled_nyquist_interval",
+      "half_width_hz": 100000.0,
+      "fp_ghz": 0.0,
+      "center_roundtrip_attenuation_db": 1.9286549331065743e-15,
+      "grid_checks": [
+        {
+          "points": 129,
+          "max_complex_relative_difference": 4.191690043648328e-05,
+          "amplitude_span_db": 4.821637332766436e-15,
+          "max_phase_difference_rad": 4.191690043955199e-05,
+          "nonlinear_phase_residual_rad": 9.114074512456272e-16
+        },
+        {
+          "points": 257,
+          "max_complex_relative_difference": 4.191690043648328e-05,
+          "amplitude_span_db": 4.821637332766436e-15,
+          "max_phase_difference_rad": 4.191690043955199e-05,
+          "nonlinear_phase_residual_rad": 9.36777782081788e-16
+        },
+        {
+          "points": 513,
+          "max_complex_relative_difference": 4.191690043648328e-05,
+          "amplitude_span_db": 4.821637332766436e-15,
+          "max_phase_difference_rad": 4.191690043955199e-05,
+          "nonlinear_phase_residual_rad": 9.414805090049438e-16
+        }
+      ],
+      "uniform_tmm_relative_errors": [
+        5.900916318210353e-16,
+        5.236911533344271e-16,
+        6.661338147750939e-16
+      ]
+    },
+    {
+      "band": "sampled_nyquist_interval",
+      "half_width_hz": 100000.0,
+      "fp_ghz": 4.0,
+      "center_roundtrip_attenuation_db": 1.4458763027257646,
+      "grid_checks": [
+        {
+          "points": 129,
+          "max_complex_relative_difference": 4.510065215448165e-05,
+          "amplitude_span_db": 2.7951435514803204e-05,
+          "max_phase_difference_rad": 4.507197672909021e-05,
+          "nonlinear_phase_residual_rad": 2.3747170652425528e-11
+        },
+        {
+          "points": 257,
+          "max_complex_relative_difference": 4.510065215448165e-05,
+          "amplitude_span_db": 2.7951435514803204e-05,
+          "max_phase_difference_rad": 4.507197672909021e-05,
+          "nonlinear_phase_residual_rad": 2.3840679755880723e-11
+        },
+        {
+          "points": 513,
+          "max_complex_relative_difference": 4.510065215448165e-05,
+          "amplitude_span_db": 2.7951435514803204e-05,
+          "max_phase_difference_rad": 4.507197672909021e-05,
+          "nonlinear_phase_residual_rad": 2.3887421798625755e-11
+        }
+      ],
+      "uniform_tmm_relative_errors": [
+        1.9972531628725176e-15,
+        3.952364577700588e-15,
+        2.1346594847512118e-15
+      ]
+    },
+    {
+      "band": "sampled_nyquist_interval",
+      "half_width_hz": 100000.0,
+      "fp_ghz": 8.0,
+      "center_roundtrip_attenuation_db": 9.000839665813938,
+      "grid_checks": [
+        {
+          "points": 129,
+          "max_complex_relative_difference": 6.125187654510404e-05,
+          "amplitude_span_db": 0.00033955367998790673,
+          "max_phase_difference_rad": 5.8048958182681755e-05,
+          "nonlinear_phase_residual_rad": 8.897517774365381e-11
+        },
+        {
+          "points": 257,
+          "max_complex_relative_difference": 6.125187654510404e-05,
+          "amplitude_span_db": 0.00033955367998790673,
+          "max_phase_difference_rad": 5.8048958182681755e-05,
+          "nonlinear_phase_residual_rad": 8.932552256462473e-11
+        },
+        {
+          "points": 513,
+          "max_complex_relative_difference": 6.125187654510404e-05,
+          "amplitude_span_db": 0.00033955367998790673,
+          "max_phase_difference_rad": 5.8048958182681755e-05,
+          "nonlinear_phase_residual_rad": 8.950068319118782e-11
+        }
+      ],
+      "uniform_tmm_relative_errors": [
+        3.7279468007755063e-16,
+        8.335779523776042e-16,
+        1.0419520745072636e-15
+      ]
+    },
+    {
+      "band": "sampled_nyquist_interval",
+      "half_width_hz": 100000.0,
+      "fp_ghz": 9.5,
+      "center_roundtrip_attenuation_db": 18.22198362224324,
+      "grid_checks": [
+        {
+          "points": 129,
+          "max_complex_relative_difference": 6.244319892007584e-05,
+          "amplitude_span_db": 0.0006402685598979158,
+          "max_phase_difference_rad": 5.040438771258223e-05,
+          "nonlinear_phase_residual_rad": 3.9953799923581274e-10
+        },
+        {
+          "points": 257,
+          "max_complex_relative_difference": 6.244319892007584e-05,
+          "amplitude_span_db": 0.0006402685598979158,
+          "max_phase_difference_rad": 5.040438771258223e-05,
+          "nonlinear_phase_residual_rad": 4.0111099933458653e-10
+        },
+        {
+          "points": 513,
+          "max_complex_relative_difference": 6.244319892007584e-05,
+          "amplitude_span_db": 0.0006402685598979158,
+          "max_phase_difference_rad": 5.040438771258223e-05,
+          "nonlinear_phase_residual_rad": 4.018974787570271e-10
+        }
+      ],
+      "uniform_tmm_relative_errors": [
+        2.024754750082214e-15,
+        4.81948564524636e-16,
+        1.1535907177802343e-15
+      ]
+    },
+    {
+      "band": "sampled_nyquist_interval",
+      "half_width_hz": 100000.0,
+      "fp_ghz": 12.0,
+      "center_roundtrip_attenuation_db": 41.511447917505855,
+      "grid_checks": [
+        {
+          "points": 129,
+          "max_complex_relative_difference": 4.925156002608234e-05,
+          "amplitude_span_db": 0.0007233967014739803,
+          "max_phase_difference_rad": 2.6297059975134267e-05,
+          "nonlinear_phase_residual_rad": 2.4084245295864196e-10
+        },
+        {
+          "points": 257,
+          "max_complex_relative_difference": 4.925156002608234e-05,
+          "amplitude_span_db": 0.0007233967014739803,
+          "max_phase_difference_rad": 2.6297059975134267e-05,
+          "nonlinear_phase_residual_rad": 2.417907006679724e-10
+        },
+        {
+          "points": 513,
+          "max_complex_relative_difference": 4.925156002608234e-05,
+          "amplitude_span_db": 0.0007233967014739803,
+          "max_phase_difference_rad": 2.6297059975134267e-05,
+          "nonlinear_phase_residual_rad": 2.422648142277992e-10
+        }
+      ],
+      "uniform_tmm_relative_errors": [
+        1.692698198828579e-15,
+        8.639036543168511e-16,
+        7.719248636030325e-16
+      ]
+    },
+    {
+      "band": "sampled_nyquist_interval",
+      "half_width_hz": 100000.0,
+      "fp_ghz": 14.0,
+      "center_roundtrip_attenuation_db": 61.04479758900126,
+      "grid_checks": [
+        {
+          "points": 129,
+          "max_complex_relative_difference": 4.037855886930847e-05,
+          "amplitude_span_db": 0.000644315728869767,
+          "max_phase_difference_rad": 1.595929294031208e-05,
+          "nonlinear_phase_residual_rad": 1.3693140853715687e-10
+        },
+        {
+          "points": 257,
+          "max_complex_relative_difference": 4.037855886930847e-05,
+          "amplitude_span_db": 0.000644315728869767,
+          "max_phase_difference_rad": 1.595929294031208e-05,
+          "nonlinear_phase_residual_rad": 1.3747052498422536e-10
+        },
+        {
+          "points": 513,
+          "max_complex_relative_difference": 4.037855886930847e-05,
+          "amplitude_span_db": 0.000644315728869767,
+          "max_phase_difference_rad": 1.595929294031208e-05,
+          "nonlinear_phase_residual_rad": 1.3774009148157743e-10
+        }
+      ],
+      "uniform_tmm_relative_errors": [
+        2.6054413487543293e-16,
+        1.459923224589332e-15,
+        2.682267071230362e-15
+      ]
+    }
+  ],
+  "numpy": "2.4.6",
+  "source_sha256": {
+    "scripts/check_sideband_flatness.py": "faf12f38f95a2a2612294b86743b1d655ddfea5e41b66e4c2be4334e30a0c625",
+    "src/constants.py": "121e6742490d87c67086ec9862dd0f127813fa89af6f65643bac01f36186c7f7",
+    "src/micro_doppler.py": "42e1ff85fc06d2927bc9797f841b943df2f5296b3e10720735ec0771142a3744",
+    "src/sheath_microdoppler.py": "cef528d2598b2fd72556903424f818098d43f24143d24adafe510fe6568b3c7e",
+    "src/fdtd_plasma.py": "9f16300467f2444e78723df87f4aad2c24826f7601bc10dcd0a2d1428716f3a8",
+    "docs/validation/robustness_stage1_protocol.json": "4cd0a3602fd82f205bf78f913150fe2b2b1088fcfaf3b989a111683303ff7a51"
+  },
+  "responses_sha256": "bf3dab11c4b2ac4a351deb2df2d14ba03ca1af14a0d85754804afa5e5ae6a27e",
+  "limitations": "Grid-sampled analytic transfer-function check only. Not a strict continuous-frequency bound, not real plasma validation, not a time-varying channel simulation. Tip Doppler scale is not strict Fourier support."
+}
