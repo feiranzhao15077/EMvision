@@ -1,0 +1,27 @@
+{
+  "results_sha256": "8d7da05858d63873245e612c0246a01ee4127921a8d563050a406008b8a02973",
+  "script_sha256": "27e7d5492e715b7ee3f3782516147f034fd9dc17e661a7bb1bc6f7f96cbd166b",
+  "matplotlib": "3.11.1",
+  "verification": {
+    "status": "passed",
+    "checks": 3385,
+    "failures": [],
+    "results_sha256": "8d7da05858d63873245e612c0246a01ee4127921a8d563050a406008b8a02973",
+    "verifier_sha256": "176308d7d38c5e61516ce682fa0028bc2a0190ea316ee29d7bfc585873f557bf",
+    "scope": "Saved model replay, train-only scaling, sample budgets, source/data hashes and descriptive statistics; not physical validation."
+  },
+  "files": {
+    "paper_figures/robustness_stage1/stage1_performance.png": "29989d67d3eaf273a6cd9fc1d201757d26f254a256d810f081059a0798bad0f2",
+    "paper_figures/robustness_stage1/stage1_performance.svg": "f6ff55950ee5377ec3bab64fed1f6ddf81f05bd4530aae0cbb994e827c3bb559",
+    "paper_figures/robustness_stage1/stage1_performance.pdf": "52bb95da888de36efa27cba35ed011f6f1d76e48b6f8ad63ad9b394e14d3c60e",
+    "paper_figures/robustness_stage1/stage1_paired_differences.png": "dd39a9ff8fcb17dd79b408a5b505a002ed2479638c0010ea5c13f790822c7297",
+    "paper_figures/robustness_stage1/stage1_paired_differences.svg": "9cec69f8dbec384349282dbb59c2fc4d792303f790306d8dfd5a0b5ee70f4b62",
+    "paper_figures/robustness_stage1/stage1_paired_differences.pdf": "8df4433f080820eb3c6fc308eec2bad7442107469516a153f318c6d31f12073f",
+    "paper_figures/robustness_stage1/stage1_confusion.png": "018fc3c41796824cb1ed341d7500d84f339be4436cdb35e6b6ee78a46429397c",
+    "paper_figures/robustness_stage1/stage1_confusion.svg": "b52bf9ab4eff7f02ed3cf3d2a1b2d53b9e868e9570a4596cca25e629a9d677d7",
+    "paper_figures/robustness_stage1/stage1_confusion.pdf": "2121cd565b9a140d625b254d6c2fa531969a786686caf16d91d1b7314675016a",
+    "paper_figures/robustness_stage1/stage1_feature_distributions.png": "0259510f8008811d500d28ac2fefa14a0c3fbb6ef9b55a854708c8691deb3f7c",
+    "paper_figures/robustness_stage1/stage1_feature_distributions.svg": "9dd8ec65af864411b31212e64916fc03420775134a8cf900e0286585692fe1c8",
+    "paper_figures/robustness_stage1/stage1_feature_distributions.pdf": "83f9e7683ab999f577b457cd6fd45e04e3eead92111e69523c2bfce681a24407"
+  }
+}
