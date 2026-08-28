@@ -14,32 +14,32 @@
       "accuracy_mean": [
         1.0,
         1.0,
-        0.9944444444444445,
-        0.6388888888888888,
-        0.3763888888888889
+        1.0,
+        0.65,
+        0.5694444444444444
       ],
       "accuracy_std": [
         0.0,
         0.0,
-        0.006211299937499427,
-        0.023895347964007305,
-        0.04600137544910887
+        0.0,
+        0.04314059701848264,
+        0.04584595785728391
       ]
     },
     "chi2": {
       "accuracy_mean": [
         1.0,
         1.0,
-        0.9958333333333332,
-        0.6652777777777777,
-        0.44861111111111107
+        0.9972222222222222,
+        0.6805555555555555,
+        0.5416666666666666
       ],
       "accuracy_std": [
         0.0,
         0.0,
-        0.004166666666666652,
-        0.029430027917245957,
-        0.0428759695567587
+        0.0043033148291193365,
+        0.0314760343871451,
+        0.05577733510227172
       ]
     },
     "lognormal": {
@@ -47,16 +47,26 @@
         1.0,
         1.0,
         1.0,
-        0.6430555555555556,
-        0.4763888888888889
+        0.7138888888888889,
+        0.6541666666666667
       ],
       "accuracy_std": [
         0.0,
         0.0,
         0.0,
-        0.042058344249240896,
-        0.023282020297555845
+        0.03522414996477189,
+        0.05621140651346684
       ]
     }
-  }
+  },
+  "revision_protocol": {
+    "protocol_version": "2026-08-28-fixed-receiver-v1",
+    "split": "stratified_random_80_20_unless_explicit",
+    "training": "separate_model_per_condition",
+    "sd_ddof": 1,
+    "ci_method": "Student-t, run-level, normality assumed",
+    "uncertainty_scope": "simulation seeds only; not physical model uncertainty",
+    "noise_model": "fixed equivalent RCS floor; see noise_floor_dbsm"
+  },
+  "revision_record": "docs/validation/revision_20260828/demo_drone3d_recognition.json"
 }

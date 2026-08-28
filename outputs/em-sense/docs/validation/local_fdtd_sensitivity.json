@@ -1,0 +1,74 @@
+{
+  "f_inc_hz": 6000000000.0,
+  "core_radius_m": 0.05,
+  "outer_radius_m": 0.1,
+  "shell_thickness_m": 0.05,
+  "rows": [
+    {
+      "config": {
+        "name": "legacy",
+        "cells_per_lambda": 45,
+        "nsteps": 780,
+        "contour_margin": 8
+      },
+      "rcs_dbm": {
+        "shell95": -6.038347893766186,
+        "outer_pec": -5.656054521069894,
+        "deep_null": -28.6537410698839,
+        "empty": -18.246481760752854
+      },
+      "shell_minus_same_outer_pec_db": -0.38229337269629227,
+      "null_above_empty_db": -10.407259309131046
+    },
+    {
+      "config": {
+        "name": "longer_time",
+        "cells_per_lambda": 45,
+        "nsteps": 1560,
+        "contour_margin": 8
+      },
+      "rcs_dbm": {
+        "shell95": -5.911467699605608,
+        "outer_pec": -5.499566981825181,
+        "deep_null": -33.76806929587284,
+        "empty": -48.49046327017259
+      },
+      "shell_minus_same_outer_pec_db": -0.41190071778042725,
+      "null_above_empty_db": 14.722393974299749
+    },
+    {
+      "config": {
+        "name": "finer_and_long",
+        "cells_per_lambda": 60,
+        "nsteps": 2080,
+        "contour_margin": 8
+      },
+      "rcs_dbm": {
+        "shell95": -6.385873599909916,
+        "outer_pec": -1.7374925378687636,
+        "deep_null": -21.31483408691504,
+        "empty": -52.65023867347785
+      },
+      "shell_minus_same_outer_pec_db": -4.648381062041152,
+      "null_above_empty_db": 31.33540458656281
+    },
+    {
+      "config": {
+        "name": "contour_shift",
+        "cells_per_lambda": 45,
+        "nsteps": 1560,
+        "contour_margin": 12
+      },
+      "rcs_dbm": {
+        "shell95": -5.326280451155045,
+        "outer_pec": -2.6703898867856553,
+        "deep_null": -29.84091054859274,
+        "empty": -49.195047682493026
+      },
+      "shell_minus_same_outer_pec_db": -2.6558905643693893,
+      "null_above_empty_db": 19.354137133900288
+    }
+  ],
+  "scope": "Local sensitivity audit, not a rigorous error bound or full grid convergence proof.",
+  "conclusion": "Do not report the former -0.38 dB difference or -28.7 dB.m null as resolved physical precision."
+}

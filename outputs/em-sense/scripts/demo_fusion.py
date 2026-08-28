@@ -116,9 +116,7 @@ def main():
         print("%s: 微多普勒 %.1f%% | HRRP %.1f%% | 融合 %.1f%%"
               % (tag, 100 * results[tag]["md"],
                  100 * results[tag]["hrrp"], 100 * results[tag]["fus"]))
-    print("结论：无鞘套时融合>单通道（互补）；鞘套下拼接融合 < 微多普勒"
-          "单通道（被损坏的 HRRP 拖累）→ 需要可靠性加权/决策级融合。"
-          "（单次运行，MC 见 fig36/recognition_stats.json）")
+    print("本表为单次描述；不预设融合一定优于或劣于单通道。MC与配对差见recognition_stats.json。")
 
     with open(os.path.join(DATADIR, "fusion_results.json"), "w",
               encoding="utf-8") as fh:

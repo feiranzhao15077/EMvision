@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """分层修正实验（复盘 I6，fig39）。
 
-方向 A 的"透过鞘套识别率 vs fp"此前用**均匀峰值**近似（保守上限）；
-I3 证明分层 TMM 与均匀 RMS 的衰减远小于峰值近似。
+方向 A 的"透过鞘套识别率 vs fp"此前用**均匀峰值**近似（本组对照）；
+在本组假设剖面中比较分层 TMM、均匀 RMS 与均匀峰值。
 本脚本用三种鞘套模型（均匀峰值 / 均匀 RMS / 分层 TMM）重跑
 识别率曲线，量化修正量，使方向 A 结论与分层模型自洽。
 2026-08-12 修订：识别率改为 6 次重复 mean±std（误差棒），
@@ -166,13 +166,13 @@ def main():
     ax.axvline(FC / 1e9, color="k", ls=":", lw=1.0)
     ax.set_xlabel("峰值 fp (GHz)")
     ax.set_ylabel("识别率 (%)")
-    ax.set_ylim(30, 105)
+    ax.set_ylim(0, 105)
     ax.set_title("(b) 透过鞘套识别率（三种模型，SNR=10 dB，mean±std）")
     ax.legend(fontsize=8)
     ax.grid(alpha=0.3)
 
-    fig.suptitle("分层修正：均匀峰值近似高估衰减 → 识别率曲线右移"
-                 "（71 km 峰值 fp=9.5 GHz，ν=2.4 GHz）", y=1.04)
+    fig.suptitle("预设剖面对照：衰减与条件内重训识别率"
+                 "（假设介质参数：fp=9.5 GHz，ν=2.4 GHz）", y=1.04)
     fig.tight_layout()
     fig.savefig(os.path.join(FIGDIR, "fig39_layered_recognition.png"),
                 dpi=int(os.environ.get("EMVISION_FIG_DPI", "150")), bbox_inches="tight")

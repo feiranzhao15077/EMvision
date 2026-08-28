@@ -1,0 +1,10 @@
+已保存 figures/fig26_sheath_microdoppler.png
+fp= 0.0 GHz, 往返衰减   0.0 dB -> 识别率 99.3%
+fp= 4.0 GHz, 往返衰减   1.4 dB -> 识别率 99.3%
+fp= 8.0 GHz, 往返衰减   9.0 dB -> 识别率 99.3%
+fp= 9.5 GHz, 往返衰减  18.2 dB -> 识别率 97.3%
+fp=12.0 GHz, 往返衰减  41.5 dB -> 识别率 30.7%
+fp=14.0 GHz, 往返衰减  61.0 dB -> 识别率 27.3%
+已保存 figures/fig27_recognition_vs_sheath.png
+闪烁频率：无鞘套 200.0 Hz，穿过鞘套 200.0 Hz（应不变）
+REVISION COMPLETE demo_sheath_microdoppler seconds 12.8

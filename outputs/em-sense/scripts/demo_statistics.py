@@ -157,7 +157,7 @@ def main():
     ax.bar(["Softmax", "MLP"], [100 * sm_m, 100 * mlp_m],
            yerr=[100 * sm_s, 100 * mlp_s], capsize=5,
            color=("#1f77b4", "#d62728"), alpha=0.85)
-    ax.set_ylim(70, 100)
+    ax.set_ylim(0, 105)
     ax.set_ylabel("识别率 (%)")
     ax.set_title("(a) 叶片数分类（8 次重复）")
     ax.grid(axis="y", alpha=0.3)
@@ -170,7 +170,7 @@ def main():
                 color="#d62728")
     ax.set_xlabel("fp (GHz)")
     ax.set_ylabel("识别率 (%)")
-    ax.set_ylim(30, 105)
+    ax.set_ylim(0, 105)
     ax.set_title("(b) 透过鞘套识别（6 次重复）")
     ax.grid(alpha=0.3)
 

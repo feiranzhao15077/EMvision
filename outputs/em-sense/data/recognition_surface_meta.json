@@ -34,5 +34,16 @@
     5.0,
     10.0,
     20.0
-  ]
+  ],
+  "revision_protocol": {
+    "protocol_version": "2026-08-28-fixed-receiver-v1",
+    "noise_reference_power": 0.001,
+    "hrrp_reference_amplitude": 0.5,
+    "split": "stratified_random_80_20_unless_explicit",
+    "training": "separate_model_per_condition",
+    "sd_ddof": 1,
+    "ci_method": "Student-t, run-level, normality assumed",
+    "uncertainty_scope": "simulation seeds only; not physical model uncertainty"
+  },
+  "revision_record": "docs/validation/revision_20260828/demo_recognition_3d.json"
 }

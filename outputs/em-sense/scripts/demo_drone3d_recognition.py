@@ -62,7 +62,7 @@ def _db(sigma):
     return 10.0 * np.log10(sigma + 1e-30)
 
 
-def _rcs_seq(mesh_builder):
+def _rcs_seq(mesh_builder, carrier_hz=FC):
     res = mesh_builder()
     verts, faces, normals = res[0], res[1], res[2]
     subdiv = 8 if mesh_builder.__name__ == "sphere" else 32
@@ -73,7 +73,7 @@ def _rcs_seq(mesh_builder):
         else:
             v, f, n, _ = mesh_builder(yaw_deg=yaw)
         seq.append(_db(po_backscatter_sigma(
-            v, f, KC, khat=KHAT, normals=n, e0=E0, subdiv=subdiv)))
+            v, f, 2*np.pi*carrier_hz/299792458.0, khat=KHAT, normals=n, e0=E0, subdiv=subdiv)))
     return np.array(seq)
 
 
@@ -82,11 +82,11 @@ def sphere():
     return v, f, radial_normals(v)
 
 
-def build_clean_sequences():
+def build_clean_sequences(carrier_hz=FC):
     """三类目标的干净 RCS 序列（dBsm，36 点）。"""
-    quad = _rcs_seq(quadrotor_mesh)
-    wing = _rcs_seq(fixed_wing_mesh)
-    sph = _rcs_seq(sphere)
+    quad = _rcs_seq(quadrotor_mesh, carrier_hz)
+    wing = _rcs_seq(fixed_wing_mesh, carrier_hz)
+    sph = _rcs_seq(sphere, carrier_hz)
     return np.vstack([quad, wing, sph])
 
 
@@ -106,7 +106,7 @@ def _fluctuation(rng, kind, n):
 
 
 def gen_dataset(clean, fp_ghz, n_per_class, seed=0, fluct="fixed",
-                noise_floor_dbsm=None):
+                noise_floor_dbsm=None, carrier_hz=FC):
     """等离子体衰减 + 接收机噪声 + 目标 RCS 起伏（线性功率域）。
 
     噪声地板固定为 noise_floor_dbsm（默认 NOISE_FLOOR_DBSM，接收机噪声
@@ -119,7 +119,7 @@ def gen_dataset(clean, fp_ghz, n_per_class, seed=0, fluct="fixed",
     if noise_floor_dbsm is None:
         noise_floor_dbsm = NOISE_FLOOR_DBSM
     rng = np.random.default_rng(seed)
-    factor = plasma_roundtrip_factor(FC, fp_ghz * 1e9, NU, THICK)
+    factor = plasma_roundtrip_factor(carrier_hz, fp_ghz * 1e9, NU, THICK)
     shift = 10.0 * np.log10(factor + 1e-30)
     clean_lin = 10.0 ** (clean / 10.0)          # (3,36) m²
     noise_lin = 10.0 ** (noise_floor_dbsm / 10.0)
@@ -309,9 +309,7 @@ def main():
         print("fp=%5.1f GHz  衰减 %.1f dB -> 识别率 %.1f±%.1f%%"
               % (fp, -shift, 100 * accs[-1], 100 * acc_stds[-1]))
 
-    ci95 = [[float(m - 1.96 * s / np.sqrt(N_RUNS)),
-             float(m + 1.96 * s / np.sqrt(N_RUNS))]
-            for m, s in zip(accs, acc_stds)]
+    ci95 = [mean_ci95(m, s, N_RUNS) for m, s in zip(accs, acc_stds)]
     out = dict(fc_hz=FC, nu_hz=NU, thickness_m=THICK,
                n_per_class=N_PER_CLASS, yaw_deg=list(map(int, YAW)),
                clean_sequences_db={n: clean[i].tolist()
@@ -322,7 +320,7 @@ def main():
                accuracy_mean=[float(a) for a in accs],
                accuracy_std=acc_stds,
                accuracy_ci95=ci95,
-               ci_method="normal_approx (1.96·std/sqrt(n)，n=6)",
+               ci_method="Student-t; sample SD ddof=1; normality assumed",
                n_runs=N_RUNS,
                confusion_fp0=cm0.tolist() if cm0 is not None else None,
                noise_floor_dbsm=NOISE_FLOOR_DBSM,

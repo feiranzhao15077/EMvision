@@ -32,21 +32,32 @@
     -4.257286271717334
   ],
   "acc_hrrp_peak_count": [
-    0.5333333333333333,
-    0.49444444444444446,
-    0.525,
-    0.6555555555555556,
-    0.5916666666666667,
-    0.13333333333333333
+    0.48333333333333334,
+    0.4777777777777778,
+    0.49722222222222223,
+    0.6166666666666667,
+    0.5305555555555556,
+    0.15833333333333333
   ],
   "acc_md_mlp": [
-    0.9305555555555556,
-    1.0,
     0.9722222222222222,
-    0.9444444444444444,
+    1.0,
     0.9861111111111112,
+    0.9305555555555556,
+    0.9444444444444444,
     1.0
   ],
-  "main_lobe_note": "main_lobe_loss_db 为目标距离 10 m±0.5 m 窗口内最强峰相对静态主瓣的变化；f_mod≥1 kHz 时为负，表示时变鞘套在目标邻域产生强于静态主瓣的假目标（再聚焦），属真实物理而非指标错误",
-  "note": "fig33(c) 为方向性对比（HRRP 峰值计数 SNR=30 dB，微多普勒 MLP SNR=10 dB，任务不同）；匹配对比见 fig35"
+  "main_lobe_note": "main_lobe_loss_db 为目标距离 10 m±0.5 m 窗口内最强峰相对静态主瓣的变化；f_mod≥1 kHz 时为负，表示时变鞘套在目标邻域产生强于静态主瓣的模型假目标（邻域峰值增强），尚未实测验证",
+  "note": "fig33(c) 为方向性对比（HRRP 峰值计数 SNR=30 dB，微多普勒 MLP SNR=10 dB，任务不同）；匹配对比见 fig35",
+  "revision_protocol": {
+    "protocol_version": "2026-08-28-fixed-receiver-v1",
+    "noise_reference_power": 0.001,
+    "hrrp_reference_amplitude": 0.5,
+    "split": "stratified_random_80_20_unless_explicit",
+    "training": "separate_model_per_condition",
+    "sd_ddof": 1,
+    "ci_method": "Student-t, run-level, normality assumed",
+    "uncertainty_scope": "simulation seeds only; not physical model uncertainty"
+  },
+  "revision_record": "docs/validation/revision_20260828/demo_hr_timevarying.json"
 }

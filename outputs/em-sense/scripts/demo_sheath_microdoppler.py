@@ -98,10 +98,10 @@ def fig26_composite():
 
 
 def _gen_sheath_set(n_per_class, fp_ghz, nu_ghz, seed=0, signal_gain=1.0):
-    """单旋翼回波 × 鞘套 + 固定功率噪声（真实场景：噪声在接收端）。
+    """单旋翼回波 × 鞘套 + 固定功率噪声（假设接收噪声）。
 
     噪声功率按固定参考功率 1e-3 的标称 SNR=10 dB 固定；鞘套衰减会直接降低
-    有效信噪比，模拟"透过鞘套识别"的真实退化。
+    有效信噪比，描述假设层后的合成识别退化。
     """
     rng = np.random.default_rng(seed)
     t = np.arange(0.0, T_DUR, 1.0 / FS)

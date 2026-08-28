@@ -4,13 +4,24 @@
   "seed": 0,
   "clean": {
     "md": 0.5416666666666666,
-    "hrrp": 0.4027777777777778,
-    "fus": 0.7847222222222222
+    "hrrp": 0.22916666666666666,
+    "fus": 0.6736111111111112
   },
   "sheath": {
     "md": 0.5416666666666666,
-    "hrrp": 0.25,
-    "fus": 0.4236111111111111
+    "hrrp": 0.2847222222222222,
+    "fus": 0.4930555555555556
   },
-  "note": "单次运行，MC 口径见 recognition_stats.json"
+  "note": "单次运行，MC 口径见 recognition_stats.json",
+  "revision_protocol": {
+    "protocol_version": "2026-08-28-fixed-receiver-v1",
+    "noise_reference_power": 0.001,
+    "hrrp_reference_amplitude": 0.5,
+    "split": "stratified_random_80_20_unless_explicit",
+    "training": "separate_model_per_condition",
+    "sd_ddof": 1,
+    "ci_method": "Student-t, run-level, normality assumed",
+    "uncertainty_scope": "simulation seeds only; not physical model uncertainty"
+  },
+  "revision_record": "docs/validation/revision_20260828/demo_fusion.json"
 }

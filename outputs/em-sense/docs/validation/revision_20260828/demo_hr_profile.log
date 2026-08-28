@@ -1,0 +1,11 @@
+干净: 主峰 -7.1 dB, PSLR -40.5 dB, -3dB 宽 225 mm
+穿鞘(fp=9.5): 主峰 -24.1 dB, PSLR -39.2 dB, -3dB 宽 150 mm
+结论：静态鞘套以衰减+展宽为主，假峰轻微恶化（PSLR -40.5→-39.2 dB）；显著假目标需时变鞘套（赵东生场景，见方向 C/fig28-29）
+已保存 figures/fig30_hrrp_false_target.png
+fp= 0.0 GHz -> 峰值计数基线 97.0%, 原始HRRP-MLP 84.2%
+fp= 8.0 GHz -> 峰值计数基线 88.0%, 原始HRRP-MLP 65.8%
+fp= 9.5 GHz -> 峰值计数基线 45.3%, 原始HRRP-MLP 33.3%
+fp=12.0 GHz -> 峰值计数基线 19.3%, 原始HRRP-MLP 39.2%
+fp=14.0 GHz -> 峰值计数基线 19.0%, 原始HRRP-MLP 31.7%
+已保存 figures/fig31_hrrp_recognition.png
+REVISION COMPLETE demo_hr_profile seconds 4.3

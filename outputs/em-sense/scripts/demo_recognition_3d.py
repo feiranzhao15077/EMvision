@@ -24,7 +24,7 @@ sys.path.insert(0, ROOT)
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from src.experiment_protocol import receiver_sigma, HRRP_REFERENCE_AMPLITUDE, sample_sd, mean_ci95
+from src.experiment_protocol import PROTOCOL_VERSION, receiver_sigma, HRRP_REFERENCE_AMPLITUDE, sample_sd, mean_ci95
 from src.micro_doppler import rotor_echo
 from src.recognition import MLP, accuracy
 from src.recognition_data import FS, extract_features, standardize, \
@@ -88,7 +88,11 @@ def _acc_at(fp_ghz, nu_ghz, snr_db):
 def main():
     npz_path = os.path.join(DATADIR, "recognition_surface.npz")
     t0 = time.perf_counter()
+    cache_valid = False
     if os.path.exists(npz_path):
+        with np.load(npz_path) as existing:
+            cache_valid = "protocol_version" in existing and str(existing["protocol_version"]) == PROTOCOL_VERSION
+    if cache_valid:
         d = np.load(npz_path)
         FP_GRID_l, NU_GRID_l = d["fp"], d["nu"]
         acc, atten = d["acc"], d["atten"]
@@ -105,7 +109,7 @@ def main():
                     print("fp=%4.1f ν=%3.1f SNR=%2.0f -> %.1f%% (%.0f s)"
                           % (fp, nu, snr, 100 * acc[i, j, k],
                              time.perf_counter() - t0))
-        np.savez(npz_path, fp=FP_GRID, nu=NU_GRID,
+        np.savez(npz_path, protocol_version=PROTOCOL_VERSION, fp=FP_GRID, nu=NU_GRID,
                  snr=np.array(SNR_GRID), acc=acc, atten=atten)
 
     fig = plt.figure(figsize=(15.5, 5.0))

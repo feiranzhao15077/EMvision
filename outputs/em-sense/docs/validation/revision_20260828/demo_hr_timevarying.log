@@ -1,0 +1,10 @@
+静态: PSLR -39.2 dB; f_mod=5 kHz: PSLR -0.9 dB（假目标恶化 38.3 dB）
+f_mod=    0 Hz -> HRRP 48.3%, 微多普勒 97.2%
+f_mod=   20 Hz -> HRRP 47.8%, 微多普勒 100.0%
+f_mod=  100 Hz -> HRRP 49.7%, 微多普勒 98.6%
+f_mod=  500 Hz -> HRRP 61.7%, 微多普勒 93.1%
+f_mod= 1000 Hz -> HRRP 53.1%, 微多普勒 94.4%
+f_mod= 5000 Hz -> HRRP 15.8%, 微多普勒 100.0%
+已保存 figures/fig33_hrrp_timevarying.png
+已缓存 data/hr_timevarying_results.json
+REVISION COMPLETE demo_hr_timevarying seconds 10.3

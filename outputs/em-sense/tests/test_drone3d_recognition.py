@@ -78,6 +78,26 @@ def test_gen_dataset_fluct_shapes():
         assert np.all(np.isfinite(X))
 
 
+
+def test_cst_rejects_observation_scan_as_monostatic():
+    from cst_3d_recognition import validate_monostatic_provenance
+    for data in ({"phi_deg":list(range(0,360,10))},
+                 {"observation_kind":"monostatic_target_yaw","observations":[{"incident_k":[1,0,0],"receive_direction":[1,0,0]}]}):
+        try:
+            validate_monostatic_provenance(data)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("unverified observation data accepted as monostatic")
+
+def test_carrier_is_used_for_plasma_factor():
+    clean=np.full((3,36),-20.)
+    _,_,a=gen_dataset(clean,9.5,2,seed=0,carrier_hz=10e9)
+    _,_,b=gen_dataset(clean,9.5,2,seed=0,carrier_hz=12e9)
+    assert a != b
+
 if __name__ == "__main__":
-    test_pipeline_recognizes_clean_sequences()
+    for name, test in list(globals().items()):
+        if name.startswith("test_") and callable(test):
+            test()
     print("drone3d recognition tests passed")

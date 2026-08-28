@@ -1,0 +1,8 @@
+SNR= 5 dB -> Softmax 89.3%, MLP 92.7%
+SNR=10 dB -> Softmax 91.3%, MLP 91.3%
+SNR=15 dB -> Softmax 92.0%, MLP 92.7%
+SNR=20 dB -> Softmax 92.7%, MLP 93.3%
+SNR=25 dB -> Softmax 91.3%, MLP 96.7%
+SNR=30 dB -> Softmax 93.3%, MLP 98.0%
+已保存 figures/fig25_recognition_snr.png
+REVISION COMPLETE demo_recognition_robustness seconds 12.3

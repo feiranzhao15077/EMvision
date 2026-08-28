@@ -133,7 +133,7 @@ def fig33():
                 color="#1f77b4", label="微多普勒（包络特征）")
     ax.set_xlabel("波动频率 f_mod (Hz，对数)")
     ax.set_ylabel("识别率 (%)")
-    ax.set_ylim(30, 105)
+    ax.set_ylim(0, 105)
     ax.set_title("(c) 两类特征识别率（任务/SNR 不同，方向性对比）")
     ax.legend(fontsize=8)
     ax.grid(alpha=0.3, which="both")
@@ -157,7 +157,7 @@ def fig33():
             main_lobe_note="main_lobe_loss_db 为目标距离 10 m±0.5 m 窗口"
                            "内最强峰相对静态主瓣的变化；f_mod≥1 kHz 时为"
                            "负，表示时变鞘套在目标邻域产生强于静态主瓣的"
-                           "假目标（再聚焦），属真实物理而非指标错误",
+                           "模型假目标（邻域峰值增强），尚未实测验证",
             note="fig33(c) 为方向性对比（HRRP 峰值计数 SNR=30 dB，"
                  "微多普勒 MLP SNR=10 dB，任务不同）；匹配对比见 fig35"),
             fh, ensure_ascii=False, indent=2)

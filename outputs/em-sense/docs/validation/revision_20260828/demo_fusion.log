@@ -1,0 +1,6 @@
+clean: 微多普勒 54.2% | HRRP 22.9% | 融合 67.4%
+sheath: 微多普勒 54.2% | HRRP 28.5% | 融合 49.3%
+本表为单次描述；不预设融合一定优于或劣于单通道。MC与配对差见recognition_stats.json。
+已缓存 data/fusion_results.json
+已保存 figures/fig35_fusion_comparison.png
+REVISION COMPLETE demo_fusion seconds 5.6

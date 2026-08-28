@@ -1,0 +1,18 @@
+== 生成数据集（每类 250 样本，共 750）==
+  生成耗时 2 s
+== 训练 SoftmaxRegression ==
+  测试准确率 90.00%
+== 训练 MLP（隐藏层 32）==
+  测试准确率 94.00%
+MLP 混淆矩阵（行=真实，列=预测）:
+[[46  0  4]
+ [ 0 50  0]
+ [ 4  1 45]]
+已保存 figures/fig22_recognition_confusion.png
+已保存 figures/fig23_recognition_features.png
+已保存 figures/fig24_recognition_learning.png
+== 结果汇总 ==
+Softmax 测试准确率: 90.00%
+MLP 测试准确率:     94.00%
+总耗时 3 s
+REVISION COMPLETE demo_recognition seconds 4.3

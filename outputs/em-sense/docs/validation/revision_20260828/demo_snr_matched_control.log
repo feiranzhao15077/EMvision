@@ -1,0 +1,9 @@
+fp= 0.0 GHz, 衰减   0.0 dB, 有效SNR  10.0 dB -> 鞘套 98.4±0.9%, 匹配 98.6±1.0%
+fp= 4.0 GHz, 衰减   1.4 dB, 有效SNR   8.6 dB -> 鞘套 98.7±0.4%, 匹配 98.4±0.7%
+fp= 8.0 GHz, 衰减   9.0 dB, 有效SNR   1.0 dB -> 鞘套 97.9±1.1%, 匹配 98.0±1.2%
+fp= 9.5 GHz, 衰减  18.2 dB, 有效SNR  -8.2 dB -> 鞘套 96.8±0.7%, 匹配 96.9±1.5%
+fp=12.0 GHz, 衰减  41.5 dB, 有效SNR -31.5 dB -> 鞘套 36.8±2.9%, 匹配 36.7±3.4%
+fp=14.0 GHz, 衰减  61.0 dB, 有效SNR -51.0 dB -> 鞘套 31.7±1.1%, 匹配 29.7±3.1%
+匹配对照平均绝对差 0.014±0.005
+已保存 figures/fig40_snr_matched_control.png
+REVISION COMPLETE demo_snr_matched_control seconds 143.1

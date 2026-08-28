@@ -1,20 +1,10 @@
 # -*- coding: utf-8 -*-
-"""SNR 匹配对照实验（审稿修复 R1-M2 / S-G2）。
+"""恒定标量信道的 SNR 匹配数值一致性检查。
 
-验证方向 A 的机制归因"识别退化主因是有效信噪比挤压，而非特征失真"。
-两组对照：
-  (a) 鞘套条件：干净回波 × T² + 固定噪声（标称 SNR=10 dB，噪声功率不变，
-      有效 SNR = 10 - 往返衰减）；
-  (b) 匹配条件：干净回波（无鞘套）+ 噪声功率调到与 (a) 相同的有效 SNR。
-若两条识别率曲线随 fp 重合，则"恒定标量模型内结果与有效信噪比一致，不检验一般色散是否额外
-破坏特征"的归因成立；若不重合，则需把结论降级为相关性。
-
-2026-08-15（第五轮审稿 R2-M1）：由单次 seed=0 升级为 MC（n=6 次、
-mean±SD，与 fig36 同协议），逐 fp 报告配对差与 CI，结论按"配对差是否
-落在 ±1 SD 内"判定；设置 EMV_SKIP_PLOT=1 可跳过绘图（无 matplotlib
-环境下先算数据缓存）。
-
-产出：fig40_snr_matched_control.png + data/snr_matched_control.json
+两组分别为 y=a*s+n 与 y=s+n/|a|（圆对称复高斯噪声）。
+这里没有跨微多普勒边带的频率选择性传递函数，因而不检验一般色散失真。
+SNR 数值相对于固定参考功率；不是每个随机目标的实际 SNR。
+每工况单独训练，报告六次配对差及 Student-t 区间；覆盖零不证明等价。
 """
 
 import json
@@ -123,7 +113,7 @@ def compute(n_runs=N_RUNS, n_per_class=250):
            "thickness_m": THICK, "n_per_class": n_per_class,
            "n_runs": n_runs, "seeds": list(range(n_runs)),
            "fp_ghz": list(FP_LEVELS), "atten_db": atten,
-           "effective_snr_db": snr_eff}
+           "effective_snr_db": snr_eff, "snr_definition": "reference-based nominal SNR minus attenuation; not per-sample actual SNR"}
     diff_means, diff_stds, ci95s = [], [], []
     abs_diffs_per_run = []
     for i, fp in enumerate(FP_LEVELS):

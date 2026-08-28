@@ -39,18 +39,20 @@ def test_fp_per_freq_constant_equals_static():
     assert np.max(np.abs(p_static - p_dyn)) < 1e-12
 
 
-def test_hrrp_recognition_drops_with_fmod():
-    """快波动下 HRRP 峰值计数识别率应低于慢波动/静态。"""
-    _, y0, c0 = _gen_hrrp_fmod_set(150, 0.0, seed=0)
-    _, y5, c5 = _gen_hrrp_fmod_set(150, 5000.0, seed=1)
-    a0 = float(np.mean(c0 == (y0 + 2)))
-    a5 = float(np.mean(c5 == (y5 + 2)))
-    assert a0 > 0.45, a0
-    assert a0 - a5 > 0.15, (a0, a5)
-
+def test_hrrp_fmod_dataset_pairing_and_reproducibility():
+    """Keep latent labels paired across conditions; do not hardcode accuracy."""
+    a = _gen_hrrp_fmod_set(10, 0.0, seed=0)
+    repeat = _gen_hrrp_fmod_set(10, 0.0, seed=0)
+    fast = _gen_hrrp_fmod_set(10, 5000.0, seed=0)
+    assert all(np.array_equal(x, y) for x, y in zip(a, repeat))
+    assert np.array_equal(a[1], fast[1])
+    assert np.array_equal(np.bincount(a[1]), [10, 10, 10])
+    assert not np.array_equal(a[2], fast[2])  # first return is a compatibility placeholder; counts are observed
+    assert np.all(np.isfinite(fast[0]))
+    assert np.all(fast[2] >= 0)
 
 if __name__ == "__main__":
     test_timevarying_ghost_degradation()
     test_fp_per_freq_constant_equals_static()
-    test_hrrp_recognition_drops_with_fmod()
+    test_hrrp_fmod_dataset_pairing_and_reproducibility()
     print("hr timevarying tests passed")

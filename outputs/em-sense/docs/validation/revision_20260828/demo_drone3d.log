@@ -1,0 +1,18 @@
+网格：272 顶点 / 492 面片
+  body       12 面片
+  arm0       12 面片
+  arm1       12 面片
+  arm2       12 面片
+  arm3       12 面片
+  motor0     12 面片
+  rotor0     96 面片
+  motor1     12 面片
+  rotor1     96 面片
+  motor2     12 面片
+  rotor2     96 面片
+  motor3     12 面片
+  rotor3     96 面片
+RCS vs 偏航：-30.4 ~ -4.6 dBsm
+RCS vs 俯仰：-14.4 ~ -4.6 dBsm
+已保存 figures/fig42/fig43 + data/drone3d_rcs.json
+REVISION COMPLETE demo_drone3d seconds 1.4
