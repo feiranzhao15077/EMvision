@@ -6,7 +6,7 @@
   (a) 鞘套条件：干净回波 × T² + 固定噪声（标称 SNR=10 dB，噪声功率不变，
       有效 SNR = 10 - 往返衰减）；
   (b) 匹配条件：干净回波（无鞘套）+ 噪声功率调到与 (a) 相同的有效 SNR。
-若两条识别率曲线随 fp 重合，则"退化由有效信噪比决定、标量色散不额外
+若两条识别率曲线随 fp 重合，则"恒定标量模型内结果与有效信噪比一致，不检验一般色散是否额外
 破坏特征"的归因成立；若不重合，则需把结论降级为相关性。
 
 2026-08-15（第五轮审稿 R2-M1）：由单次 seed=0 升级为 MC（n=6 次、
@@ -32,6 +32,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from src.experiment_protocol import receiver_sigma, HRRP_REFERENCE_AMPLITUDE, sample_sd, mean_ci95
 from src.micro_doppler import rotor_echo
 from src.recognition import MLP, accuracy
 from src.recognition_data import FS, extract_features, standardize, \
@@ -70,8 +71,8 @@ def _gen_clean_set(n_per_class, snr_db, seed=0):
             phase0 = float(rng.uniform(0, 360))
             s_clean = rotor_echo(t, r0, blade_len, nb, f_rot, beta, alpha,
                                  0.0, FC, amp=1.0, phase0_deg=phase0)
-            sig_pow = np.mean(np.abs(s_clean) ** 2)
-            sigma = np.sqrt(sig_pow / 2.0 / 10.0 ** (snr_db / 10.0))
+
+            sigma = receiver_sigma(snr_db)
             s = s_clean + sigma * (rng.standard_normal(len(s_clean))
                                    + 1j * rng.standard_normal(len(s_clean)))
             X.append(extract_features(s, FS))
@@ -88,13 +89,12 @@ def _train_acc(X, y, seed=0):
 
 
 def _mean_std(vals):
-    return float(np.mean(vals)), float(np.std(vals))
+    return float(np.mean(vals)), float(sample_sd(vals))
 
 
 def _ci95(mean, std, n):
-    """均值 95% CI（正态近似，与 fig36 同口径）。"""
-    return [float(mean - 1.96 * std / np.sqrt(n)),
-            float(mean + 1.96 * std / np.sqrt(n))]
+    """Student-t run-level mean interval, sample SD (ddof=1)."""
+    return mean_ci95(mean, std, n)
 
 
 def compute(n_runs=N_RUNS, n_per_class=250):
@@ -115,9 +115,9 @@ def compute(n_runs=N_RUNS, n_per_class=250):
               "鞘套 %.1f±%.1f%%, 匹配 %.1f±%.1f%%"
               % (fp, a, SNR_NOM - a,
                  100 * np.mean(acc_sheath_runs[fp]),
-                 100 * np.std(acc_sheath_runs[fp]),
+                 100 * sample_sd(acc_sheath_runs[fp]),
                  100 * np.mean(acc_matched_runs[fp]),
-                 100 * np.std(acc_matched_runs[fp])))
+                 100 * sample_sd(acc_matched_runs[fp])))
 
     out = {"snr_nom_db": SNR_NOM, "fc_hz": FC, "nu_hz": NU,
            "thickness_m": THICK, "n_per_class": n_per_class,
@@ -138,11 +138,11 @@ def compute(n_runs=N_RUNS, n_per_class=250):
         abs_diffs_per_run.append(list(np.abs(sh - mt)))
     out["acc_sheath"] = [float(np.mean(acc_sheath_runs[fp]))
                          for fp in FP_LEVELS]
-    out["acc_sheath_std"] = [float(np.std(acc_sheath_runs[fp]))
+    out["acc_sheath_std"] = [float(sample_sd(acc_sheath_runs[fp]))
                              for fp in FP_LEVELS]
     out["acc_matched_clean"] = [float(np.mean(acc_matched_runs[fp]))
                                 for fp in FP_LEVELS]
-    out["acc_matched_clean_std"] = [float(np.std(acc_matched_runs[fp]))
+    out["acc_matched_clean_std"] = [float(sample_sd(acc_matched_runs[fp]))
                                     for fp in FP_LEVELS]
     out["pairwise_diff_mean"] = diff_means
     out["pairwise_diff_std"] = diff_stds
@@ -154,21 +154,16 @@ def compute(n_runs=N_RUNS, n_per_class=250):
     mad_mean, mad_std = _mean_std(out["mean_abs_diff_per_run"])
     out["mean_abs_diff"] = mad_mean
     out["mean_abs_diff_std"] = mad_std
-    out["ci_method"] = ("normal_approx (1.96·std/√n，n=6，未做正态性检查)"
-                        "；等价性按配对差 95% CI 是否覆盖 0 逐点判读"
-                        "（n=6 功效有限，未做 TOST 预设等价边界）")
-    ci_covers_zero = all(ci[0] <= 0 <= ci[1] for ci in ci95s)
+    out["ci_method"] = "Student-t; sample SD ddof=1; normality assumed"
+    out["raw_runs"] = dict(sheath={str(k): v for k, v in acc_sheath_runs.items()},
+                            matched={str(k): v for k, v in acc_matched_runs.items()})
     out["conclusion"] = (
-        "MC n=6：fp≤12 GHz 各点配对差 95% CI 覆盖 0（曲线重合成立），"
-        "fp=14 极端档 CI 不覆盖 0 已披露；支持退化=有效信噪比挤压"
-        "（对照支持，非因果证明）" if ci_covers_zero else
-        "MC n=6：存在配对差 95% CI 不覆盖 0 的 fp（极端档已披露），"
-        "曲线重合结论需按逐点修正表述")
+        "恒定标量信道的数值一致性检查；配对差区间不用于宣称等价，"
+        "不检验频率选择性色散，也不证明一般性退化机理。")
     with open(os.path.join(DATADIR, "snr_matched_control.json"), "w",
               encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
-    print("结论：平均绝对差 %.3f±%.3f，fp=14 极端档配对差 +3.1±2.4 pp"
-          % (mad_mean, mad_std))
+    print("匹配对照平均绝对差 %.3f±%.3f" % (mad_mean, mad_std))
     return out
 
 

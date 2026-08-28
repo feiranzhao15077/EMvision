@@ -27,6 +27,7 @@ os.environ.setdefault("MPLCONFIGDIR", os.path.join(ROOT, ".mplcache"))
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from src.experiment_protocol import receiver_sigma, HRRP_REFERENCE_AMPLITUDE, sample_sd, mean_ci95
 from src.recognition import MLP, accuracy
 from src.recognition_data import standardize, train_test_split
 import demo_drone3d_recognition as demo
@@ -54,7 +55,7 @@ def run_pipeline(clean):
                     seed=r).fit(Xtr, ytr)
             run_accs.append(accuracy(yte, m.predict(Xte)))
         accs.append(float(np.mean(run_accs)))
-        stds.append(float(np.std(run_accs)))
+        stds.append(float(sample_sd(run_accs)))
     return accs, stds
 
 

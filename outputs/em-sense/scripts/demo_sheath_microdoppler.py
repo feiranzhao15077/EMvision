@@ -19,6 +19,7 @@ sys.path.insert(0, ROOT)
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from src.experiment_protocol import receiver_sigma, HRRP_REFERENCE_AMPLITUDE, sample_sd, mean_ci95
 from src.micro_doppler import max_micro_doppler, spectrogram_db
 from src.recognition import MLP, accuracy
 from src.recognition_data import (
@@ -96,10 +97,10 @@ def fig26_composite():
     print("已保存 figures/fig26_sheath_microdoppler.png")
 
 
-def _gen_sheath_set(n_per_class, fp_ghz, nu_ghz, seed=0):
+def _gen_sheath_set(n_per_class, fp_ghz, nu_ghz, seed=0, signal_gain=1.0):
     """单旋翼回波 × 鞘套 + 固定功率噪声（真实场景：噪声在接收端）。
 
-    噪声功率按"无鞘套回波"的 SNR=10 dB 固定；鞘套衰减会直接降低
+    噪声功率按固定参考功率 1e-3 的标称 SNR=10 dB 固定；鞘套衰减会直接降低
     有效信噪比，模拟"透过鞘套识别"的真实退化。
     """
     rng = np.random.default_rng(seed)
@@ -116,11 +117,10 @@ def _gen_sheath_set(n_per_class, fp_ghz, nu_ghz, seed=0):
             phase0 = float(rng.uniform(0, 360))
             s_clean = _re(t, r0, blade_len, nb, f_rot, beta, alpha, 0.0,
                           fc, amp=1.0, phase0_deg=phase0)
-            s = apply_sheath(s_clean, fc, fp_ghz * 1e9, nu_ghz * 1e9, THICK)
-            # 固定噪声功率：按无鞘套回波的 SNR=10 dB 计算
-            sig_pow = np.mean(np.abs(s_clean) ** 2)
-            noise_pow = sig_pow / (10.0 ** (10.0 / 10.0))
-            sigma = np.sqrt(noise_pow / 2.0)
+            s = signal_gain * apply_sheath(s_clean, fc, fp_ghz * 1e9, nu_ghz * 1e9, THICK)
+            # 固定噪声功率：相对固定参考功率 1e-3，标称 SNR=10 dB
+
+            sigma = receiver_sigma(10.0)
             s = s + sigma * (rng.standard_normal(len(s))
                              + 1j * rng.standard_normal(len(s)))
             X.append(extract_features(s, FS))
@@ -150,7 +150,7 @@ def fig27_recognition_vs_sheath():
             color="#d62728", label="叶片数识别率")
     ax.set_xlabel("等离子体频率 fp (GHz)")
     ax.set_ylabel("识别率 (%)")
-    ax.set_ylim(50, 100)
+    ax.set_ylim(0, 105)
     ax.grid(alpha=0.3)
     ax2 = ax.twinx()
     ax2.plot(fp_levels, attens, "s--", lw=1.2, color="#1f77b4",

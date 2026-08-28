@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from src.experiment_protocol import receiver_sigma, HRRP_REFERENCE_AMPLITUDE, sample_sd, mean_ci95
 from src.hr_profile import count_peaks, profile_metrics, range_profile
 from src.recognition import MLP, accuracy
 from src.recognition_data import standardize, train_test_split
@@ -188,7 +189,7 @@ def _gen_hrrp_fmod_set(n_per_class, f_mod, seed=0, snr_db=30.0):
                 _, p0 = range_profile(scatterers, FC, BW, n_freq=N_FREQ,
                                       fp=None)
             peak0 = np.abs(p0).max()
-            sigma = peak0 * 10.0 ** (-snr_db / 20.0) / np.sqrt(2.0)
+            sigma = HRRP_REFERENCE_AMPLITUDE * 10.0 ** (-snr_db / 20.0) / np.sqrt(2.0)
             prof = prof + sigma * (rng.standard_normal(len(prof))
                                    + 1j * rng.standard_normal(len(prof)))
             y.append(n_scat - 2)

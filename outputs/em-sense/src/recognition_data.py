@@ -14,6 +14,7 @@
 import numpy as np
 
 from .micro_doppler import rotor_echo
+from .experiment_protocol import REFERENCE_POWER
 
 FS = 200_000
 
@@ -21,8 +22,8 @@ FS = 200_000
 def _pos_spectrum(x, fs):
     """复数基带信号的正频频谱（幅度）与对应频率。"""
     n = len(x)
-    X = np.fft.fft(x)[:n // 2 + 1]
-    freqs = np.fft.fftfreq(n, 1.0 / fs)[:n // 2 + 1]
+    X = np.fft.fft(x)[:(n + 1) // 2]
+    freqs = np.fft.fftfreq(n, 1.0 / fs)[:(n + 1) // 2]
     return X, freqs
 
 
@@ -68,16 +69,17 @@ def extract_features(s, fs=FS):
     ])
 
 
-def add_noise(s, snr_db, rng=None):
-    """叠加高斯白噪声（复信号），使回波 SNR = snr_db dB。
+def add_noise(s, snr_db, rng=None, reference_power=REFERENCE_POWER):
+    """叠加高斯白噪声（复信号），相对固定参考功率的标称 SNR = snr_db dB。
 
     rng 传入 numpy Generator 时使用该生成器（推荐），None 时创建默认生成器，
     避免依赖未设种子的全局 np.random 状态。
     """
     if rng is None:
         rng = np.random.default_rng()
-    sig_pow = np.mean(np.abs(s) ** 2)
-    noise_pow = sig_pow / (10.0 ** (snr_db / 10.0))
+    if not np.isfinite(reference_power) or reference_power <= 0:
+        raise ValueError("reference_power must be positive and finite")
+    noise_pow = reference_power / (10.0 ** (snr_db / 10.0))
     sigma = np.sqrt(noise_pow / 2.0)
     return s + sigma * (rng.standard_normal(len(s))
                         + 1j * rng.standard_normal(len(s)))
@@ -120,11 +122,19 @@ def generate_dataset(n_per_class, n_blades_list=(2, 3, 4), seed=0,
 def train_test_split(X, y, test_frac=0.2, seed=0):
     """分层随机划分训练/测试集。"""
     rng = np.random.default_rng(seed)
-    n = len(y)
-    idx = rng.permutation(n)
-    n_test = int(round(n * test_frac))
-    test_idx = idx[:n_test]
-    train_idx = idx[n_test:]
+    X, y = np.asarray(X), np.asarray(y)
+    if len(X) != len(y) or not 0 < test_frac < 1:
+        raise ValueError("incompatible data or invalid test fraction")
+    train_idx, test_idx = [], []
+    for label in np.unique(y):
+        idx = rng.permutation(np.flatnonzero(y == label))
+        if len(idx) < 2:
+            raise ValueError("each class requires at least two samples")
+        n_test = min(len(idx)-1, max(1, int(round(len(idx)*test_frac))))
+        test_idx.extend(idx[:n_test])
+        train_idx.extend(idx[n_test:])
+    train_idx = rng.permutation(train_idx)
+    test_idx = rng.permutation(test_idx)
     return X[train_idx], y[train_idx], X[test_idx], y[test_idx]
 
 

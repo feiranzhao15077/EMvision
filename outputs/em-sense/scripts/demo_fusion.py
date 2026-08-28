@@ -24,6 +24,7 @@ sys.path.insert(0, ROOT)
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from src.experiment_protocol import receiver_sigma, HRRP_REFERENCE_AMPLITUDE, sample_sd, mean_ci95
 from src.hr_profile import hrrp_feature, range_profile
 from src.micro_doppler import rotor_echo
 from src.recognition import MLP, accuracy
@@ -69,8 +70,8 @@ def _gen_fusion_set(n_per_class, fp_ghz, seed=0):
                     s = apply_sheath(s_clean, FC, fp_ghz * 1e9, NU, THICK)
                 else:
                     s = s_clean
-                sig_pow = np.mean(np.abs(s_clean) ** 2)
-                sigma = np.sqrt(sig_pow / 2.0 / 10.0 ** (SNR / 10.0))
+
+                sigma = receiver_sigma(SNR)
                 s = s + sigma * (rng.standard_normal(len(s))
                                  + 1j * rng.standard_normal(len(s)))
                 X_md.append(extract_features(s, FS))
@@ -85,7 +86,7 @@ def _gen_fusion_set(n_per_class, fp_ghz, seed=0):
                                         nu=NU, thickness=THICK)
                 _, p0 = range_profile(list(zip(rs, amps)), FC, BW, fp=None)
                 peak0 = np.abs(p0).max()
-                sigma_h = peak0 * 10.0 ** (-SNR / 20.0) / np.sqrt(2.0)
+                sigma_h = HRRP_REFERENCE_AMPLITUDE * 10.0 ** (-SNR / 20.0) / np.sqrt(2.0)
                 prof = prof + sigma_h * (
                     rng.standard_normal(len(prof))
                     + 1j * rng.standard_normal(len(prof)))

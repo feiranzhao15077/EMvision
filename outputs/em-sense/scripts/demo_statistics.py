@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from src.experiment_protocol import receiver_sigma, HRRP_REFERENCE_AMPLITUDE, sample_sd, mean_ci95
 from src.recognition import MLP, SoftmaxRegression, accuracy
 from src.recognition_data import generate_dataset, standardize, \
     train_test_split
@@ -40,13 +41,12 @@ os.makedirs(FIGDIR, exist_ok=True)
 
 
 def _mean_std(vals):
-    return float(np.mean(vals)), float(np.std(vals))
+    return float(np.mean(vals)), float(sample_sd(vals))
 
 
 def _ci95(mean, std, n):
-    """均值 95% 置信区间（正态近似）：mean ± 1.96·std/√n。"""
-    return [float(mean - 1.96 * std / np.sqrt(n)),
-            float(mean + 1.96 * std / np.sqrt(n))]
+    """Student-t run-level mean interval, sample SD (ddof=1)."""
+    return mean_ci95(mean, std, n)
 
 
 def stats_blade_classification(n_runs=8, n=250):
@@ -147,7 +147,7 @@ def main():
             meta=dict(n_runs=dict(blade=n_blade, sheath=n_sheath,
                                   fusion=n_fusion),
                       n_per_class=dict(blade=250, sheath=250, fusion=120)),
-            ci_method="normal_approx (1.96·std/√n，n=6~8，未做正态性检查)",
+            ci_method="Student-t (sample SD ddof=1; normality assumed; simulation runs only)",
             ci95=ci,
             fusion_paired_diff=paired), fh, ensure_ascii=False, indent=2)
 

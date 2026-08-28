@@ -24,6 +24,7 @@ sys.path.insert(0, ROOT)
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from src.experiment_protocol import receiver_sigma, HRRP_REFERENCE_AMPLITUDE, sample_sd, mean_ci95
 from src.micro_doppler import rotor_echo
 from src.recognition import MLP, accuracy
 from src.recognition_data import FS, extract_features, standardize, \
@@ -66,8 +67,8 @@ def _gen_set(n_per_class, fp_ghz, nu_ghz, snr_db, seed=0):
                 s = apply_sheath(sc, FC, fp_ghz * 1e9, nu_ghz * 1e9, THICK)
             else:
                 s = sc
-            sig_pow = np.mean(np.abs(sc) ** 2)
-            sigma = np.sqrt(sig_pow / 2.0 / 10.0 ** (snr_db / 10.0))
+
+            sigma = receiver_sigma(snr_db)
             s = s + sigma * (rng.standard_normal(len(s))
                              + 1j * rng.standard_normal(len(s)))
             X.append(extract_features(s, FS))

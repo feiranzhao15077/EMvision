@@ -25,6 +25,7 @@ sys.path.insert(0, ROOT)
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from src.experiment_protocol import receiver_sigma, HRRP_REFERENCE_AMPLITUDE, sample_sd, mean_ci95
 from src.po3d import (
     plasma_roundtrip_factor, po_backscatter_sigma, radial_normals,
     uv_sphere_mesh,
@@ -164,7 +165,7 @@ def run_fluctuation_comparison(clean):
                         seed=r).fit(Xtr, ytr)
                 accs.append(accuracy(yte, m.predict(Xte)))
             means.append(float(np.mean(accs)))
-            stds.append(float(np.std(accs)))
+            stds.append(float(sample_sd(accs)))
         out["models"][kind] = dict(accuracy_mean=means,
                                    accuracy_std=stds)
         ax.errorbar(FP_LIST, [100 * m for m in means],
@@ -228,7 +229,7 @@ def run_floor_sensitivity(clean):
                         seed=r).fit(Xtr, ytr)
                 accs.append(accuracy(yte, m.predict(Xte)))
             means.append(float(np.mean(accs)))
-            stds.append(float(np.std(accs)))
+            stds.append(float(sample_sd(accs)))
         out["accuracy"][str(floor)] = dict(accuracy_mean=means,
                                            accuracy_std=stds)
         base_line = floor == NOISE_FLOOR_DBSM
@@ -303,7 +304,7 @@ def main():
             if fp == 0.0 and r == 0:
                 cm0 = confusion_matrix(yte, m.predict(Xte), 3)
         accs.append(float(np.mean(run_accs)))
-        acc_stds.append(float(np.std(run_accs)))
+        acc_stds.append(float(sample_sd(run_accs)))
         shifts.append(shift)
         print("fp=%5.1f GHz  衰减 %.1f dB -> 识别率 %.1f±%.1f%%"
               % (fp, -shift, 100 * accs[-1], 100 * acc_stds[-1]))

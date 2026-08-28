@@ -19,6 +19,7 @@ sys.path.insert(0, ROOT)
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from src.experiment_protocol import receiver_sigma, HRRP_REFERENCE_AMPLITUDE, sample_sd, mean_ci95
 from src.hr_profile import (
     count_peaks, hrrp_feature, profile_metrics, range_profile,
 )
@@ -116,7 +117,7 @@ def _gen_hrrp_set(n_per_class, fp_ghz, seed=0, snr_db=20.0):
                 peak0 = np.abs(p0).max()
             else:
                 peak0 = np.abs(prof).max()
-            sigma = peak0 * 10.0 ** (-snr_db / 20.0) / np.sqrt(2.0)
+            sigma = HRRP_REFERENCE_AMPLITUDE * 10.0 ** (-snr_db / 20.0) / np.sqrt(2.0)
             prof = prof + sigma * (rng.standard_normal(len(prof))
                                    + 1j * rng.standard_normal(len(prof)))
             X.append(hrrp_feature(prof, FC, BW, 9.2, 12.2, n_bins=64))
@@ -152,7 +153,7 @@ def fig31_hrrp_recognition():
     ax.text(FC / 1e9 + 0.15, 55, "f_c=10 GHz", color="r", fontsize=8)
     ax.set_xlabel("等离子体频率 fp (GHz)")
     ax.set_ylabel("识别率 (%)")
-    ax.set_ylim(40, 100)
+    ax.set_ylim(0, 105)
     ax.set_title("HRRP 散射中心数分类率 vs fp（SNR=30 dB）")
     ax.legend(fontsize=8)
     ax.grid(alpha=0.3)

@@ -23,6 +23,7 @@ sys.path.insert(0, ROOT)
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from src.experiment_protocol import receiver_sigma, HRRP_REFERENCE_AMPLITUDE, sample_sd, mean_ci95
 from src.micro_doppler import rotor_echo
 from src.recognition import MLP, accuracy
 from src.recognition_data import FS, extract_features, standardize, \
@@ -85,8 +86,8 @@ def _gen_set(n_per_class, fp_peak, model, seed=0):
             s_clean = rotor_echo(t, r0, blade_len, nb, f_rot, beta, alpha,
                                  0.0, FC, amp=1.0, phase0_deg=phase0)
             s = _factor(fp_peak, model) * s_clean
-            sig_pow = np.mean(np.abs(s_clean) ** 2)
-            sigma = np.sqrt(sig_pow / 2.0 / 10.0 ** (10.0 / 10.0))
+
+            sigma = receiver_sigma(10.0)
             s = s + sigma * (rng.standard_normal(len(s))
                              + 1j * rng.standard_normal(len(s)))
             X.append(extract_features(s, FS))
@@ -105,7 +106,7 @@ def _acc(fp_peak, model, n=250, n_runs=6):
         m = MLP(3, hidden=32, lr=0.08, epochs=200, batch=32,
                 seed=seed).fit(Xtr, ytr)
         vals.append(accuracy(yte, m.predict(Xte)))
-    return float(np.mean(vals)), float(np.std(vals))
+    return float(np.mean(vals)), float(sample_sd(vals))
 
 
 def main():

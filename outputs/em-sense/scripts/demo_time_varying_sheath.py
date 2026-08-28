@@ -25,6 +25,7 @@ sys.path.insert(0, ROOT)
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from src.experiment_protocol import receiver_sigma, HRRP_REFERENCE_AMPLITUDE, sample_sd, mean_ci95
 from src.micro_doppler import rotor_echo, spectrogram_db
 from src.recognition import MLP, accuracy
 from src.recognition_data import FS, extract_features, standardize, \
@@ -123,8 +124,8 @@ def _gen_fmod_set(n_per_class, f_mod, seed=0):
             else:
                 from src.sheath_microdoppler import apply_sheath
                 s = apply_sheath(s_clean, FC, FP0, NU, THICK)
-            sig_pow = np.mean(np.abs(s_clean) ** 2)
-            sigma = np.sqrt(sig_pow / 20.0)   # SNR=10 dB，固定噪声功率
+
+            sigma = receiver_sigma(10.0)   # SNR=10 dB，固定噪声功率
             s = s + sigma * (rng.standard_normal(len(s))
                              + 1j * rng.standard_normal(len(s)))
             X.append(extract_features(s, FS))
@@ -147,11 +148,11 @@ def fig29_recognition_vs_fmod():
             runs.append(accuracy(yte, m.predict(Xte)))
         arr = np.asarray(runs)
         acc_means.append(float(np.mean(arr)))
-        acc_stds.append(float(np.std(arr)))
+        acc_stds.append(float(sample_sd(arr)))
         acc_runs.append([float(v) for v in runs])
         print("f_mod=%5.0f Hz, tau_c=%7.2f ms -> MC n=%d 识别率 %.1f±%.1f%%"
               % (fm, coherence_time(fm) * 1e3 if fm > 0 else 0, N_RUNS,
-                 100 * float(np.mean(arr)), 100 * float(np.std(arr))))
+                 100 * float(np.mean(arr)), 100 * float(sample_sd(arr))))
 
     lo = int(np.argmin(acc_means))
     hi = int(np.argmax(acc_means))
@@ -165,7 +166,7 @@ def fig29_recognition_vs_fmod():
             color="#1f77b4", fontsize=8)
     ax.set_xlabel("波动频率 f_mod (Hz，对数)")
     ax.set_ylabel("识别率 (%)")
-    ax.set_ylim(40, 100)
+    ax.set_ylim(0, 105)
     ax.set_title("透过时变鞘套识别：识别率 vs 波动频率"
                  "（fp0=9.5 GHz，m=0.5，MC n=%d）" % N_RUNS)
     ax.text(0.6, 60,
