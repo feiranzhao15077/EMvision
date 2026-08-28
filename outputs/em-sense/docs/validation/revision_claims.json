@@ -1,0 +1,707 @@
+{
+  "claims": {
+    "blade_mlp": {
+      "source": "data/recognition_stats.json",
+      "mean_path": [
+        "blade",
+        "mlp",
+        0
+      ],
+      "sd_path": [
+        "blade",
+        "mlp",
+        1
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "94.5±2.7%",
+      "source_sha256": "aaaa5941f5b2262fee2b9bf17694cc65a9cca527106cfd1099cf8dbff9da8e26"
+    },
+    "blade_softmax": {
+      "source": "data/recognition_stats.json",
+      "mean_path": [
+        "blade",
+        "softmax",
+        0
+      ],
+      "sd_path": [
+        "blade",
+        "softmax",
+        1
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "85.2±1.8%",
+      "source_sha256": "aaaa5941f5b2262fee2b9bf17694cc65a9cca527106cfd1099cf8dbff9da8e26"
+    },
+    "sheath95": {
+      "source": "data/recognition_stats.json",
+      "mean_path": [
+        "sheath",
+        "9.5",
+        0
+      ],
+      "sd_path": [
+        "sheath",
+        "9.5",
+        1
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "96.8±0.7%",
+      "source_sha256": "aaaa5941f5b2262fee2b9bf17694cc65a9cca527106cfd1099cf8dbff9da8e26"
+    },
+    "sheath12": {
+      "source": "data/recognition_stats.json",
+      "mean_path": [
+        "sheath",
+        "12.0",
+        0
+      ],
+      "sd_path": [
+        "sheath",
+        "12.0",
+        1
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "36.8±2.9%",
+      "source_sha256": "aaaa5941f5b2262fee2b9bf17694cc65a9cca527106cfd1099cf8dbff9da8e26"
+    },
+    "noise_only": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "noise_only",
+        "mean"
+      ],
+      "sd_path": [
+        "noise_only",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "32.4±2.2%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "shuffled": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "shuffled_train_labels",
+        "mean"
+      ],
+      "sd_path": [
+        "shuffled_train_labels",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "31.9±8.4%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "fixed_model0.0": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "fixed_model",
+        "0.0",
+        "mean"
+      ],
+      "sd_path": [
+        "fixed_model",
+        "0.0",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "98.3±0.9%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "per_condition0.0": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "per_condition",
+        "0.0",
+        "mean"
+      ],
+      "sd_path": [
+        "per_condition",
+        "0.0",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "98.3±0.9%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "without_absolute_envelope0.0": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "without_absolute_envelope",
+        "0.0",
+        "mean"
+      ],
+      "sd_path": [
+        "without_absolute_envelope",
+        "0.0",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "96.9±1.0%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "fixed_model4.0": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "fixed_model",
+        "4.0",
+        "mean"
+      ],
+      "sd_path": [
+        "fixed_model",
+        "4.0",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "88.7±2.4%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "per_condition4.0": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "per_condition",
+        "4.0",
+        "mean"
+      ],
+      "sd_path": [
+        "per_condition",
+        "4.0",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "98.6±1.3%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "without_absolute_envelope4.0": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "without_absolute_envelope",
+        "4.0",
+        "mean"
+      ],
+      "sd_path": [
+        "without_absolute_envelope",
+        "4.0",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "97.6±0.9%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "fixed_model8.0": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "fixed_model",
+        "8.0",
+        "mean"
+      ],
+      "sd_path": [
+        "fixed_model",
+        "8.0",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "43.1±14.3%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "per_condition8.0": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "per_condition",
+        "8.0",
+        "mean"
+      ],
+      "sd_path": [
+        "per_condition",
+        "8.0",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "98.3±0.7%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "without_absolute_envelope8.0": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "without_absolute_envelope",
+        "8.0",
+        "mean"
+      ],
+      "sd_path": [
+        "without_absolute_envelope",
+        "8.0",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "97.6±1.3%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "fixed_model9.5": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "fixed_model",
+        "9.5",
+        "mean"
+      ],
+      "sd_path": [
+        "fixed_model",
+        "9.5",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "36.8±9.1%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "per_condition9.5": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "per_condition",
+        "9.5",
+        "mean"
+      ],
+      "sd_path": [
+        "per_condition",
+        "9.5",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "95.1±1.8%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "without_absolute_envelope9.5": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "without_absolute_envelope",
+        "9.5",
+        "mean"
+      ],
+      "sd_path": [
+        "without_absolute_envelope",
+        "9.5",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "94.0±1.5%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "fixed_model12.0": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "fixed_model",
+        "12.0",
+        "mean"
+      ],
+      "sd_path": [
+        "fixed_model",
+        "12.0",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "33.8±1.4%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "per_condition12.0": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "per_condition",
+        "12.0",
+        "mean"
+      ],
+      "sd_path": [
+        "per_condition",
+        "12.0",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "33.2±3.8%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "without_absolute_envelope12.0": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "without_absolute_envelope",
+        "12.0",
+        "mean"
+      ],
+      "sd_path": [
+        "without_absolute_envelope",
+        "12.0",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "36.3±4.4%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "fixed_model14.0": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "fixed_model",
+        "14.0",
+        "mean"
+      ],
+      "sd_path": [
+        "fixed_model",
+        "14.0",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "33.3±1.7%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "per_condition14.0": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "per_condition",
+        "14.0",
+        "mean"
+      ],
+      "sd_path": [
+        "per_condition",
+        "14.0",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "33.2±2.9%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "without_absolute_envelope14.0": {
+      "source": "data/protocol_controls.json",
+      "mean_path": [
+        "without_absolute_envelope",
+        "14.0",
+        "mean"
+      ],
+      "sd_path": [
+        "without_absolute_envelope",
+        "14.0",
+        "sample_sd"
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "33.1±2.7%",
+      "source_sha256": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+    },
+    "peak9.5": {
+      "source": "data/layered_recognition_stats.json",
+      "mean_path": [
+        "acc",
+        "peak",
+        3,
+        0
+      ],
+      "sd_path": [
+        "acc",
+        "peak",
+        3,
+        1
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "96.8±0.7%",
+      "source_sha256": "2cb5049defa77f69875b364b93df97eed12ddde37fe8f2252e58d8caf0e1c7cc"
+    },
+    "rms9.5": {
+      "source": "data/layered_recognition_stats.json",
+      "mean_path": [
+        "acc",
+        "rms",
+        3,
+        0
+      ],
+      "sd_path": [
+        "acc",
+        "rms",
+        3,
+        1
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "98.4±0.8%",
+      "source_sha256": "2cb5049defa77f69875b364b93df97eed12ddde37fe8f2252e58d8caf0e1c7cc"
+    },
+    "layered9.5": {
+      "source": "data/layered_recognition_stats.json",
+      "mean_path": [
+        "acc",
+        "layered",
+        3,
+        0
+      ],
+      "sd_path": [
+        "acc",
+        "layered",
+        3,
+        1
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "98.4±0.7%",
+      "source_sha256": "2cb5049defa77f69875b364b93df97eed12ddde37fe8f2252e58d8caf0e1c7cc"
+    },
+    "peak12.0": {
+      "source": "data/layered_recognition_stats.json",
+      "mean_path": [
+        "acc",
+        "peak",
+        4,
+        0
+      ],
+      "sd_path": [
+        "acc",
+        "peak",
+        4,
+        1
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "36.8±2.9%",
+      "source_sha256": "2cb5049defa77f69875b364b93df97eed12ddde37fe8f2252e58d8caf0e1c7cc"
+    },
+    "rms12.0": {
+      "source": "data/layered_recognition_stats.json",
+      "mean_path": [
+        "acc",
+        "rms",
+        4,
+        0
+      ],
+      "sd_path": [
+        "acc",
+        "rms",
+        4,
+        1
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "98.4±0.9%",
+      "source_sha256": "2cb5049defa77f69875b364b93df97eed12ddde37fe8f2252e58d8caf0e1c7cc"
+    },
+    "layered12.0": {
+      "source": "data/layered_recognition_stats.json",
+      "mean_path": [
+        "acc",
+        "layered",
+        4,
+        0
+      ],
+      "sd_path": [
+        "acc",
+        "layered",
+        4,
+        1
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "98.1±1.2%",
+      "source_sha256": "2cb5049defa77f69875b364b93df97eed12ddde37fe8f2252e58d8caf0e1c7cc"
+    },
+    "peak14.0": {
+      "source": "data/layered_recognition_stats.json",
+      "mean_path": [
+        "acc",
+        "peak",
+        5,
+        0
+      ],
+      "sd_path": [
+        "acc",
+        "peak",
+        5,
+        1
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "31.7±1.1%",
+      "source_sha256": "2cb5049defa77f69875b364b93df97eed12ddde37fe8f2252e58d8caf0e1c7cc"
+    },
+    "rms14.0": {
+      "source": "data/layered_recognition_stats.json",
+      "mean_path": [
+        "acc",
+        "rms",
+        5,
+        0
+      ],
+      "sd_path": [
+        "acc",
+        "rms",
+        5,
+        1
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "97.9±1.1%",
+      "source_sha256": "2cb5049defa77f69875b364b93df97eed12ddde37fe8f2252e58d8caf0e1c7cc"
+    },
+    "layered14.0": {
+      "source": "data/layered_recognition_stats.json",
+      "mean_path": [
+        "acc",
+        "layered",
+        5,
+        0
+      ],
+      "sd_path": [
+        "acc",
+        "layered",
+        5,
+        1
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "98.0±0.7%",
+      "source_sha256": "2cb5049defa77f69875b364b93df97eed12ddde37fe8f2252e58d8caf0e1c7cc"
+    },
+    "matched_mad": {
+      "source": "data/snr_matched_control.json",
+      "mean_path": [
+        "mean_abs_diff"
+      ],
+      "sd_path": [
+        "mean_abs_diff_std"
+      ],
+      "scale": 1,
+      "digits": 3,
+      "suffix": "",
+      "rendered": "0.014±0.005",
+      "source_sha256": "31a6f84b07ac471c49b2856dd1d365eefecd96c2cd4cce790e3675a9eaceba34"
+    },
+    "po0.0": {
+      "source": "data/drone3d_recognition.json",
+      "mean_path": [
+        "accuracy_mean",
+        0
+      ],
+      "sd_path": [
+        "accuracy_std",
+        0
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "100.0±0.0%",
+      "source_sha256": "fde772a0c68f8cc96bcba41869c2c764e5f00325549e237ce7be741429aeea26"
+    },
+    "po8.0": {
+      "source": "data/drone3d_recognition.json",
+      "mean_path": [
+        "accuracy_mean",
+        1
+      ],
+      "sd_path": [
+        "accuracy_std",
+        1
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "100.0±0.0%",
+      "source_sha256": "fde772a0c68f8cc96bcba41869c2c764e5f00325549e237ce7be741429aeea26"
+    },
+    "po9.5": {
+      "source": "data/drone3d_recognition.json",
+      "mean_path": [
+        "accuracy_mean",
+        2
+      ],
+      "sd_path": [
+        "accuracy_std",
+        2
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "100.0±0.0%",
+      "source_sha256": "fde772a0c68f8cc96bcba41869c2c764e5f00325549e237ce7be741429aeea26"
+    },
+    "po12.0": {
+      "source": "data/drone3d_recognition.json",
+      "mean_path": [
+        "accuracy_mean",
+        3
+      ],
+      "sd_path": [
+        "accuracy_std",
+        3
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "65.0±4.3%",
+      "source_sha256": "fde772a0c68f8cc96bcba41869c2c764e5f00325549e237ce7be741429aeea26"
+    },
+    "po14.0": {
+      "source": "data/drone3d_recognition.json",
+      "mean_path": [
+        "accuracy_mean",
+        4
+      ],
+      "sd_path": [
+        "accuracy_std",
+        4
+      ],
+      "scale": 100,
+      "digits": 1,
+      "suffix": "%",
+      "rendered": "56.9±4.6%",
+      "source_sha256": "fde772a0c68f8cc96bcba41869c2c764e5f00325549e237ce7be741429aeea26"
+    }
+  },
+  "note": "Rendered pairs must be recomputed from source paths; no favorable performance thresholds."
+}

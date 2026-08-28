@@ -1,0 +1,72 @@
+{
+  "status": "current_revision_figures_only",
+  "dpi": 300,
+  "backend": "Python/matplotlib",
+  "data_kind": "synthetic numerical experiments; no measured samples",
+  "figures": [
+    {
+      "name": "rev_fig01_controls",
+      "sources": [
+        "data/protocol_controls.json"
+      ],
+      "caption": "独立生成训练/测试样本，每类200/50个；六次种子重复。左为样本SD，右为运行均值95% Student-t区间，无等价性检验。",
+      "source_sha256": {
+        "data/protocol_controls.json": "38f401e423336bcc7427a0ea076bd9e8b50ee604dd3bfdad3a460ee471588d09"
+      }
+    },
+    {
+      "name": "rev_fig02_layered",
+      "sources": [
+        "data/layered_recognition_stats.json"
+      ],
+      "caption": "20 mm层，10 GHz载频，20层假设剖面；每类250个样本，分层80/20划分，六次重复。曲线不构成普遍性能上下界。",
+      "source_sha256": {
+        "data/layered_recognition_stats.json": "2cb5049defa77f69875b364b93df97eed12ddde37fe8f2252e58d8caf0e1c7cc"
+      }
+    },
+    {
+      "name": "rev_fig03_matched",
+      "sources": [
+        "data/snr_matched_control.json"
+      ],
+      "caption": "恒定标量模型的一致性检查。区间覆盖零不证明等价；本实验未引入边带频率选择性色散。",
+      "source_sha256": {
+        "data/snr_matched_control.json": "31a6f84b07ac471c49b2856dd1d365eefecd96c2cd4cce790e3675a9eaceba34"
+      }
+    },
+    {
+      "name": "rev_fig04_time",
+      "sources": [
+        "data/time_varying_results.json",
+        "data/hr_timevarying_results.json"
+      ],
+      "caption": "左侧微多普勒为六次样本SD，HRRP为单次峰值计数。两任务、SNR参考、分类器不同，不作优劣的统计推断。",
+      "source_sha256": {
+        "data/time_varying_results.json": "26e6a8c31c0e453972d1828d8deca5c2fca38c798b818d15c18e120dc68a3539",
+        "data/hr_timevarying_results.json": "f64f638277a0ac4417a54b58cfa35182430f5a7dd542fa143e7246cf3f3bf827"
+      }
+    },
+    {
+      "name": "rev_fig05_po3d",
+      "sources": [
+        "data/drone3d_recognition.json",
+        "data/drone3d_floor_sensitivity.json"
+      ],
+      "caption": "静态RCS角序列分类，不是旋翼微多普勒识别；全为PO合成，六次样本SD。固定地板取值是仿真假设，不是实测雷达灵敏度。",
+      "source_sha256": {
+        "data/drone3d_recognition.json": "fde772a0c68f8cc96bcba41869c2c764e5f00325549e237ce7be741429aeea26",
+        "data/drone3d_floor_sensitivity.json": "111d67094e8591d26a0ae052a4c9717491e90255827c85a4d3ba8d0602be4832"
+      }
+    },
+    {
+      "name": "rev_fig06_fdtd",
+      "sources": [
+        "docs/validation/local_fdtd_sensitivity.json"
+      ],
+      "caption": "局部敏感性而非严格误差界；核半径5 cm、外半径10 cm、厚度5 cm。旧深零点与微小净效应不作为已收敛物理量。",
+      "source_sha256": {
+        "docs/validation/local_fdtd_sensitivity.json": "7704350abe9402ff6e6291026259b099f8ac911d649ec9cb5e2b71071a493f19"
+      }
+    }
+  ]
+}

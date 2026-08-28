@@ -1,0 +1,2217 @@
+{
+  "passed": 442,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "claim blade_mlp",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash blade_mlp",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support blade_mlp",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim blade_softmax",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash blade_softmax",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support blade_softmax",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim sheath95",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash sheath95",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support sheath95",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim sheath12",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash sheath12",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support sheath12",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim noise_only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash noise_only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support noise_only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim shuffled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash shuffled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support shuffled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim fixed_model0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash fixed_model0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support fixed_model0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim per_condition0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash per_condition0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support per_condition0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim without_absolute_envelope0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash without_absolute_envelope0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support without_absolute_envelope0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim fixed_model4.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash fixed_model4.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support fixed_model4.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim per_condition4.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash per_condition4.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support per_condition4.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim without_absolute_envelope4.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash without_absolute_envelope4.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support without_absolute_envelope4.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim fixed_model8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash fixed_model8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support fixed_model8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim per_condition8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash per_condition8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support per_condition8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim without_absolute_envelope8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash without_absolute_envelope8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support without_absolute_envelope8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim fixed_model9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash fixed_model9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support fixed_model9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim per_condition9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash per_condition9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support per_condition9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim without_absolute_envelope9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash without_absolute_envelope9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support without_absolute_envelope9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim fixed_model12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash fixed_model12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support fixed_model12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim per_condition12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash per_condition12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support per_condition12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim without_absolute_envelope12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash without_absolute_envelope12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support without_absolute_envelope12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim fixed_model14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash fixed_model14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support fixed_model14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim per_condition14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash per_condition14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support per_condition14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim without_absolute_envelope14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash without_absolute_envelope14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support without_absolute_envelope14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim peak9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash peak9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support peak9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim rms9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash rms9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support rms9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim layered9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash layered9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support layered9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim peak12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash peak12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support peak12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim rms12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash rms12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support rms12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim layered12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash layered12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support layered12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim peak14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash peak14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support peak14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim rms14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash rms14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support rms14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim layered14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash layered14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support layered14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim matched_mad",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash matched_mad",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support matched_mad",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim po0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash po0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support po0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim po8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash po8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support po8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim po9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash po9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support po9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim po12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash po12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support po12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim po14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "claim source hash po14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "raw-run support po14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "record demo_recognition",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash data/recognition_dataset.npz",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "record demo_recognition_robustness",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "record demo_sheath_microdoppler",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "record demo_time_varying_sheath",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_time_varying_sheath0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_time_varying_sheath1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_time_varying_sheath2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_time_varying_sheath3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_time_varying_sheath4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_time_varying_sheath5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_time_varying_sheath6",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_time_varying_sheath7",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_time_varying_sheath8",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_time_varying_sheath9",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_time_varying_sheath10",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_time_varying_sheath11",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_time_varying_sheath12",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_time_varying_sheath13",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_time_varying_sheath14",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_time_varying_sheath15",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash data/time_varying_results.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "record demo_hr_profile",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "record demo_recognition_3d",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash data/recognition_surface.npz",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash data/recognition_surface_meta.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "record demo_hr_timevarying",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash data/hr_timevarying_results.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "record demo_fusion",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash data/fusion_results.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "record demo_statistics",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_statistics0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_statistics1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_statistics2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_statistics3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_statistics4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_statistics5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_statistics6",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_statistics7",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_statistics8",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_statistics9",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_statistics10",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_statistics11",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_statistics12",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_statistics13",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_statistics14",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_statistics15",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash data/recognition_stats.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "record demo_layered_recognition",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_layered_recognition0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_layered_recognition1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_layered_recognition2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_layered_recognition3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_layered_recognition4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_layered_recognition5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_layered_recognition6",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_layered_recognition7",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_layered_recognition8",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_layered_recognition9",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_layered_recognition10",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_layered_recognition11",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_layered_recognition12",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_layered_recognition13",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_layered_recognition14",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_layered_recognition15",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_layered_recognition16",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_layered_recognition17",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash data/layered_recognition_stats.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "record demo_snr_matched_control",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control6",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control7",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control8",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control9",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control10",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control11",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control12",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control13",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control14",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control15",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control16",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control17",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control18",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control19",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control20",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control21",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control22",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control23",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control24",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control25",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control26",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control27",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control28",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control29",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control30",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control31",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control32",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control33",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control34",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control35",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control36",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control37",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control38",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control39",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control40",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control41",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_snr_matched_control42",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash data/snr_matched_control.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "record demo_drone3d",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash data/drone3d_rcs.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "record demo_drone3d_recognition",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition6",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition7",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition8",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition9",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition10",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition11",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition12",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition13",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition14",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition15",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition16",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition17",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition18",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition19",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition20",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition21",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition22",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition23",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition24",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition25",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition26",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition27",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition28",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition29",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition30",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition31",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition32",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition33",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition34",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition35",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition36",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition37",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition38",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition39",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition40",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition41",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition42",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition43",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics demo_drone3d_recognition44",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash data/drone3d_floor_sensitivity.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash data/drone3d_fluctuation.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash data/drone3d_recognition.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "record revision_protocol_controls",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls2",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls3",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls6",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls7",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls8",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls9",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls10",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls11",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls12",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls13",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls14",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls15",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls16",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls17",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls18",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "sample statistics revision_protocol_controls19",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash data/protocol_controls.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "record revision_cst_comparison",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash docs/validation/cst_3d_recognition.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash docs/validation/cst_multi_freq_crosscheck.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash docs/validation/cst_observation_audit.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash docs/validation/cst_po_crosscheck.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data hash docs/validation/cst_stage2_crosscheck.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control raw fixed_model0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control CI fixed_model0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control raw fixed_model4.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control CI fixed_model4.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control raw fixed_model8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control CI fixed_model8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control raw fixed_model9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control CI fixed_model9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control raw fixed_model12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control CI fixed_model12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control raw fixed_model14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control CI fixed_model14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control raw per_condition0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control CI per_condition0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control raw per_condition4.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control CI per_condition4.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control raw per_condition8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control CI per_condition8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control raw per_condition9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control CI per_condition9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control raw per_condition12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control CI per_condition12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control raw per_condition14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control CI per_condition14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control raw without_absolute_envelope0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control CI without_absolute_envelope0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control raw without_absolute_envelope4.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control CI without_absolute_envelope4.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control raw without_absolute_envelope8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control CI without_absolute_envelope8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control raw without_absolute_envelope9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control CI without_absolute_envelope9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control raw without_absolute_envelope12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control CI without_absolute_envelope12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control raw without_absolute_envelope14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "control CI without_absolute_envelope14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "independent seeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "negative-control recorded noise_only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "negative-control recorded shuffled_train_labels",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "paired CI 0.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "paired CI 4.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "paired CI 8.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "paired CI 9.5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "paired CI 12.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "paired CI 14.0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "surface protocol",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "surface finite",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "withdrawn cst_po_crosscheck",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "withdrawn cst_multi_freq_crosscheck",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "withdrawn cst_stage2_crosscheck",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "withdrawn cst_3d_recognition",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "shell thickness",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "local sensitivity complete",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "complete test discovery",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/bessel.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/constants.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/experiment_protocol.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/fdtd1d.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/fdtd2d.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/fdtd_plasma.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/hr_profile.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/mesh_io.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/micro_doppler.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/mie3d.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/mie_coated.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/mie_cylinder.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/po3d.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/recognition.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/recognition_data.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/sheath_microdoppler.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/target3d.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/target_geometry.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/__init__.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_bessel.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_convergence.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_drone.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_drone3d_recognition.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_drone_plasma.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_fdtd1d.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_fusion.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_hr_profile.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_hr_timevarying.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_layered_plasma.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_layered_recognition.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_micro_doppler.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_mie3d.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_mie_coated.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_plasma.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_po3d.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_rcs.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_recognition.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_recognition_3d.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_sheath_microdoppler.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_sweep.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_target3d.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_time_varying_sheath.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure source rev_fig01_controlsdata/protocol_controls.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure export rev_fig01_controls.png",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure export rev_fig01_controls.svg",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure export rev_fig01_controls.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "editable SVG rev_fig01_controls",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure source rev_fig02_layereddata/layered_recognition_stats.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure export rev_fig02_layered.png",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure export rev_fig02_layered.svg",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure export rev_fig02_layered.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "editable SVG rev_fig02_layered",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure source rev_fig03_matcheddata/snr_matched_control.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure export rev_fig03_matched.png",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure export rev_fig03_matched.svg",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure export rev_fig03_matched.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "editable SVG rev_fig03_matched",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure source rev_fig04_timedata/time_varying_results.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure source rev_fig04_timedata/hr_timevarying_results.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure export rev_fig04_time.png",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure export rev_fig04_time.svg",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure export rev_fig04_time.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "editable SVG rev_fig04_time",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure source rev_fig05_po3ddata/drone3d_recognition.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure source rev_fig05_po3ddata/drone3d_floor_sensitivity.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure export rev_fig05_po3d.png",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure export rev_fig05_po3d.svg",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure export rev_fig05_po3d.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "editable SVG rev_fig05_po3d",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure source rev_fig06_fdtddocs/validation/local_fdtd_sensitivity.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure export rev_fig06_fdtd.png",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure export rev_fig06_fdtd.svg",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "figure export rev_fig06_fdtd.pdf",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "editable SVG rev_fig06_fdtd",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "manuscript boundary 假设的外置平面等离子体层",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "manuscript boundary 固定模型",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "manuscript boundary 不证明两协议等价",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "manuscript boundary 撤回旧多频/极化误差表",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "manuscript boundary 局部检查不构成严格误差界",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "scope": "provenance and protocol consistency; not physical validation"
+}

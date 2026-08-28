@@ -1,3 +1,5 @@
+> **历史资料提示（2026-08-28/29修订）**：此文件保留原过程记录，不能作为当前数值或结论依据。PO积分、噪声协议及CST外验已修订/撤回，请以当前论文v6和docs/修订结果-2026-08-28.md为准。
+
 # PPTX Quality Audit
 
 - File: `outputs\em-sense\output\final_presentation_cn.pptx`

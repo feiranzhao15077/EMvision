@@ -1,0 +1,182 @@
+{
+  "source": "D:\\电磁慧眼\\outputs\\em-sense\\scripts\\build_revision_figures.py",
+  "backend": "python",
+  "summary": {
+    "ready": true,
+    "strict": false,
+    "counts": {
+      "PASS": 11,
+      "WARN": 3,
+      "FAIL": 0
+    }
+  },
+  "findings": [
+    {
+      "check_id": "SOURCE-SYNTAX",
+      "level": "PASS",
+      "message": "Python source parses successfully",
+      "evidence": []
+    },
+    {
+      "check_id": "FONT-FAMILY",
+      "level": "PASS",
+      "message": "A publication-safe sans-serif family is configured",
+      "evidence": [
+        "sans-serif"
+      ]
+    },
+    {
+      "check_id": "FONT-SIZE",
+      "level": "PASS",
+      "message": "All detected text sizes are at least 5 pt (minimum 7 pt)",
+      "evidence": []
+    },
+    {
+      "check_id": "COLOR-MAP",
+      "level": "PASS",
+      "message": "No rainbow/jet/hsv color mapping detected",
+      "evidence": []
+    },
+    {
+      "check_id": "EDITABLE-TEXT",
+      "level": "PASS",
+      "message": "SVG and PDF editable-text settings are configured",
+      "evidence": []
+    },
+    {
+      "check_id": "EXPORT-VECTOR",
+      "level": "PASS",
+      "message": "Both SVG and PDF exports are present",
+      "evidence": []
+    },
+    {
+      "check_id": "EXPORT-RASTER",
+      "level": "WARN",
+      "message": "PNG preview is present but no TIFF submission raster was found",
+      "evidence": []
+    },
+    {
+      "check_id": "RASTER-DPI",
+      "level": "WARN",
+      "message": "Raster export meets the 300 dpi floor but not the 600 dpi default",
+      "evidence": [
+        "300"
+      ]
+    },
+    {
+      "check_id": "FINAL-WIDTH",
+      "level": "WARN",
+      "message": "Detected width 254.0 mm is not near the common 89/183 mm defaults; verify the target journal",
+      "evidence": []
+    },
+    {
+      "check_id": "DATA-SAMPLING",
+      "level": "PASS",
+      "message": "No high-confidence row-sampling operation detected",
+      "evidence": []
+    },
+    {
+      "check_id": "DATA-EXCLUSION",
+      "level": "PASS",
+      "message": "No high-confidence missing-data exclusion detected",
+      "evidence": []
+    },
+    {
+      "check_id": "DEMO-DATA",
+      "level": "PASS",
+      "message": "No obvious simulated-data generator detected",
+      "evidence": []
+    },
+    {
+      "check_id": "LOG-GUARD",
+      "level": "PASS",
+      "message": "No logarithmic transform or axis detected",
+      "evidence": []
+    },
+    {
+      "check_id": "BACKEND-EXCLUSIVE",
+      "level": "PASS",
+      "message": "No obvious cross-backend plotting reference found for python",
+      "evidence": []
+    }
+  ],
+  "visual_inspection": {
+    "files": [
+      "rev_fig01_controls.png",
+      "rev_fig02_layered.png",
+      "rev_fig03_matched.png",
+      "rev_fig04_time.png",
+      "rev_fig05_po3d.png",
+      "rev_fig06_fdtd.png"
+    ],
+    "checked": "All six figure sets inspected as a contact sheet: axes, legends, labels and data trends; no detected clipping.",
+    "output_type": "draft research figures, not a journal-format compliance certificate"
+  },
+  "accepted_warnings": [
+    "PNG previews at 300 dpi; editable SVG/PDF supplied; TIFF not requested.",
+    "Current panel width 254 mm is a working draft size, not final journal column layout.",
+    "No claim of final journal submission readiness."
+  ],
+  "raster_metadata": {
+    "rev_fig01_controls.png": {
+      "pixels": [
+        2963,
+        1270
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    "rev_fig02_layered.png": {
+      "pixels": [
+        2974,
+        1268
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    "rev_fig03_matched.png": {
+      "pixels": [
+        2972,
+        1268
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    "rev_fig04_time.png": {
+      "pixels": [
+        2972,
+        1269
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    "rev_fig05_po3d.png": {
+      "pixels": [
+        2973,
+        1268
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    },
+    "rev_fig06_fdtd.png": {
+      "pixels": [
+        2962,
+        1263
+      ],
+      "dpi": [
+        299.9994,
+        299.9994
+      ]
+    }
+  }
+}
