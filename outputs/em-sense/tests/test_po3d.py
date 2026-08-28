@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.mie3d import backscatter_sigma
 from src.po3d import (
+    _triangle_centroids,
     plasma_roundtrip_factor, po_backscatter_sigma, radial_normals,
     uv_sphere_mesh,
 )
@@ -49,11 +50,38 @@ def test_po_flat_plate():
     lam = 299792458.0 / f
     k = 2.0 * np.pi / lam
     # 平板法向 -ẑ 朝向光源（k̂_i=+ẑ），E 用 x̂ 极化
-    sigma = po_backscatter_sigma(verts, faces, k,
-                                 khat=np.array([0.0, 0.0, 1.0]),
-                                 normals=norms, e0=np.array([1.0, 0.0, 0.0]))
     expected = 4.0 * np.pi * L ** 4 / lam ** 2
-    assert abs(sigma - expected) / expected < 1e-6, (sigma, expected)
+    for subdiv in (1, 2, 8, 32):
+        sigma = po_backscatter_sigma(verts, faces, k,
+                    khat=np.array([0., 0., 1.]), normals=norms,
+                    e0=np.array([1., 0., 0.]), subdiv=subdiv)
+        assert abs(sigma - expected) / expected < 1e-10, (subdiv, sigma, expected)
+
+
+def test_triangle_quadrature_domain_and_moments():
+    for n in (1, 2, 8, 32):
+        uv = _triangle_centroids(n)
+        assert uv.shape == (n*n, 2)
+        assert np.all(uv >= 0) and np.all(uv.sum(axis=1) <= 1)
+        assert np.allclose(uv.mean(axis=0), 1/3, atol=1e-14)
+
+
+def test_oblique_plate_quadrature_converges():
+    # Independent rectangular-aperture Fourier integral, E along y.
+    L, k, angle = 1.0, 7.0, 0.31
+    v = np.array([[0,0,0], [L,0,0], [L,L,0], [0,L,0]], dtype=float)
+    f = np.array([[0,1,2], [0,2,3]])
+    normals = np.array([[0.,0.,-1.], [0.,0.,-1.]])
+    khat = np.array([np.sin(angle), 0., np.cos(angle)])
+    expected = k**2/np.pi * L**4 * np.cos(angle)**2 * np.sinc(k*L*np.sin(angle)/np.pi)**2
+    vals = [po_backscatter_sigma(v, f, k, khat=khat, normals=normals,
+                    e0=np.array([0.,1.,0.]), subdiv=n) for n in (4,8,16,32)]
+    errors = np.abs(np.array(vals) - expected)
+    assert np.all(np.diff(errors) < 0), errors
+    assert errors[-1]/expected < 0.002, (vals, expected)
+    reversed_val = po_backscatter_sigma(v, f[:, ::-1], k, khat=khat,
+                    normals=normals, e0=np.array([0.,1.,0.]), subdiv=32)
+    assert np.isclose(reversed_val, vals[-1], rtol=1e-12)
 
 
 def test_plasma_roundtrip_factor():
@@ -66,6 +94,7 @@ def test_plasma_roundtrip_factor():
 
 
 if __name__ == "__main__":
-    test_po_sphere_matches_mie()
-    test_po_mesh_convergence()
+    for name, test in list(globals().items()):
+        if name.startswith("test_") and callable(test):
+            test()
     print("po3d tests passed")

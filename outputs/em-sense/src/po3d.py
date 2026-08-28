@@ -13,6 +13,19 @@
 import numpy as np
 
 
+def _triangle_centroids(subdiv):
+    """Centroids of n² equal-area subtriangles, each with weight 1/n²."""
+    if not isinstance(subdiv, (int, np.integer)) or subdiv < 1:
+        raise ValueError("subdiv must be a positive integer")
+    points = []
+    for i in range(subdiv):
+        for j in range(subdiv - i):
+            points.append(((i + 1 / 3) / subdiv, (j + 1 / 3) / subdiv))
+            if i + j < subdiv - 1:
+                points.append(((i + 2 / 3) / subdiv, (j + 2 / 3) / subdiv))
+    return np.asarray(points)
+
+
 def uv_sphere_mesh(n_theta, n_phi, radius=1.0):
     """UV 球网格，返回 (vertices (N,3), faces (F,3))。
 
@@ -59,6 +72,7 @@ def po_backscatter_sigma(verts, faces, k, khat=None, normals=None, e0=None,
 
     只有照亮面片（n̂·k̂_i < 0）贡献电流。
     """
+    uv = _triangle_centroids(subdiv)
     if khat is None:
         khat = np.array([1.0, 0.0, 0.0], dtype=float)
     khat = np.asarray(khat, dtype=float)
@@ -98,24 +112,21 @@ def po_backscatter_sigma(verts, faces, k, khat=None, normals=None, e0=None,
         j_po = 2.0 * np.cross(nn, hi)                 # J = 2 n̂ × H_i
         integral = np.einsum("ij,i,i->j", j_po, aa, phase)
     else:
-        # 面内子分采样（平行四边形双倍域，权重 0.5）：大面片相位精确积分
+        # Integrate over the actual triangle; total quadrature weight is A.
+        # Chunk phase evaluations to bound memory, avoiding replicated vectors.
         vv = v[idx]
-        r0, r1, r2 = vv[:, 0], vv[:, 1], vv[:, 2]
-        ii, jj = np.meshgrid(np.arange(subdiv), np.arange(subdiv),
-                             indexing="ij")
-        fii = (ii / subdiv).astype(float)
-        fjj = (jj / subdiv).astype(float)
-        pts = (r0[:, None, None, :]
-               + fii[None, :, :, None] * (r1 - r0)[:, None, None, :]
-               + fjj[None, :, :, None] * (r2 - r0)[:, None, None, :])
-        pts = pts.reshape(-1, 3)
-        nn_sub = np.repeat(nn, subdiv * subdiv, axis=0)
-        a_sub = np.repeat(aa, subdiv * subdiv) * (0.5 / subdiv ** 2)
-        phase = np.exp(-1j * k * np.einsum("ij,j->i", pts, rs))
-        ei = np.exp(1j * k * np.einsum("ij,j->i", pts, khat))
-        hi = h0[None, :] * ei[:, None]
-        j_po = 2.0 * np.cross(nn_sub, hi)
-        integral = np.einsum("ij,i,i->j", j_po, a_sub, phase)
+        q = k * (khat - rs)
+        phase_integrals = np.empty(len(idx), dtype=complex)
+        for start in range(0, len(idx), 512):
+            stop = min(start + 512, len(idx))
+            tri = vv[start:stop]
+            p0 = tri[:, 0] @ q
+            p1 = (tri[:, 1] - tri[:, 0]) @ q
+            p2 = (tri[:, 2] - tri[:, 0]) @ q
+            phase = p0[:, None] + p1[:, None]*uv[:, 0] + p2[:, None]*uv[:, 1]
+            phase_integrals[start:stop] = aa[start:stop] * np.exp(1j*phase).mean(axis=1)
+        j_po = 2.0 * np.cross(nn, h0)
+        integral = np.einsum("ij,i->j", j_po, phase_integrals)
     cross_rs = np.cross(rs, np.cross(rs, integral))   # r̂ × (r̂ × I)
     return (k ** 2 / (4.0 * np.pi)) * np.sum(np.abs(cross_rs) ** 2)
 
