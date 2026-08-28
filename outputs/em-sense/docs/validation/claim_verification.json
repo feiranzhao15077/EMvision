@@ -1,5 +1,5 @@
 {
-  "passed": 442,
+  "passed": 443,
   "failed": 0,
   "checks": [
     {
@@ -1889,6 +1889,11 @@
     },
     {
       "name": "tested source src/recognition_data.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/robustness_diagnostics.py",
       "passed": true,
       "detail": ""
     },

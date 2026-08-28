@@ -74,6 +74,74 @@ def test_run_uncertainty_uses_sample_sd_and_t():
     assert np.isclose(interval[1]-values.mean(), 2.5705818356*sd/np.sqrt(6))
 
 
+def test_rms_normalization_uses_only_observation_and_handles_zero():
+    from src.robustness_diagnostics import rms_normalize
+    from src.recognition_data import extract_features
+    rng = np.random.default_rng(12)
+    observed = rng.normal(size=2048) + 1j * rng.normal(size=2048)
+    normalized = rms_normalize(observed)
+    assert np.isclose(np.mean(np.abs(normalized)**2), 1.0)
+    for gain in (0.01, 1e-250, 1000 * np.exp(0.4j)):
+        assert np.allclose(extract_features(rms_normalize(gain * observed)),
+                           extract_features(normalized), atol=1e-10)
+    assert np.array_equal(rms_normalize(np.zeros(8)), np.zeros(8))
+    for bad in ([], [np.nan], [[1, 2]]):
+        try:
+            rms_normalize(bad)
+        except ValueError:
+            continue
+        raise AssertionError("invalid normalization input accepted")
+
+
+def test_diagnostic_bank_matches_legacy_and_pairs_noise():
+    import json
+    from pathlib import Path
+    from src.robustness_diagnostics import generate_bank
+    from scripts.demo_sheath_microdoppler import _gen_sheath_set
+    root = Path(__file__).resolve().parents[1]
+    config = json.loads((root / "docs/validation/robustness_stage1_protocol.json").read_text())
+    config["fp_ghz"] = [0.0, 9.5]
+    bank = generate_bank(2, 7, config, augmentation_seed=5007, include_scaled=True)
+    for ci, fp in enumerate(config["fp_ghz"]):
+        x, y = _gen_sheath_set(2, fp, 2.4, seed=7)
+        assert np.array_equal(bank["y"], y)
+        assert np.allclose(bank["raw"][ci], x, rtol=1e-12, atol=1e-12)
+        assert np.allclose(bank["scaled_rms"][ci], bank["rms"][0], atol=1e-10)
+    again = generate_bank(2, 7, config, augmentation_seed=5008)
+    assert np.array_equal(bank["raw"], again["raw"])
+    assert np.array_equal(bank["latent"], again["latent"])
+    assert not np.array_equal(bank["aug_attenuation_db"], again["aug_attenuation_db"])
+    assert bank["aug_raw"].shape == bank["raw"][0].shape
+    noise = generate_bank(2, 7, config, augmentation_seed=5007, signal_gain=0)
+    assert np.array_equal(noise["raw"][0], noise["raw"][1])
+    assert np.array_equal(noise["raw"][0], noise["aug_raw"])
+    assert np.array_equal(noise["noise_raw"], bank["noise_raw"])
+
+
+def test_frozen_diagnostic_model_does_not_fit_test_statistics():
+    from src.robustness_diagnostics import fit_frozen
+    rng = np.random.default_rng(10)
+    x = rng.normal(size=(30, 7))
+    y = np.repeat(np.arange(3), 10)
+    cols = [0, 1, 4, 5, 6]
+    fitted = fit_frozen(x, y, 0, dict(hidden=4, epochs=3, batch=10, lr=.08), cols)
+    before = fitted.digest()
+    fitted.predict(1e3 * x)
+    assert fitted.digest() == before
+    assert np.array_equal(fitted.mean, x[:, cols].mean(axis=0))
+    assert np.array_equal(fitted.sd, x[:, cols].std(axis=0) + 1e-12)
+
+
+def test_macro_f1_distinguishes_single_class_collapse():
+    from src.robustness_diagnostics import classification_metrics
+    y = np.repeat(np.arange(3), 2)
+    metrics = classification_metrics(y, np.zeros(6, dtype=int))
+    assert np.isclose(metrics["accuracy"], 1/3)
+    assert np.isclose(metrics["macro_f1"], 1/6)
+    assert metrics["recall"] == [1., 0., 0.]
+    assert classification_metrics(y, y)["macro_f1"] == 1.
+
+
 if __name__ == "__main__":
     for name, test in list(globals().items()):
         if name.startswith("test_") and callable(test):

@@ -1,0 +1,3279 @@
+{
+  "status": "running",
+  "mode": "smoke",
+  "started_utc": "2026-08-28T16:59:52.619720+00:00",
+  "config": {
+    "version": "2026-08-29-robustness-stage1-v1",
+    "status": "frozen_before_new_experiment",
+    "seeds": [
+      0,
+      1
+    ],
+    "train_seed_offset": 0,
+    "test_seed_offset": 6000,
+    "augmentation_seed_offset": 5000,
+    "n_train_per_class": 4,
+    "n_test_per_class": 2,
+    "fp_ghz": [
+      0.0,
+      4.0,
+      8.0,
+      9.5,
+      12.0,
+      14.0
+    ],
+    "carrier_hz": 10000000000.0,
+    "collision_hz": 2400000000.0,
+    "thickness_m": 0.02,
+    "sample_rate_hz": 200000,
+    "duration_s": 0.05,
+    "reference_snr_db": 10.0,
+    "augmentation_attenuation_db": [
+      0.0,
+      20.0
+    ],
+    "retained_shape_features": [
+      0,
+      1,
+      4,
+      5,
+      6
+    ],
+    "mlp": {
+      "hidden": 32,
+      "lr": 0.08,
+      "epochs": 2,
+      "batch": 32
+    },
+    "arms": [
+      "fixed_raw",
+      "fixed_shape",
+      "fixed_rms",
+      "fixed_augmented",
+      "per_condition"
+    ],
+    "primary_comparison": "fixed_rms minus fixed_raw: equal-weight mean macro-F1 over six test conditions, paired within seed",
+    "secondary": [
+      "accuracy",
+      "per-class recall",
+      "confusion matrices",
+      "per-condition paired differences",
+      "shape and augmentation comparisons",
+      "pure-noise control",
+      "whole-observation scaling control"
+    ],
+    "inference_scope": "Exploratory diagnosis of the specified synthetic model. Six seed-level Student-t intervals are descriptive and do not include physical uncertainty. No equivalence claim or multiplicity-adjusted discovery.",
+    "tuning": "None. Existing MLP settings retained. Test data never used to fit preprocessing or select methods.",
+    "budget": "Each arm uses 600 unique training latent samples and 200 epochs. Augmentation replaces the channel of each sample once; it does not enlarge the training set.",
+    "stopping_rule": "Run all frozen seeds and conditions. Preserve all results. Stop and record failure for nonfinite values, failed integrity checks, or execution errors; do not tune to improve accuracy."
+  },
+  "protocol_sha256": "4cd0a3602fd82f205bf78f913150fe2b2b1088fcfaf3b989a111683303ff7a51",
+  "source_sha256": {
+    "scripts/run_robustness_stage1.py": "5b6aeb4580f5829274b551c436b5c9b5e3d23182c8a4a5617dd9b85189f44098",
+    "src/robustness_diagnostics.py": "2b03c49110b705fa7b2eefbf727e1803faa933f43f7dd8f84e32c5211acc13ba",
+    "src/recognition.py": "4f6cb7033d6ff6e72c28e909037c4edee2efd6fd1bbf5199fdaa0dac1185424f",
+    "src/recognition_data.py": "92e24b8213cd22202d04598fdbf384b77c031d2203f332150a2ec635067d753d",
+    "src/micro_doppler.py": "42e1ff85fc06d2927bc9797f841b943df2f5296b3e10720735ec0771142a3744",
+    "src/sheath_microdoppler.py": "cef528d2598b2fd72556903424f818098d43f24143d24adafe510fe6568b3c7e",
+    "src/experiment_protocol.py": "34f72d786ba0c9fbf9d76b8db704a74520f05181e08426002a29478a86b721fb",
+    "src/fdtd_plasma.py": "9f16300467f2444e78723df87f4aad2c24826f7601bc10dcd0a2d1428716f3a8",
+    "src/constants.py": "121e6742490d87c67086ec9862dd0f127813fa89af6f65643bac01f36186c7f7"
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "platform": "Windows-10-10.0.26200-SP0"
+  },
+  "feature_names": [
+    "flash_khz",
+    "positive_support_khz",
+    "envelope_mean",
+    "envelope_sd",
+    "kurtosis",
+    "spectral_entropy",
+    "dc_fraction"
+  ],
+  "latent_names": [
+    "blade_count",
+    "rotation_hz",
+    "blade_length_m",
+    "beta_rad",
+    "alpha_rad",
+    "range_m",
+    "phase_deg"
+  ],
+  "receiver_protocol": {
+    "protocol_version": "2026-08-28-fixed-receiver-v1",
+    "noise_reference_power": 0.001,
+    "hrrp_reference_amplitude": 0.5,
+    "split": "independent generation; paired conditions",
+    "training": "five explicitly named arms",
+    "sd_ddof": 1,
+    "ci_method": "Student-t, run-level, normality assumed",
+    "uncertainty_scope": "simulation seeds only; not physical model uncertainty"
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "metrics": {
+        "fixed_raw": [
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.5555555555555555,
+            "recall": [
+              1.0,
+              1.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.38888888888888884,
+            "recall": [
+              0.5,
+              1.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ]
+            ]
+          }
+        ],
+        "fixed_shape": [
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.19047619047619047,
+            "recall": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.19047619047619047,
+            "recall": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.41269841269841273,
+            "recall": [
+              1.0,
+              0.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          }
+        ],
+        "fixed_rms": [
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ]
+            ]
+          }
+        ],
+        "fixed_augmented": [
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.4000000000000001,
+            "recall": [
+              0.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.4000000000000001,
+            "recall": [
+              0.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.43333333333333335,
+            "recall": [
+              0.5,
+              1.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ]
+            ]
+          }
+        ],
+        "per_condition": [
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.6666666666666666,
+            "recall": [
+              0.5,
+              0.5,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.6666666666666666,
+            "recall": [
+              0.5,
+              0.5,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.38888888888888884,
+            "recall": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.27777777777777773,
+            "recall": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "scaled_metrics": {
+        "fixed_raw": [
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.38888888888888884,
+            "recall": [
+              1.0,
+              0.5,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.38888888888888884,
+            "recall": [
+              1.0,
+              0.5,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.38888888888888884,
+            "recall": [
+              1.0,
+              0.5,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.38888888888888884,
+            "recall": [
+              1.0,
+              0.5,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        ],
+        "fixed_shape": [
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.19047619047619047,
+            "recall": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.19047619047619047,
+            "recall": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.19047619047619047,
+            "recall": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.19047619047619047,
+            "recall": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.19047619047619047,
+            "recall": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.19047619047619047,
+            "recall": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          }
+        ],
+        "fixed_rms": [
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ],
+        "fixed_augmented": [
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.4000000000000001,
+            "recall": [
+              0.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.4000000000000001,
+            "recall": [
+              0.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.4000000000000001,
+            "recall": [
+              0.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.6666666666666666,
+            "recall": [
+              0.5,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.6666666666666666,
+            "recall": [
+              0.5,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.6666666666666666,
+            "recall": [
+              0.5,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "noise_metrics": {
+        "fixed_raw": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.27777777777777773,
+          "recall": [
+            0.0,
+            0.5,
+            0.5
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        "fixed_shape": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.3,
+          "recall": [
+            0.0,
+            0.5,
+            0.5
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        "fixed_rms": {
+          "accuracy": 0.16666666666666666,
+          "macro_f1": 0.1111111111111111,
+          "recall": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        "fixed_augmented": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.27777777777777773,
+          "recall": [
+            0.0,
+            0.5,
+            0.5
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        "per_condition": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.27777777777777773,
+          "recall": [
+            0.0,
+            0.5,
+            0.5
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "fingerprints": {
+        "fixed_raw": "4c7fe879c996d356f9352c029c1f6cba8ac847926affd5406bd9a7953e810de3",
+        "fixed_shape": "ee438dd30956f479d3fb998e4dfb726a2256aafd2e6eaf35042a00a52265aa50",
+        "fixed_rms": "7ba36936c4905f08f96dc2c7a47c00386534be842c21817c4c18db7c4af73e77",
+        "fixed_augmented": "b8ec26e17ee1363dbc36370d5c38126c4d9f4d38f187e8ac594770cf60d56439",
+        "per_condition_0": "4c7fe879c996d356f9352c029c1f6cba8ac847926affd5406bd9a7953e810de3",
+        "per_condition_1": "af10d9aa56a0c581207861b906e807dc9023ce4ce7c54cb8e944e867f6a38e50",
+        "per_condition_2": "67eeb36cf6b4a173502e00d01f847276b28b10337bcbf4c4bdbb65848e1eb5db",
+        "per_condition_3": "410895acb8ef995b008ff78a6bb2e903dc9aa46b242871c125ade64bea50c873",
+        "per_condition_4": "32999c9a296e9c63cc850b0d6ab22961ee3895f113446a1357de652acf00e5b8",
+        "per_condition_5": "fb43bba61c666ac1bf0a1f8922eb65226f94dc3e2501f8e3d507ca520ff8320a"
+      },
+      "elapsed_s": 0.4740983000010601,
+      "scaled_rms_feature_max_abs_difference": 1.4210854715202004e-14,
+      "data_file": "docs/validation/robustness_stage1_smoke/seed_0.npz",
+      "data_sha256": "55e6764a9bd703f0bb4190a616cf01a66f0ebd46bbe59a99489d5fe6aabde5de"
+    },
+    {
+      "seed": 1,
+      "metrics": {
+        "fixed_raw": [
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              0.5,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          }
+        ],
+        "fixed_shape": [
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.16666666666666666,
+            "recall": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                0
+              ]
+            ]
+          }
+        ],
+        "fixed_rms": [
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.41269841269841273,
+            "recall": [
+              0.5,
+              0.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.5333333333333333,
+            "recall": [
+              1.0,
+              0.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.38888888888888884,
+            "recall": [
+              1.0,
+              0.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.38888888888888884,
+            "recall": [
+              1.0,
+              0.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                1
+              ]
+            ]
+          }
+        ],
+        "fixed_augmented": [
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.41269841269841273,
+            "recall": [
+              0.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.41269841269841273,
+            "recall": [
+              0.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.6666666666666666,
+            "macro_f1": 0.5333333333333333,
+            "recall": [
+              0.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.38888888888888884,
+            "recall": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.5222222222222223,
+            "recall": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.5222222222222223,
+            "recall": [
+              0.5,
+              0.5,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ],
+        "per_condition": [
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              0.5,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.27777777777777773,
+            "recall": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.3333333333333333,
+            "macro_f1": 0.27777777777777773,
+            "recall": [
+              0.0,
+              0.5,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      "scaled_metrics": {
+        "fixed_raw": [
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ],
+        "fixed_shape": [
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 1.0,
+            "macro_f1": 1.0,
+            "recall": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          }
+        ],
+        "fixed_rms": [
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.8333333333333334,
+            "macro_f1": 0.8222222222222223,
+            "recall": [
+              1.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          }
+        ],
+        "fixed_augmented": [
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.41269841269841273,
+            "recall": [
+              0.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.41269841269841273,
+            "recall": [
+              0.0,
+              1.0,
+              0.5
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.38888888888888884,
+            "recall": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.41269841269841273,
+            "recall": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.41269841269841273,
+            "recall": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "accuracy": 0.5,
+            "macro_f1": 0.41269841269841273,
+            "recall": [
+              0.0,
+              0.5,
+              1.0
+            ],
+            "confusion_matrix": [
+              [
+                0,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                0,
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      "noise_metrics": {
+        "fixed_raw": {
+          "accuracy": 0.16666666666666666,
+          "macro_f1": 0.16666666666666666,
+          "recall": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        "fixed_shape": {
+          "accuracy": 0.16666666666666666,
+          "macro_f1": 0.13333333333333333,
+          "recall": [
+            0.5,
+            0.0,
+            0.0
+          ],
+          "confusion_matrix": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ]
+          ]
+        },
+        "fixed_rms": {
+          "accuracy": 0.16666666666666666,
+          "macro_f1": 0.13333333333333333,
+          "recall": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        "fixed_augmented": {
+          "accuracy": 0.16666666666666666,
+          "macro_f1": 0.16666666666666666,
+          "recall": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        "per_condition": {
+          "accuracy": 0.16666666666666666,
+          "macro_f1": 0.16666666666666666,
+          "recall": [
+            0.0,
+            0.0,
+            0.5
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      "fingerprints": {
+        "fixed_raw": "1d13261bd552f1cd83c7da132c518054e3ab38ed6b1a1702f01db80a9d92a023",
+        "fixed_shape": "14a87026e885c80de6284b6fad1bf7ffd73d570082cfb3d887ac03166cd37ca3",
+        "fixed_rms": "49c5744486d9e36b7295210e02f9e5881fdb672e42a12da9d1201b418a5ef960",
+        "fixed_augmented": "45868dc887d47bc6fa01976df8ea0f91bd9a5e555fce02e7f742868cd6ca3114",
+        "per_condition_0": "1d13261bd552f1cd83c7da132c518054e3ab38ed6b1a1702f01db80a9d92a023",
+        "per_condition_1": "0125b0061878622f6cf2c149d231ab8ffa0630965173477fd02b0d86d71451ef",
+        "per_condition_2": "12c0b9c512b84f76822e180a6bf2d7da0efa2f6d88dd4ce6c9d81d0edfac3570",
+        "per_condition_3": "e68b7ee66d01b27e5c172b05ec62c8c07675197152d8bba635a465a3ff35af53",
+        "per_condition_4": "d28fa97e4d1d372f166abd7a7e5fa6a748a8e833274050bdd18d2eae5ee3d493",
+        "per_condition_5": "454281bfa9eb891c4b7d3a6d852fa42121c5f689208b8e4a4b02e0ba1c048b12"
+      },
+      "elapsed_s": 0.43390609999914886,
+      "scaled_rms_feature_max_abs_difference": 1.4210854715202004e-14,
+      "data_file": "docs/validation/robustness_stage1_smoke/seed_1.npz",
+      "data_sha256": "1909bb14a69848ab82285cf06da0d5926ebc79725a3ef953f26d0c67908ca8ab"
+    }
+  ],
+  "attenuation_db": [
+    1.9286549331065743e-15,
+    1.445876302725766,
+    9.000839665813935,
+    18.221983622243236,
+    41.511447917505855,
+    61.04479758900126
+  ]
+}
