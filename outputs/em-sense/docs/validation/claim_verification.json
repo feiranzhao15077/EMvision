@@ -1,5 +1,5 @@
 {
-  "passed": 445,
+  "passed": 448,
   "failed": 0,
   "checks": [
     {
@@ -1828,6 +1828,11 @@
       "detail": ""
     },
     {
+      "name": "tested source src/cross_generator.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "tested source src/experiment_protocol.py",
       "passed": true,
       "detail": ""
@@ -1928,12 +1933,22 @@
       "detail": ""
     },
     {
+      "name": "tested source tests/test_adaptation_gap_decomposition.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "tested source tests/test_bessel.py",
       "passed": true,
       "detail": ""
     },
     {
       "name": "tested source tests/test_convergence.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source tests/test_cross_generator.py",
       "passed": true,
       "detail": ""
     },
