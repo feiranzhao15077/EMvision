@@ -2,32 +2,32 @@
   "passed": 4,
   "failed": 0,
   "selected": [
-    "test_convergence"
+    "test_adaptation_gap_decomposition"
   ],
   "tests": [
     {
-      "file": "test_convergence.py",
-      "test": "test_pec_error_bounded",
+      "file": "test_adaptation_gap_decomposition.py",
+      "test": "test_decomposition_uses_conservative_baseline_and_paired_differences",
       "status": "passed",
-      "elapsed_s": 1.8299439999973401
+      "elapsed_s": 0.0003626000034273602
     },
     {
-      "file": "test_convergence.py",
-      "test": "test_plasma_error_bounded",
+      "file": "test_adaptation_gap_decomposition.py",
+      "test": "test_recovery_is_undefined_for_small_oracle_gap",
       "status": "passed",
-      "elapsed_s": 8.289786499997717
+      "elapsed_s": 1.6400001186411828e-05
     },
     {
-      "file": "test_convergence.py",
-      "test": "test_stage3_discretization_formula",
+      "file": "test_adaptation_gap_decomposition.py",
+      "test": "test_recovery_is_not_clipped",
       "status": "passed",
-      "elapsed_s": 1.7300000763498247e-05
+      "elapsed_s": 3.2000003557186574e-05
     },
     {
-      "file": "test_convergence.py",
-      "test": "test_stage3_angular_metrics_backscatter_index",
+      "file": "test_adaptation_gap_decomposition.py",
+      "test": "test_nullable_summary_preserves_invalid_runs",
       "status": "passed",
-      "elapsed_s": 0.0005624000041279942
+      "elapsed_s": 1.0600000678095967e-05
     }
   ],
   "source_sha256": {
@@ -53,6 +53,7 @@
     "src/target3d.py": "41c76b4d665cf0c4d2bb9ea2a91097d2b5ca011076919b2ba9a48b8bfc35d3df",
     "src/target_geometry.py": "59d7f99696a373b146294744e3e38e811fd0d3dcd557331b032cb74107c215ed",
     "src/__init__.py": "bd2210683e29cf5d9f5650f6573e7b737249a819c21e7859af1f784f849e3131",
+    "tests/test_adaptation_gap_decomposition.py": "82bf4a84fb66d10b97e312194183e46e00e53a0756d0a0f74a20d3073b13e8f4",
     "tests/test_bessel.py": "f4e74f42c9dcaa74cd307019eb8d0e298420876cb11672541bf4203e8918df58",
     "tests/test_convergence.py": "7776fb1cc042d0adc56cbac39b1510a4eff3b478adaddd9eb8d13750de6cdfe3",
     "tests/test_drone.py": "97ad1dfb41acc72165cf64f869b71e68c0deb2f6d9e29d3c1b38921d8177f4e3",
@@ -84,6 +85,7 @@
     "scripts/build_robustness_stage1_figures.py": "27e7d5492e715b7ee3f3782516147f034fd9dc17e661a7bb1bc6f7f96cbd166b",
     "scripts/build_robustness_stage1_report.py": "e371e8e7b1d5d9dbc7de711b5d0e78fa8b496690901333b8ea794115480a372c",
     "scripts/build_robustness_stage2_report.py": "3ed999478dd1247c2ac8b9a0ffc90b56724ab6eeabc061d82c534f59d4f0235c",
+    "scripts/build_stage3_nfff_diagnostic_report.py": "c5b68a47ccb23103dd5f411697310de8103b3ca3486d0c9f8e246d944f43a4cf",
     "scripts/build_stage3_wp3a_report.py": "534af4537f9394cbed605a09a52e4344c65692ff04024a5259249aba9580659b",
     "scripts/check_sideband_flatness.py": "faf12f38f95a2a2612294b86743b1d655ddfea5e41b66e4c2be4334e30a0c625",
     "scripts/cst_3d_recognition.py": "2800aa071ded668a6b45f73b47f85d72ba34f26f6154f9a2a52398c6a9b93154",
@@ -129,13 +131,17 @@
     "scripts/revision_cst_comparison.py": "a00ce0fc38c64a8708fd6d824338744e0bb3333773536e0b1c384ed2b2e9667e",
     "scripts/revision_local_fdtd.py": "538278eb4ee8c6016b8f6775300ad4c97c58f3e4b961da40f0bd1f551b13b34a",
     "scripts/revision_protocol_controls.py": "9dc6db10468075ac262d74bb7ff9758727db807896b1cbbe553b5519e35011b9",
+    "scripts/run_adaptation_gap_decomposition.py": "92acf492a079275374af0ded16288998ade23258bbb1038ce1d6f4de5872ef59",
     "scripts/run_robustness_stage1.py": "5b6aeb4580f5829274b551c436b5c9b5e3d23182c8a4a5617dd9b85189f44098",
     "scripts/run_robustness_stage2.py": "c90ae7e99f65ea8ecfe17dab7e6ff2febc31a116baa65c2e0fdabb913b1d728c",
+    "scripts/run_stage3_nfff_diagnostic.py": "3e36b775a4aa8823a865811eeddd7856474984668893564af103fd1808cc8e00",
     "scripts/run_stage3_wp3a.py": "022afa353bc85d12ae752a181b3d68db6667fdeee34d9f978135f643edf0f72b",
     "scripts/run_tests.py": "711f6954465935a930da2c89a0640583ba64d90279f2db8718634b145694cc5d",
+    "scripts/verify_adaptation_gap_decomposition.py": "fe856a95a2af94c14644785fec48abba82fe04c6a4b610c018a9624f67f9b7d7",
     "scripts/verify_robustness_stage1.py": "176308d7d38c5e61516ce682fa0028bc2a0190ea316ee29d7bfc585873f557bf",
     "scripts/verify_robustness_stage2.py": "4883e74c1f7622666f92b6d4f5c416188ebf6920459e5e44c0bb95504e1bd570",
     "scripts/verify_sideband_flatness.py": "d124ae8bdb54a7cf0730b40418eeba32e9a60defa23785b538a844697b5e1fe3",
+    "scripts/verify_stage3_nfff_diagnostic.py": "7a3bc309d83d3ee9ce7e68b52efd354c50aae122776c488700304120d0503c7d",
     "scripts/verify_stage3_wp3a.py": "caf98d197410ffe6c78bd81229337a60d72211987d803c3addbc33ab61441069",
     "scripts/zhipu_proxy.py": "a94a0bbfb23ba3459a1f3b705a986fa7e591e2fb1e496ad6b84d299aac0c3d7c",
     "scripts/zhipu_see.py": "3c42f46ee1cae0fa13794e8aa599f8f8d4b24613572f3e5890789ea29b7fd7ab"

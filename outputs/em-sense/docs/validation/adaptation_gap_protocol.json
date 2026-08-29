@@ -1,0 +1,63 @@
+{
+  "version": "2026-08-29-adaptation-gap-v1",
+  "status": "frozen_after_rq_before_new_data",
+  "seeds": [0, 1, 2, 3, 4, 5],
+  "source_train_seed_offset": 40000,
+  "oracle_train_seed_offset": 50000,
+  "test_seed_offset": 60000,
+  "augmentation_seed_offset": 70000,
+  "permutation_seed_offset": 80000,
+  "n_train_per_class": 200,
+  "n_test_per_class": 50,
+  "fp_ghz": [0.0, 4.0, 8.0, 9.5, 12.0, 14.0],
+  "carrier_hz": 10000000000.0,
+  "collision_hz": 2400000000.0,
+  "thickness_m": 0.02,
+  "sample_rate_hz": 200000,
+  "duration_s": 0.05,
+  "reference_snr_db": 10.0,
+  "augmentation_attenuation_db": [0.0, 20.0],
+  "train_ranges": {
+    "rotation_hz": [60.0, 100.0],
+    "length_m": [0.05, 0.1],
+    "beta_deg": [30.0, 70.0]
+  },
+  "test_domains": {
+    "in_distribution": {},
+    "rotation_holdout": {"rotation_hz": [105.0, 120.0]},
+    "length_holdout": {"length_m": [0.105, 0.12]},
+    "aspect_holdout": {"beta_deg": [75.0, 90.0]},
+    "joint_holdout": {
+      "rotation_hz": [105.0, 120.0],
+      "length_m": [0.105, 0.12],
+      "beta_deg": [75.0, 90.0]
+    }
+  },
+  "arms": [
+    "source_fixed",
+    "fixed_augmented",
+    "channel_adapted",
+    "full_oracle",
+    "permuted_source"
+  ],
+  "models": {
+    "mlp": {"hidden": 32, "lr": 0.08, "epochs": 200, "batch": 32},
+    "svm": {"C": 1.0, "kernel": "rbf", "gamma": "scale", "probability": false},
+    "rf": {"n_estimators": 200, "max_features": "sqrt", "min_samples_leaf": 1, "n_jobs": 1}
+  },
+  "required_versions": {
+    "scikit-learn": "1.9.0",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0",
+    "narwhals": "2.25.0"
+  },
+  "chance_macro_f1": 0.3333333333333333,
+  "recovery_denominator_min_abs": 0.05,
+  "descriptive_min_difference": 0.10,
+  "primary": "MLP paired macro-F1 decomposition at fp=9.5 GHz and joint_holdout: channel gap, parameter gap, empirical learnability margin",
+  "baseline": "Per seed/model/domain/condition maximum of balanced chance macro-F1, pure-noise macro-F1, and permuted-source macro-F1",
+  "pairing": "All training-information arms share each target test set exactly. Source and oracle training banks use separate seed ranges; oracle banks across domains share random quantiles while changing only declared parameter ranges.",
+  "tuning": "None. Model settings and sample budgets are inherited from robustness stage 2.",
+  "scope": "Synthetic diagnostic only. full_oracle uses labeled target-domain training data and is neither deployable nor a theoretical upper bound.",
+  "stopping_rule": "Run all frozen seeds, models, domains, channels and arms. Preserve negative gaps, failed hypotheses and undefined recovery ratios. No result-driven tuning."
+}
