@@ -1,38 +1,34 @@
 {
-  "passed": 4,
+  "passed": 3,
   "failed": 0,
   "selected": [
-    "test_adaptation_gap_decomposition"
+    "--select",
+    "test_cross_generator"
   ],
   "tests": [
     {
-      "file": "test_adaptation_gap_decomposition.py",
-      "test": "test_decomposition_uses_conservative_baseline_and_paired_differences",
+      "file": "test_cross_generator.py",
+      "test": "test_sparse_echo_is_deterministic_and_distinct",
       "status": "passed",
-      "elapsed_s": 0.0003626000034273602
+      "elapsed_s": 0.27699420000135433
     },
     {
-      "file": "test_adaptation_gap_decomposition.py",
-      "test": "test_recovery_is_undefined_for_small_oracle_gap",
+      "file": "test_cross_generator.py",
+      "test": "test_sparse_parameters_obey_frozen_class_independent_rules",
       "status": "passed",
-      "elapsed_s": 1.6400001186411828e-05
+      "elapsed_s": 0.17549710000457708
     },
     {
-      "file": "test_adaptation_gap_decomposition.py",
-      "test": "test_recovery_is_not_clipped",
+      "file": "test_cross_generator.py",
+      "test": "test_paired_bank_reproduces_latent_noise_and_scatter_streams",
       "status": "passed",
-      "elapsed_s": 3.2000003557186574e-05
-    },
-    {
-      "file": "test_adaptation_gap_decomposition.py",
-      "test": "test_nullable_summary_preserves_invalid_runs",
-      "status": "passed",
-      "elapsed_s": 1.0600000678095967e-05
+      "elapsed_s": 0.49357780000718776
     }
   ],
   "source_sha256": {
     "src/bessel.py": "122528e48c303adbcd6241248b22447c2ed3856bf53cab671551f4564f01735c",
     "src/constants.py": "121e6742490d87c67086ec9862dd0f127813fa89af6f65643bac01f36186c7f7",
+    "src/cross_generator.py": "152701f84a3d177b6f32b7a36c7bf1ee4886837b6d823c1a17d7a6d6532cc98a",
     "src/experiment_protocol.py": "34f72d786ba0c9fbf9d76b8db704a74520f05181e08426002a29478a86b721fb",
     "src/fdtd1d.py": "d429d201d25bc22dda58cc524e6ecde5594539ff1f593e926260d0e2b3ffe295",
     "src/fdtd2d.py": "6a73ae018b214c6ccf9c91b8e2c7e8bd4630da5ee0c4ff60a7733ba7ad9e732b",
@@ -56,6 +52,7 @@
     "tests/test_adaptation_gap_decomposition.py": "82bf4a84fb66d10b97e312194183e46e00e53a0756d0a0f74a20d3073b13e8f4",
     "tests/test_bessel.py": "f4e74f42c9dcaa74cd307019eb8d0e298420876cb11672541bf4203e8918df58",
     "tests/test_convergence.py": "7776fb1cc042d0adc56cbac39b1510a4eff3b478adaddd9eb8d13750de6cdfe3",
+    "tests/test_cross_generator.py": "429a0781627b0035ab80183d624de30b2e7219c6b234053bef68f7ef47fd89e3",
     "tests/test_drone.py": "97ad1dfb41acc72165cf64f869b71e68c0deb2f6d9e29d3c1b38921d8177f4e3",
     "tests/test_drone3d_recognition.py": "8d8c5573bc573118cf8542f75e853a216162fd095c55ad1a83ded255395a98bc",
     "tests/test_drone_plasma.py": "8056d580fbba9877ddc8ef5ac97b4cc186db2f23301dcb40d5b68f4b940c0817",
@@ -78,6 +75,7 @@
     "tests/test_target3d.py": "4219b1b40a3547e07a55c5bf001c42624e5e966a9a086979ed3039d80a6292e3",
     "tests/test_time_varying_sheath.py": "d5d903189e7421906841987d40e95a9de0470a0fe5f255635a4fd930600d735b",
     "tests/verify_claims.py": "263058b2a07794084166a3109eac7c9f75075437a3297ece0689eb95dd4ab356",
+    "scripts/build_adaptation_gap_figures.py": "442bdb540ab80fdeba5e54a68ae1a80a2e91be2558bb4844b2533e4991478993",
     "scripts/build_cst_paper_figures.py": "62870a3c865d2d46fb5ee3827229ee80ce3e14d80cacffadef474d16752accb9",
     "scripts/build_paper_figures.py": "62870a3c865d2d46fb5ee3827229ee80ce3e14d80cacffadef474d16752accb9",
     "scripts/build_revision_documents.py": "d382f252a4b9ffebb9d732eee7b1eff11e6e4a052adb7f33eace9c27aa7f9abb",
@@ -138,6 +136,7 @@
     "scripts/run_stage3_wp3a.py": "022afa353bc85d12ae752a181b3d68db6667fdeee34d9f978135f643edf0f72b",
     "scripts/run_tests.py": "711f6954465935a930da2c89a0640583ba64d90279f2db8718634b145694cc5d",
     "scripts/verify_adaptation_gap_decomposition.py": "fe856a95a2af94c14644785fec48abba82fe04c6a4b610c018a9624f67f9b7d7",
+    "scripts/verify_adaptation_gap_recovery_context.py": "630ab1cf4082476f48301847b5b709a42e439c1aa8afc197d87343fdc5db9a72",
     "scripts/verify_robustness_stage1.py": "176308d7d38c5e61516ce682fa0028bc2a0190ea316ee29d7bfc585873f557bf",
     "scripts/verify_robustness_stage2.py": "4883e74c1f7622666f92b6d4f5c416188ebf6920459e5e44c0bb95504e1bd570",
     "scripts/verify_sideband_flatness.py": "d124ae8bdb54a7cf0730b40418eeba32e9a60defa23785b538a844697b5e1fe3",
