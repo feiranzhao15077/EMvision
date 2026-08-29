@@ -10,19 +10,19 @@
       "file": "test_cross_generator.py",
       "test": "test_sparse_echo_is_deterministic_and_distinct",
       "status": "passed",
-      "elapsed_s": 0.27699420000135433
+      "elapsed_s": 0.27959370000462513
     },
     {
       "file": "test_cross_generator.py",
       "test": "test_sparse_parameters_obey_frozen_class_independent_rules",
       "status": "passed",
-      "elapsed_s": 0.17549710000457708
+      "elapsed_s": 0.1787629000027664
     },
     {
       "file": "test_cross_generator.py",
       "test": "test_paired_bank_reproduces_latent_noise_and_scatter_streams",
       "status": "passed",
-      "elapsed_s": 0.49357780000718776
+      "elapsed_s": 0.4849862999981269
     }
   ],
   "source_sha256": {
@@ -130,6 +130,7 @@
     "scripts/revision_local_fdtd.py": "538278eb4ee8c6016b8f6775300ad4c97c58f3e4b961da40f0bd1f551b13b34a",
     "scripts/revision_protocol_controls.py": "9dc6db10468075ac262d74bb7ff9758727db807896b1cbbe553b5519e35011b9",
     "scripts/run_adaptation_gap_decomposition.py": "92acf492a079275374af0ded16288998ade23258bbb1038ce1d6f4de5872ef59",
+    "scripts/run_cross_generator_stress.py": "09657bb0bef950a48ebccbd99ba66851ad370abe6c12a67b14bc70e44f3006c6",
     "scripts/run_robustness_stage1.py": "5b6aeb4580f5829274b551c436b5c9b5e3d23182c8a4a5617dd9b85189f44098",
     "scripts/run_robustness_stage2.py": "c90ae7e99f65ea8ecfe17dab7e6ff2febc31a116baa65c2e0fdabb913b1d728c",
     "scripts/run_stage3_nfff_diagnostic.py": "3e36b775a4aa8823a865811eeddd7856474984668893564af103fd1808cc8e00",
@@ -137,6 +138,7 @@
     "scripts/run_tests.py": "711f6954465935a930da2c89a0640583ba64d90279f2db8718634b145694cc5d",
     "scripts/verify_adaptation_gap_decomposition.py": "fe856a95a2af94c14644785fec48abba82fe04c6a4b610c018a9624f67f9b7d7",
     "scripts/verify_adaptation_gap_recovery_context.py": "630ab1cf4082476f48301847b5b709a42e439c1aa8afc197d87343fdc5db9a72",
+    "scripts/verify_cross_generator_stress.py": "73a4d4a84f5d52e19dacd739ef71123d26c90288e0a4c864571c892435242a4a",
     "scripts/verify_robustness_stage1.py": "176308d7d38c5e61516ce682fa0028bc2a0190ea316ee29d7bfc585873f557bf",
     "scripts/verify_robustness_stage2.py": "4883e74c1f7622666f92b6d4f5c416188ebf6920459e5e44c0bb95504e1bd570",
     "scripts/verify_sideband_flatness.py": "d124ae8bdb54a7cf0730b40418eeba32e9a60defa23785b538a844697b5e1fe3",

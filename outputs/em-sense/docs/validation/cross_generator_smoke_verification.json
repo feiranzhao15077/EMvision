@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "checks": 2871,
+  "failures": [],
+  "results_sha256": "46c4983b5a665076d69af8802548c590f32d176434acd0c9f25312e1264c9ff8",
+  "verifier_sha256": "73a4d4a84f5d52e19dacd739ef71123d26c90288e0a4c864571c892435242a4a",
+  "scope": "Local saved-model replay, train-only scaling, paired sparse tests, scatter-rule audits, negative controls, additive decomposition and hashes; no measured or physical validation."
+}
