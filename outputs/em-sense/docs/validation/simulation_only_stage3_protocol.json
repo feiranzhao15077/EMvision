@@ -1,0 +1,72 @@
+{
+  "protocol_version": "simulation_only_stage3_v1",
+  "frozen_at": "2026-08-29",
+  "decision": "No measured radar echoes, radar hardware, or plasma experiment are currently available. Stage three is simulation-only.",
+  "paper_positioning": {
+    "primary": "reproducible numerical study of training-protocol and parameter-shift sensitivity under a hypothetical propagation layer",
+    "not_claimed": ["experimental validation", "real-radar performance", "a naturally occurring plasma sheath around a low-speed rotorcraft", "a universal recognition-collapse threshold", "a novel augmentation algorithm"]
+  },
+  "research_question": "Which conclusions remain stable when electromagnetic discretization, observation contour, run time, channel parameters, and target parameters are changed without retuning on the test condition?",
+  "work_packages": [
+    {
+      "id": "WP3A",
+      "name": "2D FDTD analytical anchors",
+      "models": ["PEC cylinder versus cylindrical Mie", "homogeneous Drude plasma cylinder versus cylindrical Mie"],
+      "cells_per_lambda": [20, 30, 45, 60],
+      "time_factors": [3.0, 4.5],
+      "contour_margin_lambda": [0.5, 0.75],
+      "observables": ["all-angle median absolute dB error", "all-angle 90th-percentile absolute dB error", "backscatter absolute dB error", "contour residual relative to peak incident-field amplitude"],
+      "acceptance": {"median_absolute_error_db": 1.0, "p90_absolute_error_db": 3.0, "backscatter_absolute_error_db": 2.0, "adjacent_grid_backscatter_change_db": 1.0},
+      "failure_rule": "Retain every result. If the threshold fails, report the unresolved discretization error and do not use that setting for small-effect attribution."
+    },
+    {
+      "id": "WP3B",
+      "name": "PEC-core plasma-shell numerical stability",
+      "geometry_m": {"core_radius": 0.05, "outer_radius": 0.1},
+      "carrier_hz": 6000000000.0,
+      "collision_frequency_ghz": 2.4,
+      "plasma_frequency_ghz": [0.0, 4.0, 8.0, 9.5],
+      "cells_per_lambda": [30, 45, 60],
+      "time_factors": [3.0, 4.5],
+      "contour_margin_lambda": [0.5, 0.75],
+      "comparators": ["same outer-radius PEC cylinder", "same core-radius PEC cylinder", "empty-domain residual"],
+      "primary_observables": ["backscatter dB per metre", "shell-minus-same-outer-PEC paired difference", "empty-domain residual", "change under grid, time-window, and contour perturbations"],
+      "acceptance": {"minimum_signal_above_empty_residual_db": 20.0, "maximum_range_across_accepted_discretizations_db": 1.0},
+      "failure_rule": "A deep null below the residual floor or a paired effect whose numerical range exceeds 1 dB is unresolved. Do not report a precise physical effect size.",
+      "analytical_boundary": "The existing mie_coated.py is a three-dimensional coated-sphere solution and is not a two-dimensional coated-cylinder reference. It must not be used as a same-geometry accuracy benchmark for WP3B."
+    },
+    {
+      "id": "WP3C",
+      "name": "static sideband transfer and dynamic-model boundary",
+      "completed_anchor": "docs/validation/sideband_flatness/results.json",
+      "remaining": ["repeat static sideband check over the retained physical parameter grid", "separate amplitude variation, linear phase delay, and nonlinear residual phase", "treat quasi-static time modulation as a model study rather than measured dynamics"],
+      "failure_rule": "Do not describe frequency-selective distortion unless the computed transfer variation is large relative to a declared numerical tolerance and changes a fixed downstream model under paired noise."
+    },
+    {
+      "id": "WP3D",
+      "name": "independent solver evidence",
+      "priority": "desirable but not a prerequisite for beginning WP3A/WP3B",
+      "status": "not currently runnable from the preserved project environment",
+      "allowed_routes": ["reinstall and provenance-lock openEMS, then rerun same-geometry benchmarks", "rebuild CST per-yaw monostatic incidence and receive pairing with same STL, scale, frequency, and polarization"],
+      "prohibited_reuse": ["old CST observation-angle scans as monostatic yaw validation", "scaled CST geometry versus full-size PO as a quantitative error table", "historical openEMS outputs as validation of the revised recognition pipeline"]
+    }
+  ],
+  "classification_link": {
+    "frozen_models_only": true,
+    "paired_latent_and_noise_draws": true,
+    "no_test_condition_retraining_for_primary_generalization_claim": true,
+    "required_domains": ["in-distribution", "rotation holdout", "blade-length holdout", "aspect holdout", "joint holdout"],
+    "required_controls": ["pure noise", "whole-observation complex scaling", "clean no-layer penalty", "attenuation beyond augmentation support"]
+  },
+  "reporting": {
+    "statistics": "Report per-seed paired values, sample SD, and descriptive Student-t intervals; do not count coupled domain/channel evaluations as independent observations.",
+    "precision": "Round reported effect sizes no more finely than supported by the numerical sensitivity range.",
+    "all_conditions_retained": true,
+    "visual_qa_required_before_submission": true,
+    "manuscript_rewrite_after_protocol_results": true
+  },
+  "go_no_go": {
+    "simulation_paper_can_continue_if": ["the main claim is framed as a numerical protocol or robustness finding", "analytical anchors and local numerical error are reported alongside classification", "joint-shift failures, clean-condition costs, and unsupported physical extrapolations remain visible", "related-work audit establishes a specific contribution beyond applying standard augmentation"],
+    "stop_or_reframe_if": ["the only remaining contribution is standard data augmentation on a private synthetic generator", "the main physical effect is smaller than or comparable to unresolved numerical variation", "publication claims depend on measured performance or a real plasma apparatus"]
+  }
+}
