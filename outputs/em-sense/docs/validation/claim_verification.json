@@ -1,5 +1,5 @@
 {
-  "passed": 444,
+  "passed": 445,
   "failed": 0,
   "checks": [
     {
@@ -1839,6 +1839,11 @@
     },
     {
       "name": "tested source src/fdtd2d.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/fdtd_convergence.py",
       "passed": true,
       "detail": ""
     },

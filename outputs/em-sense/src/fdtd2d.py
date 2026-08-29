@@ -332,6 +332,7 @@ def simulate_cylinder_rcs(
     t0_src = 1.2 / f_peak
     ez_snap = None
     contour_residual = None
+    peak_incident_field = 0.0
 
     # ---------- 主时间步进循环 ----------
     for n in range(nsteps):
@@ -360,6 +361,7 @@ def simulate_cylinder_rcs(
         )
         psi_e[1:-1] = b1[1:-1] * psi_e[1:-1] + c1[1:-1] * dH[:-1] / ds
         e_inc[k_src] += _ricker(t, f_peak, t0_src)
+        peak_incident_field = max(peak_incident_field, float(abs(e_inc[ic])))
         grid._update_ez()
 
         # E 的 TF/SF 修正（使用时间 n+1/2 的 h_inc）
@@ -425,6 +427,11 @@ def simulate_cylinder_rcs(
         i0=i0, i1=i1, j0=j0, j1=j1, ic=ic, jc=jc,
         ic0=ic0, ic1=ic1, jc0=jc0, jc1=jc1, nsteps=nsteps,
         contour_residual=contour_residual,
+        peak_incident_field=peak_incident_field,
+        normalized_contour_residual=(
+            contour_residual / peak_incident_field
+            if peak_incident_field > 0.0 else float("inf")
+        ),
     )
     return dict(
         sigma_fdtd=sigma_fdtd, phi_deg=phi_deg, ez_snap=ez_snap,

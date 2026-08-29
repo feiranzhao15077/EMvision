@@ -1,0 +1,47 @@
+{
+  "protocol_version": "simulation_only_stage3_wp3a_v1",
+  "frozen_at": "2026-08-29",
+  "parent_protocol": "docs/validation/simulation_only_stage3_protocol.json",
+  "models": {
+    "pec": {
+      "radius_m": 0.1,
+      "f_peak_hz": 4000000000.0,
+      "frequencies_hz": [2000000000.0, 3000000000.0, 4000000000.0]
+    },
+    "drude": {
+      "radius_m": 0.1,
+      "f_peak_hz": 6000000000.0,
+      "frequencies_hz": [4000000000.0, 6000000000.0, 8000000000.0],
+      "plasma_frequency_hz": 5000000000.0,
+      "collision_frequency_hz": 2000000000.0
+    }
+  },
+  "grid": {
+    "cells_per_lambda": [20, 30, 45, 60],
+    "time_factors": [3.0, 4.5],
+    "contour_margin_lambda": [0.5, 0.75],
+    "pml_cells": 12,
+    "tf_margin_lambda": 2.3,
+    "source_offset_lambda": 2.0,
+    "nsteps_formula": "ceil(time_factor * nx / 0.99) + 50"
+  },
+  "metrics": {
+    "angular_grid_deg": "0 to 360 inclusive, 0.5 degree spacing",
+    "absolute_db_error": "abs(10*log10(max(fdtd,1e-300)/max(mie,1e-300)))",
+    "summary": ["median", "90th percentile", "backscatter at 180 degrees"],
+    "normalized_contour_residual": "final maximum absolute NFFF-contour Ez divided by peak absolute incident Ez at domain centre"
+  },
+  "acceptance": {
+    "median_absolute_error_db": 1.0,
+    "p90_absolute_error_db": 3.0,
+    "backscatter_absolute_error_db": 2.0,
+    "adjacent_grid_backscatter_change_db": 1.0
+  },
+  "analysis_rules": [
+    "All 32 model/grid/time/contour simulations and all frequencies are retained.",
+    "Acceptance is reported per row and as a complete-case summary; no failed row is removed.",
+    "Mie uses the requested physical radius, so reported error includes staircase geometry error.",
+    "The four thresholds are study-specific numerical reference lines, not a universal FDTD guarantee.",
+    "No classification model is retrained or evaluated in WP3A."
+  ]
+}

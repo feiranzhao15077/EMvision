@@ -1,0 +1,1909 @@
+{
+  "mode": "frozen_full",
+  "protocol": {
+    "protocol_version": "simulation_only_stage3_wp3a_v1",
+    "frozen_at": "2026-08-29",
+    "parent_protocol": "docs/validation/simulation_only_stage3_protocol.json",
+    "models": {
+      "pec": {
+        "radius_m": 0.1,
+        "f_peak_hz": 4000000000.0,
+        "frequencies_hz": [
+          2000000000.0,
+          3000000000.0,
+          4000000000.0
+        ]
+      },
+      "drude": {
+        "radius_m": 0.1,
+        "f_peak_hz": 6000000000.0,
+        "frequencies_hz": [
+          4000000000.0,
+          6000000000.0,
+          8000000000.0
+        ],
+        "plasma_frequency_hz": 5000000000.0,
+        "collision_frequency_hz": 2000000000.0
+      }
+    },
+    "grid": {
+      "cells_per_lambda": [
+        20,
+        30,
+        45,
+        60
+      ],
+      "time_factors": [
+        3.0,
+        4.5
+      ],
+      "contour_margin_lambda": [
+        0.5,
+        0.75
+      ],
+      "pml_cells": 12,
+      "tf_margin_lambda": 2.3,
+      "source_offset_lambda": 2.0,
+      "nsteps_formula": "ceil(time_factor * nx / 0.99) + 50"
+    },
+    "metrics": {
+      "angular_grid_deg": "0 to 360 inclusive, 0.5 degree spacing",
+      "absolute_db_error": "abs(10*log10(max(fdtd,1e-300)/max(mie,1e-300)))",
+      "summary": [
+        "median",
+        "90th percentile",
+        "backscatter at 180 degrees"
+      ],
+      "normalized_contour_residual": "final maximum absolute NFFF-contour Ez divided by peak absolute incident Ez at domain centre"
+    },
+    "acceptance": {
+      "median_absolute_error_db": 1.0,
+      "p90_absolute_error_db": 3.0,
+      "backscatter_absolute_error_db": 2.0,
+      "adjacent_grid_backscatter_change_db": 1.0
+    },
+    "analysis_rules": [
+      "All 32 model/grid/time/contour simulations and all frequencies are retained.",
+      "Acceptance is reported per row and as a complete-case summary; no failed row is removed.",
+      "Mie uses the requested physical radius, so reported error includes staircase geometry error.",
+      "The four thresholds are study-specific numerical reference lines, not a universal FDTD guarantee.",
+      "No classification model is retrained or evaluated in WP3A."
+    ]
+  },
+  "rows": [
+    {
+      "key": "pec_c20_t3_m0.5",
+      "model": "pec",
+      "cells_per_lambda": 20,
+      "time_factor": 3.0,
+      "contour_margin_lambda": 0.5,
+      "discretization": {
+        "ds_m": 0.003747405725,
+        "r_cells": 27,
+        "effective_radius_m": 0.101179954575,
+        "tf_margin_cells": 46,
+        "contour_margin_cells": 10,
+        "source_offset_cells": 40,
+        "pml_cells": 12,
+        "nx": 200,
+        "ny": 200,
+        "nsteps": 657
+      },
+      "solver_info": {
+        "ds": 0.003747405725,
+        "dt": 8.750446417183525e-12,
+        "nx": 200,
+        "ny": 200,
+        "r_cells": 27,
+        "nsteps": 657,
+        "contour_residual": 0.004361486480238435,
+        "peak_incident_field": 0.7172731409046811,
+        "normalized_contour_residual": 0.0060806493809839116
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 0.5134818378355086,
+          "p90_absolute_error_db": 2.1885877632087256,
+          "backscatter_absolute_error_db": 0.48995803947134875,
+          "fdtd_backscatter_dbm": -5.403142723653289,
+          "reference_backscatter_dbm": -4.91318468418194,
+          "frequency_hz": 2000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.19434071118739127,
+          "p90_absolute_error_db": 0.9144965866528214,
+          "backscatter_absolute_error_db": 0.10714083830507566,
+          "fdtd_backscatter_dbm": -5.079185749462306,
+          "reference_backscatter_dbm": -4.97204491115723,
+          "frequency_hz": 3000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.40177083328776153,
+          "p90_absolute_error_db": 1.0080078929771328,
+          "backscatter_absolute_error_db": 0.21296166396302152,
+          "fdtd_backscatter_dbm": -5.207794784455617,
+          "reference_backscatter_dbm": -4.994833120492596,
+          "frequency_hz": 4000000000.0
+        }
+      ],
+      "elapsed_seconds": 2.375553846359253
+    },
+    {
+      "key": "pec_c20_t3_m0.75",
+      "model": "pec",
+      "cells_per_lambda": 20,
+      "time_factor": 3.0,
+      "contour_margin_lambda": 0.75,
+      "discretization": {
+        "ds_m": 0.003747405725,
+        "r_cells": 27,
+        "effective_radius_m": 0.101179954575,
+        "tf_margin_cells": 46,
+        "contour_margin_cells": 15,
+        "source_offset_cells": 40,
+        "pml_cells": 12,
+        "nx": 210,
+        "ny": 210,
+        "nsteps": 687
+      },
+      "solver_info": {
+        "ds": 0.003747405725,
+        "dt": 8.750446417183525e-12,
+        "nx": 210,
+        "ny": 210,
+        "r_cells": 27,
+        "nsteps": 687,
+        "contour_residual": 0.003829914388097132,
+        "peak_incident_field": 0.7200713872372396,
+        "normalized_contour_residual": 0.005318798185818349
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 1.4898556150600426,
+          "p90_absolute_error_db": 2.868843746227112,
+          "backscatter_absolute_error_db": 1.9116376655398526,
+          "fdtd_backscatter_dbm": -3.0015470186420874,
+          "reference_backscatter_dbm": -4.91318468418194,
+          "frequency_hz": 2000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.3538448728651423,
+          "p90_absolute_error_db": 0.7335848041214311,
+          "backscatter_absolute_error_db": 0.8843215589001967,
+          "fdtd_backscatter_dbm": -4.087723352257033,
+          "reference_backscatter_dbm": -4.97204491115723,
+          "frequency_hz": 3000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.4621577349057421,
+          "p90_absolute_error_db": 1.2950837330136535,
+          "backscatter_absolute_error_db": 0.577107609913088,
+          "fdtd_backscatter_dbm": -4.417725510579508,
+          "reference_backscatter_dbm": -4.994833120492596,
+          "frequency_hz": 4000000000.0
+        }
+      ],
+      "elapsed_seconds": 2.1203432083129883
+    },
+    {
+      "key": "pec_c20_t4.5_m0.5",
+      "model": "pec",
+      "cells_per_lambda": 20,
+      "time_factor": 4.5,
+      "contour_margin_lambda": 0.5,
+      "discretization": {
+        "ds_m": 0.003747405725,
+        "r_cells": 27,
+        "effective_radius_m": 0.101179954575,
+        "tf_margin_cells": 46,
+        "contour_margin_cells": 10,
+        "source_offset_cells": 40,
+        "pml_cells": 12,
+        "nx": 200,
+        "ny": 200,
+        "nsteps": 960
+      },
+      "solver_info": {
+        "ds": 0.003747405725,
+        "dt": 8.750446417183525e-12,
+        "nx": 200,
+        "ny": 200,
+        "r_cells": 27,
+        "nsteps": 960,
+        "contour_residual": 0.0012659168275093206,
+        "peak_incident_field": 0.7172731409046811,
+        "normalized_contour_residual": 0.0017649020370575246
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 0.5847727895599465,
+          "p90_absolute_error_db": 2.069460600015125,
+          "backscatter_absolute_error_db": 0.38684019630954136,
+          "fdtd_backscatter_dbm": -5.300024880491482,
+          "reference_backscatter_dbm": -4.91318468418194,
+          "frequency_hz": 2000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.20256185125389417,
+          "p90_absolute_error_db": 0.9116924943161715,
+          "backscatter_absolute_error_db": 0.12943111363850968,
+          "fdtd_backscatter_dbm": -5.101476024795739,
+          "reference_backscatter_dbm": -4.97204491115723,
+          "frequency_hz": 3000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.3879163169726952,
+          "p90_absolute_error_db": 0.9559937504200546,
+          "backscatter_absolute_error_db": 0.19953160732783493,
+          "fdtd_backscatter_dbm": -5.194364727820431,
+          "reference_backscatter_dbm": -4.994833120492596,
+          "frequency_hz": 4000000000.0
+        }
+      ],
+      "elapsed_seconds": 2.330606698989868
+    },
+    {
+      "key": "pec_c20_t4.5_m0.75",
+      "model": "pec",
+      "cells_per_lambda": 20,
+      "time_factor": 4.5,
+      "contour_margin_lambda": 0.75,
+      "discretization": {
+        "ds_m": 0.003747405725,
+        "r_cells": 27,
+        "effective_radius_m": 0.101179954575,
+        "tf_margin_cells": 46,
+        "contour_margin_cells": 15,
+        "source_offset_cells": 40,
+        "pml_cells": 12,
+        "nx": 210,
+        "ny": 210,
+        "nsteps": 1005
+      },
+      "solver_info": {
+        "ds": 0.003747405725,
+        "dt": 8.750446417183525e-12,
+        "nx": 210,
+        "ny": 210,
+        "r_cells": 27,
+        "nsteps": 1005,
+        "contour_residual": 0.0013253463818276238,
+        "peak_incident_field": 0.7200713872372396,
+        "normalized_contour_residual": 0.001840576372452036
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 1.4187897756973995,
+          "p90_absolute_error_db": 3.074683050690041,
+          "backscatter_absolute_error_db": 1.7582873763269335,
+          "fdtd_backscatter_dbm": -3.1548973078550064,
+          "reference_backscatter_dbm": -4.91318468418194,
+          "frequency_hz": 2000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.36393211637380507,
+          "p90_absolute_error_db": 0.7280903792074522,
+          "backscatter_absolute_error_db": 0.8655597548518565,
+          "fdtd_backscatter_dbm": -4.106485156305373,
+          "reference_backscatter_dbm": -4.97204491115723,
+          "frequency_hz": 3000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.47029703360681885,
+          "p90_absolute_error_db": 1.3251763454575043,
+          "backscatter_absolute_error_db": 0.5989753776048795,
+          "fdtd_backscatter_dbm": -4.395857742887717,
+          "reference_backscatter_dbm": -4.994833120492596,
+          "frequency_hz": 4000000000.0
+        }
+      ],
+      "elapsed_seconds": 2.9703831672668457
+    },
+    {
+      "key": "pec_c30_t3_m0.5",
+      "model": "pec",
+      "cells_per_lambda": 30,
+      "time_factor": 3.0,
+      "contour_margin_lambda": 0.5,
+      "discretization": {
+        "ds_m": 0.0024982704833333333,
+        "r_cells": 40,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 69,
+        "contour_margin_cells": 15,
+        "source_offset_cells": 60,
+        "pml_cells": 12,
+        "nx": 282,
+        "ny": 282,
+        "nsteps": 905
+      },
+      "solver_info": {
+        "ds": 0.0024982704833333333,
+        "dt": 5.833630944789016e-12,
+        "nx": 282,
+        "ny": 282,
+        "r_cells": 40,
+        "nsteps": 905,
+        "contour_residual": 0.00562963142697701,
+        "peak_incident_field": 0.7174008981180544,
+        "normalized_contour_residual": 0.007847260076959935
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 1.7751519908690903,
+          "p90_absolute_error_db": 3.0712265932356826,
+          "backscatter_absolute_error_db": 3.0580118411635,
+          "fdtd_backscatter_dbm": -7.971196525345441,
+          "reference_backscatter_dbm": -4.91318468418194,
+          "frequency_hz": 2000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.42128830252451427,
+          "p90_absolute_error_db": 2.3837910485873928,
+          "backscatter_absolute_error_db": 0.4648636353207338,
+          "fdtd_backscatter_dbm": -5.436908546477963,
+          "reference_backscatter_dbm": -4.97204491115723,
+          "frequency_hz": 3000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.4801843170998015,
+          "p90_absolute_error_db": 1.120806811647753,
+          "backscatter_absolute_error_db": 0.5294904117120443,
+          "fdtd_backscatter_dbm": -4.465342708780551,
+          "reference_backscatter_dbm": -4.994833120492596,
+          "frequency_hz": 4000000000.0
+        }
+      ],
+      "elapsed_seconds": 5.572826862335205
+    },
+    {
+      "key": "pec_c30_t3_m0.75",
+      "model": "pec",
+      "cells_per_lambda": 30,
+      "time_factor": 3.0,
+      "contour_margin_lambda": 0.75,
+      "discretization": {
+        "ds_m": 0.0024982704833333333,
+        "r_cells": 40,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 69,
+        "contour_margin_cells": 22,
+        "source_offset_cells": 60,
+        "pml_cells": 12,
+        "nx": 296,
+        "ny": 296,
+        "nsteps": 947
+      },
+      "solver_info": {
+        "ds": 0.0024982704833333333,
+        "dt": 5.833630944789016e-12,
+        "nx": 296,
+        "ny": 296,
+        "r_cells": 40,
+        "nsteps": 947,
+        "contour_residual": 0.006286884454927866,
+        "peak_incident_field": 0.7174279567653661,
+        "normalized_contour_residual": 0.008763088189751132
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 0.7339501995385717,
+          "p90_absolute_error_db": 3.3291980677054105,
+          "backscatter_absolute_error_db": 0.06431469755161913,
+          "fdtd_backscatter_dbm": -4.977499381733559,
+          "reference_backscatter_dbm": -4.91318468418194,
+          "frequency_hz": 2000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.4341468295046224,
+          "p90_absolute_error_db": 1.4977492835729063,
+          "backscatter_absolute_error_db": 0.6555692680515328,
+          "fdtd_backscatter_dbm": -4.316475643105697,
+          "reference_backscatter_dbm": -4.97204491115723,
+          "frequency_hz": 3000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.3342975185834188,
+          "p90_absolute_error_db": 0.9086099100213985,
+          "backscatter_absolute_error_db": 0.21696160158336303,
+          "fdtd_backscatter_dbm": -5.211794722075958,
+          "reference_backscatter_dbm": -4.994833120492596,
+          "frequency_hz": 4000000000.0
+        }
+      ],
+      "elapsed_seconds": 5.339155912399292
+    },
+    {
+      "key": "pec_c30_t4.5_m0.5",
+      "model": "pec",
+      "cells_per_lambda": 30,
+      "time_factor": 4.5,
+      "contour_margin_lambda": 0.5,
+      "discretization": {
+        "ds_m": 0.0024982704833333333,
+        "r_cells": 40,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 69,
+        "contour_margin_cells": 15,
+        "source_offset_cells": 60,
+        "pml_cells": 12,
+        "nx": 282,
+        "ny": 282,
+        "nsteps": 1332
+      },
+      "solver_info": {
+        "ds": 0.0024982704833333333,
+        "dt": 5.833630944789016e-12,
+        "nx": 282,
+        "ny": 282,
+        "r_cells": 40,
+        "nsteps": 1332,
+        "contour_residual": 0.0038031231872043604,
+        "peak_incident_field": 0.7174008981180544,
+        "normalized_contour_residual": 0.005301252336289275
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 1.2927690775892278,
+          "p90_absolute_error_db": 3.2659210410802597,
+          "backscatter_absolute_error_db": 2.134747305845896,
+          "fdtd_backscatter_dbm": -7.047931990027836,
+          "reference_backscatter_dbm": -4.91318468418194,
+          "frequency_hz": 2000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.30431092785236646,
+          "p90_absolute_error_db": 2.1447856352002357,
+          "backscatter_absolute_error_db": 0.213397852826122,
+          "fdtd_backscatter_dbm": -5.185442763983351,
+          "reference_backscatter_dbm": -4.97204491115723,
+          "frequency_hz": 3000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.48256190477685734,
+          "p90_absolute_error_db": 1.1384263555068395,
+          "backscatter_absolute_error_db": 0.4806875127442132,
+          "fdtd_backscatter_dbm": -4.514145607748382,
+          "reference_backscatter_dbm": -4.994833120492596,
+          "frequency_hz": 4000000000.0
+        }
+      ],
+      "elapsed_seconds": 7.588230848312378
+    },
+    {
+      "key": "pec_c30_t4.5_m0.75",
+      "model": "pec",
+      "cells_per_lambda": 30,
+      "time_factor": 4.5,
+      "contour_margin_lambda": 0.75,
+      "discretization": {
+        "ds_m": 0.0024982704833333333,
+        "r_cells": 40,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 69,
+        "contour_margin_cells": 22,
+        "source_offset_cells": 60,
+        "pml_cells": 12,
+        "nx": 296,
+        "ny": 296,
+        "nsteps": 1396
+      },
+      "solver_info": {
+        "ds": 0.0024982704833333333,
+        "dt": 5.833630944789016e-12,
+        "nx": 296,
+        "ny": 296,
+        "r_cells": 40,
+        "nsteps": 1396,
+        "contour_residual": 0.003004233747604358,
+        "peak_incident_field": 0.7174279567653661,
+        "normalized_contour_residual": 0.004187505824486414
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 1.0957303415078665,
+          "p90_absolute_error_db": 3.3755428950150264,
+          "backscatter_absolute_error_db": 0.09560795035959158,
+          "fdtd_backscatter_dbm": -4.8175767338223485,
+          "reference_backscatter_dbm": -4.91318468418194,
+          "frequency_hz": 2000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.47473930159097927,
+          "p90_absolute_error_db": 1.5155023078416199,
+          "backscatter_absolute_error_db": 0.9306830361006071,
+          "fdtd_backscatter_dbm": -4.041361875056622,
+          "reference_backscatter_dbm": -4.97204491115723,
+          "frequency_hz": 3000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.330439795227463,
+          "p90_absolute_error_db": 0.9252983476108766,
+          "backscatter_absolute_error_db": 0.2708387394349642,
+          "fdtd_backscatter_dbm": -5.265671859927561,
+          "reference_backscatter_dbm": -4.994833120492596,
+          "frequency_hz": 4000000000.0
+        }
+      ],
+      "elapsed_seconds": 7.645123243331909
+    },
+    {
+      "key": "pec_c45_t3_m0.5",
+      "model": "pec",
+      "cells_per_lambda": 45,
+      "time_factor": 3.0,
+      "contour_margin_lambda": 0.5,
+      "discretization": {
+        "ds_m": 0.0016655136555555556,
+        "r_cells": 60,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 103,
+        "contour_margin_cells": 22,
+        "source_offset_cells": 90,
+        "pml_cells": 12,
+        "nx": 404,
+        "ny": 404,
+        "nsteps": 1275
+      },
+      "solver_info": {
+        "ds": 0.0016655136555555556,
+        "dt": 3.889087296526011e-12,
+        "nx": 404,
+        "ny": 404,
+        "r_cells": 60,
+        "nsteps": 1275,
+        "contour_residual": 0.013958014191352492,
+        "peak_incident_field": 0.713863951706318,
+        "normalized_contour_residual": 0.019552765142418604
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 0.632731221286837,
+          "p90_absolute_error_db": 2.9136415495261945,
+          "backscatter_absolute_error_db": 0.5208914884154826,
+          "fdtd_backscatter_dbm": -5.434076172597423,
+          "reference_backscatter_dbm": -4.91318468418194,
+          "frequency_hz": 2000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.5420169316685499,
+          "p90_absolute_error_db": 3.6519502544882028,
+          "backscatter_absolute_error_db": 0.09414574959753343,
+          "fdtd_backscatter_dbm": -4.8778991615596965,
+          "reference_backscatter_dbm": -4.97204491115723,
+          "frequency_hz": 3000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.7388551459470909,
+          "p90_absolute_error_db": 1.4800442979287445,
+          "backscatter_absolute_error_db": 1.199950912900388,
+          "fdtd_backscatter_dbm": -3.7948822075922077,
+          "reference_backscatter_dbm": -4.994833120492596,
+          "frequency_hz": 4000000000.0
+        }
+      ],
+      "elapsed_seconds": 22.18929147720337
+    },
+    {
+      "key": "pec_c45_t3_m0.75",
+      "model": "pec",
+      "cells_per_lambda": 45,
+      "time_factor": 3.0,
+      "contour_margin_lambda": 0.75,
+      "discretization": {
+        "ds_m": 0.0016655136555555556,
+        "r_cells": 60,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 103,
+        "contour_margin_cells": 34,
+        "source_offset_cells": 90,
+        "pml_cells": 12,
+        "nx": 428,
+        "ny": 428,
+        "nsteps": 1347
+      },
+      "solver_info": {
+        "ds": 0.0016655136555555556,
+        "dt": 3.889087296526011e-12,
+        "nx": 428,
+        "ny": 428,
+        "r_cells": 60,
+        "nsteps": 1347,
+        "contour_residual": 0.008486189766304764,
+        "peak_incident_field": 0.7141813965154961,
+        "normalized_contour_residual": 0.011882401036640044
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 2.2119547316316295,
+          "p90_absolute_error_db": 3.4948723855655155,
+          "backscatter_absolute_error_db": 3.6405824275506022,
+          "fdtd_backscatter_dbm": -8.553767111732542,
+          "reference_backscatter_dbm": -4.91318468418194,
+          "frequency_hz": 2000000000.0
+        },
+        {
+          "median_absolute_error_db": 1.0962826296940011,
+          "p90_absolute_error_db": 2.593271106334128,
+          "backscatter_absolute_error_db": 1.632265794156429,
+          "fdtd_backscatter_dbm": -6.604310705313658,
+          "reference_backscatter_dbm": -4.97204491115723,
+          "frequency_hz": 3000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.623128918762752,
+          "p90_absolute_error_db": 1.904122989737045,
+          "backscatter_absolute_error_db": 0.6703043694451306,
+          "fdtd_backscatter_dbm": -4.324528751047466,
+          "reference_backscatter_dbm": -4.994833120492596,
+          "frequency_hz": 4000000000.0
+        }
+      ],
+      "elapsed_seconds": 25.42943286895752
+    },
+    {
+      "key": "pec_c45_t4.5_m0.5",
+      "model": "pec",
+      "cells_per_lambda": 45,
+      "time_factor": 4.5,
+      "contour_margin_lambda": 0.5,
+      "discretization": {
+        "ds_m": 0.0016655136555555556,
+        "r_cells": 60,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 103,
+        "contour_margin_cells": 22,
+        "source_offset_cells": 90,
+        "pml_cells": 12,
+        "nx": 404,
+        "ny": 404,
+        "nsteps": 1887
+      },
+      "solver_info": {
+        "ds": 0.0016655136555555556,
+        "dt": 3.889087296526011e-12,
+        "nx": 404,
+        "ny": 404,
+        "r_cells": 60,
+        "nsteps": 1887,
+        "contour_residual": 0.007672891671084463,
+        "peak_incident_field": 0.713863951706318,
+        "normalized_contour_residual": 0.010748394918589577
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 0.5873385134229213,
+          "p90_absolute_error_db": 3.065913117165562,
+          "backscatter_absolute_error_db": 0.5675930823018842,
+          "fdtd_backscatter_dbm": -5.480777766483824,
+          "reference_backscatter_dbm": -4.91318468418194,
+          "frequency_hz": 2000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.5384048821503467,
+          "p90_absolute_error_db": 3.891914169796027,
+          "backscatter_absolute_error_db": 0.4594404311793623,
+          "fdtd_backscatter_dbm": -5.431485342336591,
+          "reference_backscatter_dbm": -4.97204491115723,
+          "frequency_hz": 3000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.9700192980789961,
+          "p90_absolute_error_db": 1.6571877433311868,
+          "backscatter_absolute_error_db": 1.2715264431215605,
+          "fdtd_backscatter_dbm": -3.7233066773710357,
+          "reference_backscatter_dbm": -4.994833120492596,
+          "frequency_hz": 4000000000.0
+        }
+      ],
+      "elapsed_seconds": 32.16502285003662
+    },
+    {
+      "key": "pec_c45_t4.5_m0.75",
+      "model": "pec",
+      "cells_per_lambda": 45,
+      "time_factor": 4.5,
+      "contour_margin_lambda": 0.75,
+      "discretization": {
+        "ds_m": 0.0016655136555555556,
+        "r_cells": 60,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 103,
+        "contour_margin_cells": 34,
+        "source_offset_cells": 90,
+        "pml_cells": 12,
+        "nx": 428,
+        "ny": 428,
+        "nsteps": 1996
+      },
+      "solver_info": {
+        "ds": 0.0016655136555555556,
+        "dt": 3.889087296526011e-12,
+        "nx": 428,
+        "ny": 428,
+        "r_cells": 60,
+        "nsteps": 1996,
+        "contour_residual": 0.006436531653460116,
+        "peak_incident_field": 0.7141813965154961,
+        "normalized_contour_residual": 0.009012460538546749
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 2.5365281786695415,
+          "p90_absolute_error_db": 4.325411793097108,
+          "backscatter_absolute_error_db": 5.672938529911725,
+          "fdtd_backscatter_dbm": -10.586123214093666,
+          "reference_backscatter_dbm": -4.91318468418194,
+          "frequency_hz": 2000000000.0
+        },
+        {
+          "median_absolute_error_db": 1.311390635320155,
+          "p90_absolute_error_db": 2.7128927630297395,
+          "backscatter_absolute_error_db": 2.2743501455842,
+          "fdtd_backscatter_dbm": -7.246395056741429,
+          "reference_backscatter_dbm": -4.97204491115723,
+          "frequency_hz": 3000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.7151579813425425,
+          "p90_absolute_error_db": 1.8464925290000658,
+          "backscatter_absolute_error_db": 1.0505053329673015,
+          "fdtd_backscatter_dbm": -3.9443277875252947,
+          "reference_backscatter_dbm": -4.994833120492596,
+          "frequency_hz": 4000000000.0
+        }
+      ],
+      "elapsed_seconds": 38.70291709899902
+    },
+    {
+      "key": "pec_c60_t3_m0.5",
+      "model": "pec",
+      "cells_per_lambda": 60,
+      "time_factor": 3.0,
+      "contour_margin_lambda": 0.5,
+      "discretization": {
+        "ds_m": 0.0012491352416666667,
+        "r_cells": 80,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 138,
+        "contour_margin_cells": 30,
+        "source_offset_cells": 120,
+        "pml_cells": 12,
+        "nx": 530,
+        "ny": 530,
+        "nsteps": 1657
+      },
+      "solver_info": {
+        "ds": 0.0012491352416666667,
+        "dt": 2.916815472394508e-12,
+        "nx": 530,
+        "ny": 530,
+        "r_cells": 80,
+        "nsteps": 1657,
+        "contour_residual": 0.010562585509712005,
+        "peak_incident_field": 0.7129614715352621,
+        "normalized_contour_residual": 0.01481508599190776
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 0.42028250093509906,
+          "p90_absolute_error_db": 2.8231892980474083,
+          "backscatter_absolute_error_db": 0.13759821015075047,
+          "fdtd_backscatter_dbm": -4.77558647403119,
+          "reference_backscatter_dbm": -4.91318468418194,
+          "frequency_hz": 2000000000.0
+        },
+        {
+          "median_absolute_error_db": 1.0016253483677344,
+          "p90_absolute_error_db": 3.9153956400874734,
+          "backscatter_absolute_error_db": 1.0865566771290265,
+          "fdtd_backscatter_dbm": -3.8854882340282026,
+          "reference_backscatter_dbm": -4.97204491115723,
+          "frequency_hz": 3000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.9393636461868786,
+          "p90_absolute_error_db": 2.201024851813598,
+          "backscatter_absolute_error_db": 1.591804030039727,
+          "fdtd_backscatter_dbm": -3.4030290904528693,
+          "reference_backscatter_dbm": -4.994833120492596,
+          "frequency_hz": 4000000000.0
+        }
+      ],
+      "elapsed_seconds": 47.77824306488037
+    },
+    {
+      "key": "pec_c60_t3_m0.75",
+      "model": "pec",
+      "cells_per_lambda": 60,
+      "time_factor": 3.0,
+      "contour_margin_lambda": 0.75,
+      "discretization": {
+        "ds_m": 0.0012491352416666667,
+        "r_cells": 80,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 138,
+        "contour_margin_cells": 45,
+        "source_offset_cells": 120,
+        "pml_cells": 12,
+        "nx": 560,
+        "ny": 560,
+        "nsteps": 1747
+      },
+      "solver_info": {
+        "ds": 0.0012491352416666667,
+        "dt": 2.916815472394508e-12,
+        "nx": 560,
+        "ny": 560,
+        "r_cells": 80,
+        "nsteps": 1747,
+        "contour_residual": 0.01901065926285611,
+        "peak_incident_field": 0.7126641579416316,
+        "normalized_contour_residual": 0.026675481081810087
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 2.2276639833698813,
+          "p90_absolute_error_db": 3.970460291883965,
+          "backscatter_absolute_error_db": 4.327501531904146,
+          "fdtd_backscatter_dbm": -9.240686216086086,
+          "reference_backscatter_dbm": -4.91318468418194,
+          "frequency_hz": 2000000000.0
+        },
+        {
+          "median_absolute_error_db": 1.1842994433022362,
+          "p90_absolute_error_db": 3.0986167091819175,
+          "backscatter_absolute_error_db": 2.1560360865057504,
+          "fdtd_backscatter_dbm": -7.128080997662981,
+          "reference_backscatter_dbm": -4.97204491115723,
+          "frequency_hz": 3000000000.0
+        },
+        {
+          "median_absolute_error_db": 1.2296615511061217,
+          "p90_absolute_error_db": 3.288853945971691,
+          "backscatter_absolute_error_db": 1.4399141368327446,
+          "fdtd_backscatter_dbm": -6.43474725732534,
+          "reference_backscatter_dbm": -4.994833120492596,
+          "frequency_hz": 4000000000.0
+        }
+      ],
+      "elapsed_seconds": 54.31122303009033
+    },
+    {
+      "key": "pec_c60_t4.5_m0.5",
+      "model": "pec",
+      "cells_per_lambda": 60,
+      "time_factor": 4.5,
+      "contour_margin_lambda": 0.5,
+      "discretization": {
+        "ds_m": 0.0012491352416666667,
+        "r_cells": 80,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 138,
+        "contour_margin_cells": 30,
+        "source_offset_cells": 120,
+        "pml_cells": 12,
+        "nx": 530,
+        "ny": 530,
+        "nsteps": 2460
+      },
+      "solver_info": {
+        "ds": 0.0012491352416666667,
+        "dt": 2.916815472394508e-12,
+        "nx": 530,
+        "ny": 530,
+        "r_cells": 80,
+        "nsteps": 2460,
+        "contour_residual": 0.01224093494352952,
+        "peak_incident_field": 0.7129614715352621,
+        "normalized_contour_residual": 0.01716913947281105
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 0.6082872481968509,
+          "p90_absolute_error_db": 2.55519812409345,
+          "backscatter_absolute_error_db": 0.6159306452908374,
+          "fdtd_backscatter_dbm": -5.529115329472778,
+          "reference_backscatter_dbm": -4.91318468418194,
+          "frequency_hz": 2000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.8193456041588885,
+          "p90_absolute_error_db": 4.384297400426426,
+          "backscatter_absolute_error_db": 0.8432298202138524,
+          "fdtd_backscatter_dbm": -4.128815090943378,
+          "reference_backscatter_dbm": -4.97204491115723,
+          "frequency_hz": 3000000000.0
+        },
+        {
+          "median_absolute_error_db": 1.1247900516762321,
+          "p90_absolute_error_db": 2.193904815293703,
+          "backscatter_absolute_error_db": 1.2027126411804103,
+          "fdtd_backscatter_dbm": -3.792120479312186,
+          "reference_backscatter_dbm": -4.994833120492596,
+          "frequency_hz": 4000000000.0
+        }
+      ],
+      "elapsed_seconds": 69.65208697319031
+    },
+    {
+      "key": "pec_c60_t4.5_m0.75",
+      "model": "pec",
+      "cells_per_lambda": 60,
+      "time_factor": 4.5,
+      "contour_margin_lambda": 0.75,
+      "discretization": {
+        "ds_m": 0.0012491352416666667,
+        "r_cells": 80,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 138,
+        "contour_margin_cells": 45,
+        "source_offset_cells": 120,
+        "pml_cells": 12,
+        "nx": 560,
+        "ny": 560,
+        "nsteps": 2596
+      },
+      "solver_info": {
+        "ds": 0.0012491352416666667,
+        "dt": 2.916815472394508e-12,
+        "nx": 560,
+        "ny": 560,
+        "r_cells": 80,
+        "nsteps": 2596,
+        "contour_residual": 0.009626019620423733,
+        "peak_incident_field": 0.7126641579416316,
+        "normalized_contour_residual": 0.013507090981292368
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 1.937927256195583,
+          "p90_absolute_error_db": 4.1300515550941865,
+          "backscatter_absolute_error_db": 4.399676509416887,
+          "fdtd_backscatter_dbm": -9.312861193598827,
+          "reference_backscatter_dbm": -4.91318468418194,
+          "frequency_hz": 2000000000.0
+        },
+        {
+          "median_absolute_error_db": 1.1736193565969588,
+          "p90_absolute_error_db": 2.7230559086739703,
+          "backscatter_absolute_error_db": 2.254668984692283,
+          "fdtd_backscatter_dbm": -7.226713895849514,
+          "reference_backscatter_dbm": -4.97204491115723,
+          "frequency_hz": 3000000000.0
+        },
+        {
+          "median_absolute_error_db": 1.2464173853303477,
+          "p90_absolute_error_db": 2.921414604571993,
+          "backscatter_absolute_error_db": 1.6495952698412155,
+          "fdtd_backscatter_dbm": -6.644428390333812,
+          "reference_backscatter_dbm": -4.994833120492596,
+          "frequency_hz": 4000000000.0
+        }
+      ],
+      "elapsed_seconds": 85.38983011245728
+    },
+    {
+      "key": "drude_c20_t3_m0.5",
+      "model": "drude",
+      "cells_per_lambda": 20,
+      "time_factor": 3.0,
+      "contour_margin_lambda": 0.5,
+      "discretization": {
+        "ds_m": 0.0024982704833333333,
+        "r_cells": 40,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 46,
+        "contour_margin_cells": 10,
+        "source_offset_cells": 40,
+        "pml_cells": 12,
+        "nx": 226,
+        "ny": 226,
+        "nsteps": 735
+      },
+      "solver_info": {
+        "ds": 0.0024982704833333333,
+        "dt": 5.833630944789016e-12,
+        "nx": 226,
+        "ny": 226,
+        "r_cells": 40,
+        "nsteps": 735,
+        "contour_residual": 0.0024062427823722914,
+        "peak_incident_field": 0.7196254975198326,
+        "normalized_contour_residual": 0.0033437430867379408
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 0.4174846325002413,
+          "p90_absolute_error_db": 1.5805681152387336,
+          "backscatter_absolute_error_db": 2.263578612996189,
+          "fdtd_backscatter_dbm": -8.621494106252797,
+          "reference_backscatter_dbm": -10.885072719248985,
+          "frequency_hz": 4000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.5800861098573534,
+          "p90_absolute_error_db": 1.5710896378052397,
+          "backscatter_absolute_error_db": 3.226271026478251,
+          "fdtd_backscatter_dbm": -20.632996122393784,
+          "reference_backscatter_dbm": -17.406725095915537,
+          "frequency_hz": 6000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.6441693182784114,
+          "p90_absolute_error_db": 2.838897434124046,
+          "backscatter_absolute_error_db": 5.490955774257069,
+          "fdtd_backscatter_dbm": -18.1366079437038,
+          "reference_backscatter_dbm": -23.627563717960868,
+          "frequency_hz": 8000000000.0
+        }
+      ],
+      "elapsed_seconds": 2.2195186614990234
+    },
+    {
+      "key": "drude_c20_t3_m0.75",
+      "model": "drude",
+      "cells_per_lambda": 20,
+      "time_factor": 3.0,
+      "contour_margin_lambda": 0.75,
+      "discretization": {
+        "ds_m": 0.0024982704833333333,
+        "r_cells": 40,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 46,
+        "contour_margin_cells": 15,
+        "source_offset_cells": 40,
+        "pml_cells": 12,
+        "nx": 236,
+        "ny": 236,
+        "nsteps": 766
+      },
+      "solver_info": {
+        "ds": 0.0024982704833333333,
+        "dt": 5.833630944789016e-12,
+        "nx": 236,
+        "ny": 236,
+        "r_cells": 40,
+        "nsteps": 766,
+        "contour_residual": 0.0023577810068819037,
+        "peak_incident_field": 0.7160629156129095,
+        "normalized_contour_residual": 0.003292700900260665
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 0.3616912663125119,
+          "p90_absolute_error_db": 1.038670764268131,
+          "backscatter_absolute_error_db": 0.21443688928579366,
+          "fdtd_backscatter_dbm": -10.67063582996319,
+          "reference_backscatter_dbm": -10.885072719248985,
+          "frequency_hz": 4000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.4205765592844163,
+          "p90_absolute_error_db": 1.73251866354852,
+          "backscatter_absolute_error_db": 3.8836171912944675,
+          "fdtd_backscatter_dbm": -13.523107904621067,
+          "reference_backscatter_dbm": -17.406725095915537,
+          "frequency_hz": 6000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.7192658540284371,
+          "p90_absolute_error_db": 2.5427621743607416,
+          "backscatter_absolute_error_db": 0.2960780977927269,
+          "fdtd_backscatter_dbm": -23.331485620168145,
+          "reference_backscatter_dbm": -23.627563717960868,
+          "frequency_hz": 8000000000.0
+        }
+      ],
+      "elapsed_seconds": 2.876800537109375
+    },
+    {
+      "key": "drude_c20_t4.5_m0.5",
+      "model": "drude",
+      "cells_per_lambda": 20,
+      "time_factor": 4.5,
+      "contour_margin_lambda": 0.5,
+      "discretization": {
+        "ds_m": 0.0024982704833333333,
+        "r_cells": 40,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 46,
+        "contour_margin_cells": 10,
+        "source_offset_cells": 40,
+        "pml_cells": 12,
+        "nx": 226,
+        "ny": 226,
+        "nsteps": 1078
+      },
+      "solver_info": {
+        "ds": 0.0024982704833333333,
+        "dt": 5.833630944789016e-12,
+        "nx": 226,
+        "ny": 226,
+        "r_cells": 40,
+        "nsteps": 1078,
+        "contour_residual": 0.0012286277066184733,
+        "peak_incident_field": 0.7196254975198326,
+        "normalized_contour_residual": 0.0017073154173287374
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 0.4129600914751353,
+          "p90_absolute_error_db": 1.5386844906845445,
+          "backscatter_absolute_error_db": 2.2423785619436143,
+          "fdtd_backscatter_dbm": -8.642694157305371,
+          "reference_backscatter_dbm": -10.885072719248985,
+          "frequency_hz": 4000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.572138703817338,
+          "p90_absolute_error_db": 1.5459335240277825,
+          "backscatter_absolute_error_db": 3.3416054390189376,
+          "fdtd_backscatter_dbm": -20.748330534934475,
+          "reference_backscatter_dbm": -17.406725095915537,
+          "frequency_hz": 6000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.645102966615793,
+          "p90_absolute_error_db": 2.900236211690542,
+          "backscatter_absolute_error_db": 5.4376148213444475,
+          "fdtd_backscatter_dbm": -18.189948896616425,
+          "reference_backscatter_dbm": -23.627563717960868,
+          "frequency_hz": 8000000000.0
+        }
+      ],
+      "elapsed_seconds": 3.3331549167633057
+    },
+    {
+      "key": "drude_c20_t4.5_m0.75",
+      "model": "drude",
+      "cells_per_lambda": 20,
+      "time_factor": 4.5,
+      "contour_margin_lambda": 0.75,
+      "discretization": {
+        "ds_m": 0.0024982704833333333,
+        "r_cells": 40,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 46,
+        "contour_margin_cells": 15,
+        "source_offset_cells": 40,
+        "pml_cells": 12,
+        "nx": 236,
+        "ny": 236,
+        "nsteps": 1123
+      },
+      "solver_info": {
+        "ds": 0.0024982704833333333,
+        "dt": 5.833630944789016e-12,
+        "nx": 236,
+        "ny": 236,
+        "r_cells": 40,
+        "nsteps": 1123,
+        "contour_residual": 0.001018463153440468,
+        "peak_incident_field": 0.7160629156129095,
+        "normalized_contour_residual": 0.001422309592123928
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 0.3787648188332927,
+          "p90_absolute_error_db": 1.0995170586351302,
+          "backscatter_absolute_error_db": 0.29775106859079575,
+          "fdtd_backscatter_dbm": -10.58732165065819,
+          "reference_backscatter_dbm": -10.885072719248985,
+          "frequency_hz": 4000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.42507616864897324,
+          "p90_absolute_error_db": 1.737189756112806,
+          "backscatter_absolute_error_db": 3.8541787906963334,
+          "fdtd_backscatter_dbm": -13.552546305219204,
+          "reference_backscatter_dbm": -17.406725095915537,
+          "frequency_hz": 6000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.7249213149026417,
+          "p90_absolute_error_db": 2.5415111846338845,
+          "backscatter_absolute_error_db": 0.29298165816590876,
+          "fdtd_backscatter_dbm": -23.334582059794965,
+          "reference_backscatter_dbm": -23.627563717960868,
+          "frequency_hz": 8000000000.0
+        }
+      ],
+      "elapsed_seconds": 4.177264928817749
+    },
+    {
+      "key": "drude_c30_t3_m0.5",
+      "model": "drude",
+      "cells_per_lambda": 30,
+      "time_factor": 3.0,
+      "contour_margin_lambda": 0.5,
+      "discretization": {
+        "ds_m": 0.0016655136555555556,
+        "r_cells": 60,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 69,
+        "contour_margin_cells": 15,
+        "source_offset_cells": 60,
+        "pml_cells": 12,
+        "nx": 322,
+        "ny": 322,
+        "nsteps": 1026
+      },
+      "solver_info": {
+        "ds": 0.0016655136555555556,
+        "dt": 3.889087296526011e-12,
+        "nx": 322,
+        "ny": 322,
+        "r_cells": 60,
+        "nsteps": 1026,
+        "contour_residual": 0.00565179952251068,
+        "peak_incident_field": 0.7162040045945364,
+        "normalized_contour_residual": 0.007891326334750565
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 1.3193742344103068,
+          "p90_absolute_error_db": 2.568916743289727,
+          "backscatter_absolute_error_db": 1.842138520757553,
+          "fdtd_backscatter_dbm": -12.727211240006538,
+          "reference_backscatter_dbm": -10.885072719248985,
+          "frequency_hz": 4000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.40635256052545926,
+          "p90_absolute_error_db": 1.4436669151809132,
+          "backscatter_absolute_error_db": 1.5210107208152865,
+          "fdtd_backscatter_dbm": -18.927735816730824,
+          "reference_backscatter_dbm": -17.406725095915537,
+          "frequency_hz": 6000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.6168116980882149,
+          "p90_absolute_error_db": 2.2613603327390175,
+          "backscatter_absolute_error_db": 5.470974663217101,
+          "fdtd_backscatter_dbm": -18.15658905474377,
+          "reference_backscatter_dbm": -23.627563717960868,
+          "frequency_hz": 8000000000.0
+        }
+      ],
+      "elapsed_seconds": 7.856359481811523
+    },
+    {
+      "key": "drude_c30_t3_m0.75",
+      "model": "drude",
+      "cells_per_lambda": 30,
+      "time_factor": 3.0,
+      "contour_margin_lambda": 0.75,
+      "discretization": {
+        "ds_m": 0.0016655136555555556,
+        "r_cells": 60,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 69,
+        "contour_margin_cells": 22,
+        "source_offset_cells": 60,
+        "pml_cells": 12,
+        "nx": 336,
+        "ny": 336,
+        "nsteps": 1069
+      },
+      "solver_info": {
+        "ds": 0.0016655136555555556,
+        "dt": 3.889087296526011e-12,
+        "nx": 336,
+        "ny": 336,
+        "r_cells": 60,
+        "nsteps": 1069,
+        "contour_residual": 0.005152954551092362,
+        "peak_incident_field": 0.7158760578228806,
+        "normalized_contour_residual": 0.007198109916908672
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 0.6506048656273212,
+          "p90_absolute_error_db": 2.308347758225453,
+          "backscatter_absolute_error_db": 2.3432848370646666,
+          "fdtd_backscatter_dbm": -8.541787882184318,
+          "reference_backscatter_dbm": -10.885072719248985,
+          "frequency_hz": 4000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.4586072997223315,
+          "p90_absolute_error_db": 1.5667926340129725,
+          "backscatter_absolute_error_db": 1.9866148061259352,
+          "fdtd_backscatter_dbm": -15.420110289789601,
+          "reference_backscatter_dbm": -17.406725095915537,
+          "frequency_hz": 6000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.44462189401881835,
+          "p90_absolute_error_db": 2.337183837911151,
+          "backscatter_absolute_error_db": 6.950874358456969,
+          "fdtd_backscatter_dbm": -30.57843807641784,
+          "reference_backscatter_dbm": -23.627563717960868,
+          "frequency_hz": 8000000000.0
+        }
+      ],
+      "elapsed_seconds": 8.89205813407898
+    },
+    {
+      "key": "drude_c30_t4.5_m0.5",
+      "model": "drude",
+      "cells_per_lambda": 30,
+      "time_factor": 4.5,
+      "contour_margin_lambda": 0.5,
+      "discretization": {
+        "ds_m": 0.0016655136555555556,
+        "r_cells": 60,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 69,
+        "contour_margin_cells": 15,
+        "source_offset_cells": 60,
+        "pml_cells": 12,
+        "nx": 322,
+        "ny": 322,
+        "nsteps": 1514
+      },
+      "solver_info": {
+        "ds": 0.0016655136555555556,
+        "dt": 3.889087296526011e-12,
+        "nx": 322,
+        "ny": 322,
+        "r_cells": 60,
+        "nsteps": 1514,
+        "contour_residual": 0.0053358620137124255,
+        "peak_incident_field": 0.7162040045945364,
+        "normalized_contour_residual": 0.0074501985181348014
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 1.2363040738552182,
+          "p90_absolute_error_db": 2.486743194681888,
+          "backscatter_absolute_error_db": 2.179740368679342,
+          "fdtd_backscatter_dbm": -13.064813087928327,
+          "reference_backscatter_dbm": -10.885072719248985,
+          "frequency_hz": 4000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.39572670530092235,
+          "p90_absolute_error_db": 1.4800822977602208,
+          "backscatter_absolute_error_db": 1.6210313274156172,
+          "fdtd_backscatter_dbm": -19.027756423331155,
+          "reference_backscatter_dbm": -17.406725095915537,
+          "frequency_hz": 6000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.5760590971879191,
+          "p90_absolute_error_db": 2.2590682986067327,
+          "backscatter_absolute_error_db": 5.384998226963843,
+          "fdtd_backscatter_dbm": -18.242565490997027,
+          "reference_backscatter_dbm": -23.627563717960868,
+          "frequency_hz": 8000000000.0
+        }
+      ],
+      "elapsed_seconds": 12.28017520904541
+    },
+    {
+      "key": "drude_c30_t4.5_m0.75",
+      "model": "drude",
+      "cells_per_lambda": 30,
+      "time_factor": 4.5,
+      "contour_margin_lambda": 0.75,
+      "discretization": {
+        "ds_m": 0.0016655136555555556,
+        "r_cells": 60,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 69,
+        "contour_margin_cells": 22,
+        "source_offset_cells": 60,
+        "pml_cells": 12,
+        "nx": 336,
+        "ny": 336,
+        "nsteps": 1578
+      },
+      "solver_info": {
+        "ds": 0.0016655136555555556,
+        "dt": 3.889087296526011e-12,
+        "nx": 336,
+        "ny": 336,
+        "r_cells": 60,
+        "nsteps": 1578,
+        "contour_residual": 0.0042055505639227875,
+        "peak_incident_field": 0.7158760578228806,
+        "normalized_contour_residual": 0.005874690902099298
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 0.7831572628467791,
+          "p90_absolute_error_db": 2.3346044828886576,
+          "backscatter_absolute_error_db": 2.3471078630732505,
+          "fdtd_backscatter_dbm": -8.537964856175735,
+          "reference_backscatter_dbm": -10.885072719248985,
+          "frequency_hz": 4000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.5525851433320982,
+          "p90_absolute_error_db": 1.6248089108811086,
+          "backscatter_absolute_error_db": 1.8635321067349935,
+          "fdtd_backscatter_dbm": -15.543192989180543,
+          "reference_backscatter_dbm": -17.406725095915537,
+          "frequency_hz": 6000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.42799380667104203,
+          "p90_absolute_error_db": 2.278902846305051,
+          "backscatter_absolute_error_db": 7.21549005515935,
+          "fdtd_backscatter_dbm": -30.84305377312022,
+          "reference_backscatter_dbm": -23.627563717960868,
+          "frequency_hz": 8000000000.0
+        }
+      ],
+      "elapsed_seconds": 12.690005779266357
+    },
+    {
+      "key": "drude_c45_t3_m0.5",
+      "model": "drude",
+      "cells_per_lambda": 45,
+      "time_factor": 3.0,
+      "contour_margin_lambda": 0.5,
+      "discretization": {
+        "ds_m": 0.001110342437037037,
+        "r_cells": 90,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 103,
+        "contour_margin_cells": 22,
+        "source_offset_cells": 90,
+        "pml_cells": 12,
+        "nx": 464,
+        "ny": 464,
+        "nsteps": 1457
+      },
+      "solver_info": {
+        "ds": 0.001110342437037037,
+        "dt": 2.592724864350674e-12,
+        "nx": 464,
+        "ny": 464,
+        "r_cells": 90,
+        "nsteps": 1457,
+        "contour_residual": 0.007396204000671973,
+        "peak_incident_field": 0.7134384389190104,
+        "normalized_contour_residual": 0.01036698276571497
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 0.8542316207557442,
+          "p90_absolute_error_db": 3.1509593804719245,
+          "backscatter_absolute_error_db": 1.5544150386469004,
+          "fdtd_backscatter_dbm": -12.439487757895886,
+          "reference_backscatter_dbm": -10.885072719248985,
+          "frequency_hz": 4000000000.0
+        },
+        {
+          "median_absolute_error_db": 1.0064006239606906,
+          "p90_absolute_error_db": 2.680718426610826,
+          "backscatter_absolute_error_db": 3.289891792070842,
+          "fdtd_backscatter_dbm": -14.116833303844693,
+          "reference_backscatter_dbm": -17.406725095915537,
+          "frequency_hz": 6000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.5880001635612352,
+          "p90_absolute_error_db": 2.443170377767194,
+          "backscatter_absolute_error_db": 1.5299818882495664,
+          "fdtd_backscatter_dbm": -22.097581829711306,
+          "reference_backscatter_dbm": -23.627563717960868,
+          "frequency_hz": 8000000000.0
+        }
+      ],
+      "elapsed_seconds": 33.04166555404663
+    },
+    {
+      "key": "drude_c45_t3_m0.75",
+      "model": "drude",
+      "cells_per_lambda": 45,
+      "time_factor": 3.0,
+      "contour_margin_lambda": 0.75,
+      "discretization": {
+        "ds_m": 0.001110342437037037,
+        "r_cells": 90,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 103,
+        "contour_margin_cells": 34,
+        "source_offset_cells": 90,
+        "pml_cells": 12,
+        "nx": 488,
+        "ny": 488,
+        "nsteps": 1529
+      },
+      "solver_info": {
+        "ds": 0.001110342437037037,
+        "dt": 2.592724864350674e-12,
+        "nx": 488,
+        "ny": 488,
+        "r_cells": 90,
+        "nsteps": 1529,
+        "contour_residual": 0.008361051101342453,
+        "peak_incident_field": 0.7139154696096783,
+        "normalized_contour_residual": 0.011711542132451229
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 1.3863614728733018,
+          "p90_absolute_error_db": 3.8012469910240094,
+          "backscatter_absolute_error_db": 1.074948287558504,
+          "fdtd_backscatter_dbm": -9.81012443169048,
+          "reference_backscatter_dbm": -10.885072719248985,
+          "frequency_hz": 4000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.6706141489335604,
+          "p90_absolute_error_db": 2.1096527595089234,
+          "backscatter_absolute_error_db": 0.3140916042663075,
+          "fdtd_backscatter_dbm": -17.720816700181842,
+          "reference_backscatter_dbm": -17.406725095915537,
+          "frequency_hz": 6000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.61448594261761,
+          "p90_absolute_error_db": 2.6437244631822305,
+          "backscatter_absolute_error_db": 6.07436219104406,
+          "fdtd_backscatter_dbm": -29.701925909004927,
+          "reference_backscatter_dbm": -23.627563717960868,
+          "frequency_hz": 8000000000.0
+        }
+      ],
+      "elapsed_seconds": 38.389156103134155
+    },
+    {
+      "key": "drude_c45_t4.5_m0.5",
+      "model": "drude",
+      "cells_per_lambda": 45,
+      "time_factor": 4.5,
+      "contour_margin_lambda": 0.5,
+      "discretization": {
+        "ds_m": 0.001110342437037037,
+        "r_cells": 90,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 103,
+        "contour_margin_cells": 22,
+        "source_offset_cells": 90,
+        "pml_cells": 12,
+        "nx": 464,
+        "ny": 464,
+        "nsteps": 2160
+      },
+      "solver_info": {
+        "ds": 0.001110342437037037,
+        "dt": 2.592724864350674e-12,
+        "nx": 464,
+        "ny": 464,
+        "r_cells": 90,
+        "nsteps": 2160,
+        "contour_residual": 0.007106097477301001,
+        "peak_incident_field": 0.7134384389190104,
+        "normalized_contour_residual": 0.009960351292632954
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 0.8803361039152646,
+          "p90_absolute_error_db": 2.9533541476566443,
+          "backscatter_absolute_error_db": 1.2725978041522907,
+          "fdtd_backscatter_dbm": -12.157670523401276,
+          "reference_backscatter_dbm": -10.885072719248985,
+          "frequency_hz": 4000000000.0
+        },
+        {
+          "median_absolute_error_db": 1.0497693411597382,
+          "p90_absolute_error_db": 2.6452629667423766,
+          "backscatter_absolute_error_db": 2.822157230231756,
+          "fdtd_backscatter_dbm": -14.58456786568378,
+          "reference_backscatter_dbm": -17.406725095915537,
+          "frequency_hz": 6000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.7208774342557347,
+          "p90_absolute_error_db": 2.4491784308336944,
+          "backscatter_absolute_error_db": 1.4221048055278307,
+          "fdtd_backscatter_dbm": -22.20545891243304,
+          "reference_backscatter_dbm": -23.627563717960868,
+          "frequency_hz": 8000000000.0
+        }
+      ],
+      "elapsed_seconds": 47.37776756286621
+    },
+    {
+      "key": "drude_c45_t4.5_m0.75",
+      "model": "drude",
+      "cells_per_lambda": 45,
+      "time_factor": 4.5,
+      "contour_margin_lambda": 0.75,
+      "discretization": {
+        "ds_m": 0.001110342437037037,
+        "r_cells": 90,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 103,
+        "contour_margin_cells": 34,
+        "source_offset_cells": 90,
+        "pml_cells": 12,
+        "nx": 488,
+        "ny": 488,
+        "nsteps": 2269
+      },
+      "solver_info": {
+        "ds": 0.001110342437037037,
+        "dt": 2.592724864350674e-12,
+        "nx": 488,
+        "ny": 488,
+        "r_cells": 90,
+        "nsteps": 2269,
+        "contour_residual": 0.005045483922474385,
+        "peak_incident_field": 0.7139154696096783,
+        "normalized_contour_residual": 0.007067340794888394
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 1.4365047679235121,
+          "p90_absolute_error_db": 4.336662255502591,
+          "backscatter_absolute_error_db": 1.4055479791747723,
+          "fdtd_backscatter_dbm": -9.479524740074211,
+          "reference_backscatter_dbm": -10.885072719248985,
+          "frequency_hz": 4000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.6102067644271135,
+          "p90_absolute_error_db": 1.8621648511403996,
+          "backscatter_absolute_error_db": 0.1085425472847616,
+          "fdtd_backscatter_dbm": -17.298182548630773,
+          "reference_backscatter_dbm": -17.406725095915537,
+          "frequency_hz": 6000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.5955878752429088,
+          "p90_absolute_error_db": 2.630287894060359,
+          "backscatter_absolute_error_db": 5.8927578351467345,
+          "fdtd_backscatter_dbm": -29.520321553107607,
+          "reference_backscatter_dbm": -23.627563717960868,
+          "frequency_hz": 8000000000.0
+        }
+      ],
+      "elapsed_seconds": 55.170817136764526
+    },
+    {
+      "key": "drude_c60_t3_m0.5",
+      "model": "drude",
+      "cells_per_lambda": 60,
+      "time_factor": 3.0,
+      "contour_margin_lambda": 0.5,
+      "discretization": {
+        "ds_m": 0.0008327568277777778,
+        "r_cells": 120,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 138,
+        "contour_margin_cells": 30,
+        "source_offset_cells": 120,
+        "pml_cells": 12,
+        "nx": 610,
+        "ny": 610,
+        "nsteps": 1899
+      },
+      "solver_info": {
+        "ds": 0.0008327568277777778,
+        "dt": 1.9445436482630053e-12,
+        "nx": 610,
+        "ny": 610,
+        "r_cells": 120,
+        "nsteps": 1899,
+        "contour_residual": 0.00935800492904381,
+        "peak_incident_field": 0.7126517586515304,
+        "normalized_contour_residual": 0.01313124512139126
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 1.0347697532259752,
+          "p90_absolute_error_db": 3.2617425975062813,
+          "backscatter_absolute_error_db": 0.2168468261484195,
+          "fdtd_backscatter_dbm": -11.101919545397404,
+          "reference_backscatter_dbm": -10.885072719248985,
+          "frequency_hz": 4000000000.0
+        },
+        {
+          "median_absolute_error_db": 1.358981394659865,
+          "p90_absolute_error_db": 3.473561868836568,
+          "backscatter_absolute_error_db": 4.849863484265714,
+          "fdtd_backscatter_dbm": -12.556861611649824,
+          "reference_backscatter_dbm": -17.406725095915537,
+          "frequency_hz": 6000000000.0
+        },
+        {
+          "median_absolute_error_db": 1.0114303572512122,
+          "p90_absolute_error_db": 2.9418957174108544,
+          "backscatter_absolute_error_db": 2.081944898103157,
+          "fdtd_backscatter_dbm": -25.709508616064028,
+          "reference_backscatter_dbm": -23.627563717960868,
+          "frequency_hz": 8000000000.0
+        }
+      ],
+      "elapsed_seconds": 72.67917537689209
+    },
+    {
+      "key": "drude_c60_t3_m0.75",
+      "model": "drude",
+      "cells_per_lambda": 60,
+      "time_factor": 3.0,
+      "contour_margin_lambda": 0.75,
+      "discretization": {
+        "ds_m": 0.0008327568277777778,
+        "r_cells": 120,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 138,
+        "contour_margin_cells": 45,
+        "source_offset_cells": 120,
+        "pml_cells": 12,
+        "nx": 640,
+        "ny": 640,
+        "nsteps": 1990
+      },
+      "solver_info": {
+        "ds": 0.0008327568277777778,
+        "dt": 1.9445436482630053e-12,
+        "nx": 640,
+        "ny": 640,
+        "r_cells": 120,
+        "nsteps": 1990,
+        "contour_residual": 0.008957540284407067,
+        "peak_incident_field": 0.7129168704191615,
+        "normalized_contour_residual": 0.012564635031207012
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 1.6006651198727657,
+          "p90_absolute_error_db": 3.7048248233066436,
+          "backscatter_absolute_error_db": 0.4894649065575235,
+          "fdtd_backscatter_dbm": -11.374537625806509,
+          "reference_backscatter_dbm": -10.885072719248985,
+          "frequency_hz": 4000000000.0
+        },
+        {
+          "median_absolute_error_db": 1.268107266567288,
+          "p90_absolute_error_db": 3.4365293216405854,
+          "backscatter_absolute_error_db": 4.742235016727257,
+          "fdtd_backscatter_dbm": -22.148960112642794,
+          "reference_backscatter_dbm": -17.406725095915537,
+          "frequency_hz": 6000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.7247667111965188,
+          "p90_absolute_error_db": 2.778281638480469,
+          "backscatter_absolute_error_db": 1.036960133131899,
+          "fdtd_backscatter_dbm": -24.664523851092767,
+          "reference_backscatter_dbm": -23.627563717960868,
+          "frequency_hz": 8000000000.0
+        }
+      ],
+      "elapsed_seconds": 79.47892117500305
+    },
+    {
+      "key": "drude_c60_t4.5_m0.5",
+      "model": "drude",
+      "cells_per_lambda": 60,
+      "time_factor": 4.5,
+      "contour_margin_lambda": 0.5,
+      "discretization": {
+        "ds_m": 0.0008327568277777778,
+        "r_cells": 120,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 138,
+        "contour_margin_cells": 30,
+        "source_offset_cells": 120,
+        "pml_cells": 12,
+        "nx": 610,
+        "ny": 610,
+        "nsteps": 2823
+      },
+      "solver_info": {
+        "ds": 0.0008327568277777778,
+        "dt": 1.9445436482630053e-12,
+        "nx": 610,
+        "ny": 610,
+        "r_cells": 120,
+        "nsteps": 2823,
+        "contour_residual": 0.007746586869308757,
+        "peak_incident_field": 0.7126517586515304,
+        "normalized_contour_residual": 0.010870087353698163
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 1.0752734210380248,
+          "p90_absolute_error_db": 3.0951871703886944,
+          "backscatter_absolute_error_db": 0.05400703190282254,
+          "fdtd_backscatter_dbm": -10.831065687346161,
+          "reference_backscatter_dbm": -10.885072719248985,
+          "frequency_hz": 4000000000.0
+        },
+        {
+          "median_absolute_error_db": 1.2616865184046697,
+          "p90_absolute_error_db": 3.397796908800308,
+          "backscatter_absolute_error_db": 4.520290205294071,
+          "fdtd_backscatter_dbm": -12.886434890621466,
+          "reference_backscatter_dbm": -17.406725095915537,
+          "frequency_hz": 6000000000.0
+        },
+        {
+          "median_absolute_error_db": 1.0052896784238592,
+          "p90_absolute_error_db": 2.918049210351217,
+          "backscatter_absolute_error_db": 2.564038364710264,
+          "fdtd_backscatter_dbm": -26.19160208267113,
+          "reference_backscatter_dbm": -23.627563717960868,
+          "frequency_hz": 8000000000.0
+        }
+      ],
+      "elapsed_seconds": 104.21194505691528
+    },
+    {
+      "key": "drude_c60_t4.5_m0.75",
+      "model": "drude",
+      "cells_per_lambda": 60,
+      "time_factor": 4.5,
+      "contour_margin_lambda": 0.75,
+      "discretization": {
+        "ds_m": 0.0008327568277777778,
+        "r_cells": 120,
+        "effective_radius_m": 0.09993081933333334,
+        "tf_margin_cells": 138,
+        "contour_margin_cells": 45,
+        "source_offset_cells": 120,
+        "pml_cells": 12,
+        "nx": 640,
+        "ny": 640,
+        "nsteps": 2960
+      },
+      "solver_info": {
+        "ds": 0.0008327568277777778,
+        "dt": 1.9445436482630053e-12,
+        "nx": 640,
+        "ny": 640,
+        "r_cells": 120,
+        "nsteps": 2960,
+        "contour_residual": 0.006157487029460529,
+        "peak_incident_field": 0.7129168704191615,
+        "normalized_contour_residual": 0.008637033692077195
+      },
+      "frequencies": [
+        {
+          "median_absolute_error_db": 1.6345236162584134,
+          "p90_absolute_error_db": 3.5920833941633785,
+          "backscatter_absolute_error_db": 0.4595121831739896,
+          "fdtd_backscatter_dbm": -11.344584902422973,
+          "reference_backscatter_dbm": -10.885072719248985,
+          "frequency_hz": 4000000000.0
+        },
+        {
+          "median_absolute_error_db": 1.36491831644648,
+          "p90_absolute_error_db": 3.6081160133836114,
+          "backscatter_absolute_error_db": 5.670015625644572,
+          "fdtd_backscatter_dbm": -23.07674072156011,
+          "reference_backscatter_dbm": -17.406725095915537,
+          "frequency_hz": 6000000000.0
+        },
+        {
+          "median_absolute_error_db": 0.9922147715000258,
+          "p90_absolute_error_db": 2.7672729797110973,
+          "backscatter_absolute_error_db": 2.06077206661242,
+          "fdtd_backscatter_dbm": -25.68833578457329,
+          "reference_backscatter_dbm": -23.627563717960868,
+          "frequency_hz": 8000000000.0
+        }
+      ],
+      "elapsed_seconds": 118.93360471725464
+    }
+  ],
+  "curves_file": "curves.npz",
+  "curves_sha256": "fbbe180e0484baf8b62063318046ee0c3ca0cef2e0a8b2dc42ab6304bb3871fa",
+  "source_sha256": {
+    "docs/validation/simulation_only_stage3_wp3a_protocol.json": "358269d71e3a76c6a9b394527afe37ac99f5dd843b3c33e5d1803b4b78890082",
+    "src/fdtd2d.py": "6a73ae018b214c6ccf9c91b8e2c7e8bd4630da5ee0c4ff60a7733ba7ad9e732b",
+    "src/fdtd_convergence.py": "8f639ce4c895527e70c19df57fec83c7c76216616a39ae9ba4347225673909f6",
+    "src/mie_cylinder.py": "711b9407afded13a6d38f36268fa121aa05f363632d7007a41027eab4f74b283",
+    "scripts/run_stage3_wp3a.py": "022afa353bc85d12ae752a181b3d68db6667fdeee34d9f978135f643edf0f72b"
+  },
+  "elapsed_seconds": 1015.2948882579803
+}
