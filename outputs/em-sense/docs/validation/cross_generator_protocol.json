@@ -1,0 +1,57 @@
+{
+  "version": "2026-08-29-cross-generator-v1",
+  "status": "frozen_before_implementation_and_data",
+  "seeds": [0, 1, 2, 3, 4, 5],
+  "source_train_seed_offset": 90000,
+  "sparse_train_seed_offset": 100000,
+  "test_seed_offset": 110000,
+  "permutation_seed_offset": 120000,
+  "scatter_seed_offset": 130000,
+  "n_train_per_class": 200,
+  "n_test_per_class": 50,
+  "fp_ghz": [0.0, 9.5, 14.0],
+  "carrier_hz": 10000000000.0,
+  "collision_hz": 2400000000.0,
+  "thickness_m": 0.02,
+  "sample_rate_hz": 200000,
+  "duration_s": 0.05,
+  "reference_snr_db": 10.0,
+  "train_ranges": {
+    "rotation_hz": [60.0, 100.0],
+    "length_m": [0.05, 0.1],
+    "beta_deg": [30.0, 70.0]
+  },
+  "test_domains": {
+    "in_distribution": {},
+    "joint_holdout": {
+      "rotation_hz": [105.0, 120.0],
+      "length_m": [0.105, 0.12],
+      "beta_deg": [75.0, 90.0]
+    }
+  },
+  "sparse_generator": {
+    "radial_fractions": [0.1, 0.3, 0.5, 0.7, 0.9],
+    "radial_jitter_fraction": 0.025,
+    "amplitude_lognormal_sigma": 0.25,
+    "normalization": "per_blade_mean_one",
+    "class_conditional_parameters": false
+  },
+  "arms": [
+    "continuous_source_fixed",
+    "continuous_channel_adapted",
+    "sparse_channel_adapted",
+    "sparse_full_oracle",
+    "permuted_continuous_source"
+  ],
+  "models": {
+    "mlp": {"hidden": 32, "lr": 0.08, "epochs": 200, "batch": 32},
+    "svm": {"C": 1.0, "kernel": "rbf", "gamma": "scale", "probability": false},
+    "rf": {"n_estimators": 200, "max_features": "sqrt", "min_samples_leaf": 1, "n_jobs": 1}
+  },
+  "chance_macro_f1": 0.3333333333333333,
+  "primary": "MLP paired macro-F1 at fp=9.5 GHz and joint_holdout: cross-channel gap, generator gap, cross-parameter gap, sparse empirical learnability",
+  "pairing": "Continuous and sparse test realizations share latent variables and receiver noise; sparse scatter jitter and amplitudes use a separate audited RNG and contain no class-conditional configuration.",
+  "tuning": "None. Sample budgets, feature extractor and classifier settings are inherited from the verified adaptation-gap protocol.",
+  "scope": "Synthetic stress test only. Neither generator is treated as measured truth or a physical upper bound.",
+  "stopping_rule": "Run every frozen seed, model, domain, channel and arm; preserve negative gaps and failed hypotheses; no result-driven changes."
+}
