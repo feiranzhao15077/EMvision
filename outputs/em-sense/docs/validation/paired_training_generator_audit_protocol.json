@@ -1,0 +1,16 @@
+{
+  "version": "2026-08-29-paired-training-generator-audit-v1",
+  "status": "frozen_before_execution",
+  "source_results": "data/cross_generator/results.json",
+  "source_results_sha256": "84e39ee48a50e2122bb6c87dcc7dbf2ed15b4e575e60a11697455eb9ebec57cd",
+  "seeds": [0, 1, 2, 3, 4, 5],
+  "models": ["mlp", "svm", "rf"],
+  "domain": "joint_holdout",
+  "condition_ghz": 9.5,
+  "metric": "macro_f1",
+  "paired_training_rule": "For each seed, continuous_channel_adapted uses continuous_source__continuous_raw and paired_sparse_channel_adapted uses continuous_source__sparse_raw from the same saved bank, labels, latent variables, receiver noise and channel condition.",
+  "unchanged_elements": "Saved sparse test bank, full-oracle model, model settings, feature extractor and seed are inherited from the verified source result.",
+  "estimand": "paired_sparse_channel_adapted minus continuous_channel_adapted on the same saved sparse-generator test set",
+  "reporting": "Report every seed and model, mean, sample SD and Student-t 95% CI; preserve zero and negative values.",
+  "scope": "Corrective synthetic audit of training-bank pairing only; not physical validation and not an order-independent factor attribution."
+}
