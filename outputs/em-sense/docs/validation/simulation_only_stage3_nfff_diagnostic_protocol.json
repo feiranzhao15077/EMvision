@@ -1,0 +1,47 @@
+{
+  "protocol_version": "simulation_only_stage3_nfff_diagnostic_v1",
+  "frozen_at": "2026-08-29",
+  "analysis_status": "post-hoc fault diagnosis selected after WP3A failure; not confirmatory solver validation",
+  "hypothesis": "The current NFFF integrates total fields and relies on discrete cancellation of the incident plane wave. Subtracting currents from an identical empty-domain run may reduce contour dependence.",
+  "selected_cases": {
+    "pec": {
+      "selection_reason": "largest PEC contour discrepancy in WP3A",
+      "radius_m": 0.1,
+      "f_peak_hz": 4000000000.0,
+      "frequencies_hz": [2000000000.0, 3000000000.0, 4000000000.0],
+      "primary_frequency_hz": 2000000000.0,
+      "cells_per_lambda": 45,
+      "time_factor": 4.5
+    },
+    "drude": {
+      "selection_reason": "largest Drude contour discrepancy in WP3A",
+      "radius_m": 0.1,
+      "f_peak_hz": 6000000000.0,
+      "frequencies_hz": [4000000000.0, 6000000000.0, 8000000000.0],
+      "primary_frequency_hz": 8000000000.0,
+      "plasma_frequency_hz": 5000000000.0,
+      "collision_frequency_hz": 2000000000.0,
+      "cells_per_lambda": 30,
+      "time_factor": 4.5
+    }
+  },
+  "shared": {
+    "contour_margin_lambda": [0.5, 0.75],
+    "pml_cells": 12,
+    "tf_margin_lambda": 2.3,
+    "source_offset_lambda": 2.0,
+    "empty_subtraction": "Subtract complex Jz, Mx and My DFT currents from an otherwise identical no-target simulation before far-field synthesis.",
+    "incident_normalization": "Use the target-run incident DFT at the domain centre; verify target and empty incident DFT agreement."
+  },
+  "diagnostic_success_lines": {
+    "contour_discrepancy_reduction_fraction": 0.5,
+    "maximum_empty_subtracted_contour_discrepancy_db": 1.0,
+    "maximum_empty_subtracted_mie_backscatter_error_db": 2.0
+  },
+  "interpretation_rules": [
+    "All three frequencies are stored; the preselected primary frequency is used for the diagnostic decision.",
+    "A successful diagnosis identifies one numerical cause but does not validate all WP3A conditions.",
+    "Failure does not justify tuning the selected case or dropping difficult frequencies.",
+    "WP3B remains paused until a new full analytical-anchor matrix passes the original frozen acceptance rules."
+  ]
+}
