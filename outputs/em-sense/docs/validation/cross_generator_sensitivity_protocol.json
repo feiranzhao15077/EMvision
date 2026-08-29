@@ -1,0 +1,80 @@
+{
+  "version": "2026-08-29-cross-generator-sensitivity-v1",
+  "status": "frozen_before_implementation_and_data",
+  "relationship_to_main": "Descriptive appendix sensitivity analysis only; it does not replace or retune the frozen cross-generator primary result.",
+  "seeds": [0, 1, 2, 3, 4, 5],
+  "source_train_seed_offset": 90000,
+  "sparse_train_seed_offset": 100000,
+  "test_seed_offset": 110000,
+  "permutation_seed_offset": 120000,
+  "scatter_seed_offset": 130000,
+  "n_train_per_class": 200,
+  "n_test_per_class": 50,
+  "fp_ghz": [0.0, 9.5, 14.0],
+  "selected_condition_ghz": 9.5,
+  "selected_domain": "joint_holdout",
+  "selected_model": "mlp",
+  "carrier_hz": 10000000000.0,
+  "collision_hz": 2400000000.0,
+  "thickness_m": 0.02,
+  "sample_rate_hz": 200000,
+  "duration_s": 0.05,
+  "reference_snr_db": 10.0,
+  "train_ranges": {
+    "rotation_hz": [60.0, 100.0],
+    "length_m": [0.05, 0.1],
+    "beta_deg": [30.0, 70.0]
+  },
+  "test_ranges": {
+    "rotation_hz": [105.0, 120.0],
+    "length_m": [0.105, 0.12],
+    "beta_deg": [75.0, 90.0]
+  },
+  "fixed_sparse_rules": {
+    "radial_jitter_fraction": 0.025,
+    "normalization": "per_blade_mean_one",
+    "class_conditional_parameters": false
+  },
+  "configurations": {
+    "baseline_n5_sigma025": {
+      "radial_fractions": [0.1, 0.3, 0.5, 0.7, 0.9],
+      "amplitude_lognormal_sigma": 0.25
+    },
+    "points_n3": {
+      "radial_fractions": [0.2, 0.5, 0.8],
+      "amplitude_lognormal_sigma": 0.25
+    },
+    "points_n9": {
+      "radial_fractions": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+      "amplitude_lognormal_sigma": 0.25
+    },
+    "amplitude_sigma0": {
+      "radial_fractions": [0.1, 0.3, 0.5, 0.7, 0.9],
+      "amplitude_lognormal_sigma": 0.0
+    },
+    "amplitude_sigma050": {
+      "radial_fractions": [0.1, 0.3, 0.5, 0.7, 0.9],
+      "amplitude_lognormal_sigma": 0.5
+    }
+  },
+  "model": {"hidden": 32, "lr": 0.08, "epochs": 200, "batch": 32},
+  "arms": [
+    "continuous_source_fixed",
+    "continuous_channel_adapted",
+    "sparse_channel_adapted",
+    "sparse_full_oracle",
+    "permuted_continuous_source"
+  ],
+  "chance_macro_f1": 0.3333333333333333,
+  "reported_statistics": [
+    "macro_f1_by_arm",
+    "cross_channel_gap",
+    "generator_gap",
+    "cross_parameter_gap",
+    "sparse_empirical_learnability",
+    "per_seed_generator_gap_sign"
+  ],
+  "multiplicity": "Descriptive sensitivity analysis. Report every configuration and seed without a new confirmatory significance claim or configuration selection.",
+  "stopping_rule": "Run every frozen seed and all five configurations; preserve negative gaps and failed robustness patterns; no result-driven changes or retries.",
+  "scope": "Synthetic one-factor-at-a-time sensitivity analysis only. Sparse configurations are not physically calibrated and neither generator is measured truth."
+}
