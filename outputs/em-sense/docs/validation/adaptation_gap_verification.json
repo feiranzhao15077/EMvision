@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "checks": 25567,
+  "failures": [],
+  "results_sha256": "78be16bd235b8808652c53bb1a3b0443dfd9fc920443db4b8cb420b68205279a",
+  "verifier_sha256": "fe856a95a2af94c14644785fec48abba82fe04c6a4b610c018a9624f67f9b7d7",
+  "scope": "Local saved-model replay, train-only scaling, paired tests, negative controls, decomposition metrics and hashes; no measured or physical validation.",
+  "compatibility_wrapper": {
+    "source": "scripts/verify_adaptation_gap_decomposition.py",
+    "fixes": [
+      "supports 2..10 valid repetitions",
+      "nullable raw-run comparison"
+    ]
+  }
+}
