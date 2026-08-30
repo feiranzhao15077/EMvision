@@ -1,0 +1,263 @@
+{
+  "status": "passed",
+  "checks": 38,
+  "failures": [],
+  "source_hashes": {
+    "cross_generator_results_sha256": "84e39ee48a50e2122bb6c87dcc7dbf2ed15b4e575e60a11697455eb9ebec57cd",
+    "paired_training_results_sha256": "e2ad71d133ca31fee2ec16102a201eaad5d5ae20b310f468038d4085c2cd1281",
+    "factorial_results_sha256": "2c1ca6b55b13ad247b84c9d2db946af9c27d2b71f7433ee3d5d0d19c83185aa0",
+    "cross_generator_figure_script_sha256": "9c48e455071011c51f43a4664cbcacafafb5b4335fd02a8bf88b0cf5cb9e10fc",
+    "factorial_figure_script_sha256": "e69845a0900e66cc6d9e61760749778fa84e86a6e3a71cc1917caeb355ee0d0d"
+  },
+  "paired_ordered_path": {
+    "mlp": {
+      "channel_raw_runs": [
+        0.3773291925465838,
+        0.2620592229272272,
+        0.002842148455256266,
+        0.04570085442699384,
+        0.09142383449398817,
+        0.20476190476190478
+      ],
+      "paired_generator_raw_runs": [
+        0.1551692377942787,
+        0.12826968027766467,
+        0.2185497835497836,
+        0.11125182007534953,
+        0.1885015245755225,
+        0.19953476440080975
+      ],
+      "remaining_parameter_raw_runs": [
+        0.3110438369293428,
+        0.475591340073842,
+        0.43333266659999325,
+        0.6271245346834807,
+        0.4028608263850906,
+        0.42236933077061223
+      ],
+      "total_raw_runs": [
+        0.8435422672702053,
+        0.8659202432787338,
+        0.6547245986050332,
+        0.784077209185824,
+        0.6827861854546012,
+        0.8266659999333268
+      ],
+      "means": {
+        "channel": 0.16401952626865904,
+        "paired_generator": 0.1668794684455681,
+        "remaining_parameter": 0.44538708924039366,
+        "total": 0.7762860839546207
+      },
+      "max_abs_identity_residual": 1.1102230246251565e-16
+    },
+    "svm": {
+      "channel_raw_runs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "paired_generator_raw_runs": [
+        0.3594419846791763,
+        0.35321015304217995,
+        0.4231511959622559,
+        0.33637205706171225,
+        0.5327149041434756,
+        0.3606679556952418
+      ],
+      "remaining_parameter_raw_runs": [
+        0.4474653936567735,
+        0.47345584689114684,
+        0.40351480397107087,
+        0.48362727620494783,
+        0.3006184291898578,
+        0.4726653776380916
+      ],
+      "total_raw_runs": [
+        0.8069073783359498,
+        0.8266659999333268,
+        0.8266659999333268,
+        0.8199993332666601,
+        0.8333333333333334,
+        0.8333333333333334
+      ],
+      "means": {
+        "channel": 0.0,
+        "paired_generator": 0.39425970843067365,
+        "remaining_parameter": 0.430224521258648,
+        "total": 0.8244842296893217
+      },
+      "max_abs_identity_residual": 0.0
+    },
+    "rf": {
+      "channel_raw_runs": [
+        0.07344218186265511,
+        -0.009271264568144477,
+        0.0230926177574714,
+        0.047201857282502424,
+        0.012498740196441815,
+        0.02926332053690539
+      ],
+      "paired_generator_raw_runs": [
+        0.06077468630660121,
+        0.09894452964557582,
+        0.2872500962765283,
+        0.02564333814333819,
+        0.2368370020341526,
+        0.07988869877167759
+      ],
+      "remaining_parameter_raw_runs": [
+        0.3703310893369896,
+        0.4088914695098273,
+        0.1714423984652481,
+        0.44306811633544313,
+        0.2134820627287095,
+        0.3821560890404371
+      ],
+      "total_raw_runs": [
+        0.5045479575062459,
+        0.4985647345872587,
+        0.4817851124992478,
+        0.5159133117612837,
+        0.4628178049593039,
+        0.49130810834902006
+      ],
+      "means": {
+        "channel": 0.029371242177971945,
+        "paired_generator": 0.13155639186297896,
+        "remaining_parameter": 0.33156187090277583,
+        "total": 0.49248950494372673
+      },
+      "max_abs_identity_residual": 5.551115123125783e-17
+    }
+  },
+  "factorial": {
+    "shapley_means": {
+      "C": 0.3801957670378746,
+      "G": 0.28010246703934355,
+      "P": 0.11597748974499998
+    },
+    "shapley_bootstrap_ci95": {
+      "C": [
+        0.33061734942005133,
+        0.4312439983867229
+      ],
+      "G": [
+        0.24459882477220862,
+        0.31393662937464056
+      ],
+      "P": [
+        0.06022024430565507,
+        0.18506403437089378
+      ]
+    },
+    "total_gain_mean": 0.7762757238222182,
+    "max_abs_seed_efficiency_residual": 1.1102230246251565e-16,
+    "path_ranges": {
+      "C": {
+        "path_means": {
+          "CGP": 0.16401952626865904,
+          "CPG": 0.16401952626865904,
+          "GCP": 0.2882764191503879,
+          "GPC": 0.8211313416255592,
+          "PCG": 0.02259644728842357,
+          "PGC": 0.8211313416255592
+        },
+        "minimum": 0.02259644728842357,
+        "maximum": 0.8211313416255592,
+        "range": 0.7985348943371356,
+        "sign_reversal": false
+      },
+      "G": {
+        "path_means": {
+          "CGP": 0.1668794684455681,
+          "CPG": 0.7423416923333167,
+          "GCP": 0.0426225755638393,
+          "GPC": 0.0426225755638393,
+          "PCG": 0.7423416923333167,
+          "PGC": -0.05619320200381892
+        },
+        "minimum": -0.05619320200381892,
+        "maximum": 0.7423416923333167,
+        "range": 0.7985348943371356,
+        "sign_reversal": true
+      },
+      "P": {
+        "path_means": {
+          "CGP": 0.44537672910799103,
+          "CPG": -0.1300854947797576,
+          "GCP": 0.44537672910799103,
+          "GPC": -0.08747819336718034,
+          "PCG": 0.011337584200477868,
+          "PGC": 0.011337584200477868
+        },
+        "minimum": -0.1300854947797576,
+        "maximum": 0.44537672910799103,
+        "range": 0.5754622238877486,
+        "sign_reversal": true
+      }
+    },
+    "three_way_interaction": {
+      "mean": 0.6742780014554067,
+      "bootstrap_ci95": [
+        0.5300448956182171,
+        0.806654129847521
+      ]
+    },
+    "bootstrap_repetitions": 50000
+  },
+  "outputs": {
+    "docs/figures/fig9_cross_generator_decomposition.png": {
+      "bytes": 149097,
+      "sha256": "ac43427b3401020c4e7aee3f8336c711981e314695e0e2b5a588f627af3e10a8",
+      "width_px": 2926,
+      "height_px": 1806
+    },
+    "docs/figures/fig9_cross_generator_decomposition.pdf": {
+      "bytes": 42648,
+      "sha256": "d6011acbf6fbc41b9ab961ce0c83678140fe83e504b383d793c1811d84bf0760"
+    },
+    "docs/figures/fig9_cross_generator_decomposition.svg": {
+      "bytes": 29054,
+      "sha256": "20883605dc5a6a876288f9c60ec78088af955513c75f3f513961827828b9238d"
+    },
+    "docs/figures/fig10_cross_generator_arms.png": {
+      "bytes": 278228,
+      "sha256": "f37d0575fece4ac365eecfc7cafc66fc0208b41e24bf418a78d907bc23b029fb",
+      "width_px": 3086,
+      "height_px": 1886
+    },
+    "docs/figures/fig10_cross_generator_arms.pdf": {
+      "bytes": 30232,
+      "sha256": "d5d3aca3ef536974f8610fc0c736e100570b2e187b886b4e9d3df111ff2e9655"
+    },
+    "docs/figures/fig10_cross_generator_arms.svg": {
+      "bytes": 21831,
+      "sha256": "1dea58296e1e3a13bc1862206639003307abd70ea6514beef583aceab2384902"
+    },
+    "docs/figures/fig12_factorial_attribution.png": {
+      "bytes": 449228,
+      "sha256": "30a6471caa617a25dbba737a072ad1cf4bf90b523896d0c20b0d94137dc824c9",
+      "width_px": 4300,
+      "height_px": 3914
+    },
+    "docs/figures/fig12_factorial_attribution.pdf": {
+      "bytes": 65313,
+      "sha256": "8ca4954d8e5d054a0a011a7d1e9ad38e11a415507fd256af1c88c1fed199ae59"
+    },
+    "docs/figures/fig12_factorial_attribution.svg": {
+      "bytes": 43071,
+      "sha256": "fc89e3192e4f09f810b0aaac95c1c81b5944dbaf2f171f4125087a52c99bcc94"
+    }
+  },
+  "visual_qa": {
+    "figure_9": "Six seed points and Student-t intervals are visible; title and note identify a specified ordered path.",
+    "figure_10": "The sparse-channel arm and footer explicitly identify the original independent-training-bank audit.",
+    "figure_12": "Panel a shows Shapley seed points and bootstrap intervals; panel b crosses zero for G and P; panel c exposes conditional and three-way interactions without truncating zero.",
+    "coordinate_policy": "All contribution and interaction axes include zero; no broken axes or clipped confidence intervals."
+  },
+  "scope": "Figure-data and export audit only; simulation-only and not physical validation."
+}
