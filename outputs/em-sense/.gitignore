@@ -1,6 +1,7 @@
 # local interrupted/recovery caches
 /data/adaptation_gap_interrupted_20260829/
 /data/adaptation_gap_recovery_2_20260829/
+/data/adaptation_gap_recovery_20260829/
 
 # local smoke outputs
 /docs/validation/adaptation_gap_smoke/
