@@ -1,0 +1,15 @@
+# local interrupted/recovery caches
+/data/adaptation_gap_interrupted_20260829/
+/data/adaptation_gap_recovery_2_20260829/
+
+# local smoke outputs
+/docs/validation/adaptation_gap_smoke/
+/docs/validation/cross_generator_smoke/
+/docs/validation/cross_generator_sensitivity_smoke/
+/docs/validation/factorial_attribution_smoke/
+/docs/validation/factorial_attribution_smoke_verification.json
+
+# verifier logs and local CLI transcripts
+/docs/validation/*_stdout.log
+/docs/validation/*_stderr.log
+/docs/validation/cli_manuscript_integration_last_message.txt
