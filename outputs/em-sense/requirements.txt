@@ -1,5 +1,11 @@
 numpy>=1.26
 matplotlib>=3.8
 
+# Validation uses Python 3.11.x.
+scipy>=1.10
+scikit-learn==1.9.0
+joblib>=1.4
+threadpoolctl>=3.5
+
 # 可选：后续做 AI 识别时使用
 # torch>=2.0
