@@ -2,12 +2,13 @@
 import json
 import sys
 from pathlib import Path
+
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from src.robustness_generalization import fit_baseline, predict_baseline
 from src.robustness_diagnostics import classification_metrics
+from src.robustness_generalization import fit_baseline, predict_baseline
 
 OUT = ROOT / "data/feature_group_ablation"
 GROUPS = {"micro_doppler": [0, 1], "amplitude_shape": [2, 3, 4, 5, 6], "joint": list(range(7))}
@@ -19,7 +20,6 @@ def main():
     path = OUT / "results.json"
     if path.exists():
         raise FileExistsError(f"Refusing to overwrite frozen result: {path}")
-    cfg = json.loads((ROOT / "docs/validation/cross_generator_protocol.json").read_text(encoding="utf-8"))
     model_cfg = {"models": {"mlp": {"hidden": 32, "lr": 0.08, "epochs": 200, "batch": 32}}}
     runs = []
     for seed in range(6):
