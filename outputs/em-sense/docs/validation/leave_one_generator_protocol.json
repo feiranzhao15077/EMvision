@@ -1,0 +1,12 @@
+{
+  "version": "2026-08-31-leave-one-generator-v1",
+  "status": "frozen_before_run",
+  "scope": "Within-family analytical code-path sensitivity; not physical validation.",
+  "generators": ["continuous", "sparse", "segmented"],
+  "train_per_class": 200,
+  "test_per_class": 50,
+  "seeds": [0, 1, 2, 3, 4, 5],
+  "target": "9.5 GHz joint_holdout",
+  "metric": "macro_f1",
+  "formal_output": "data/leave_one_generator"
+}
