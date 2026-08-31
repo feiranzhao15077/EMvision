@@ -3,10 +3,22 @@ from copy import deepcopy
 import json
 from pathlib import Path
 import sys
+import math
+import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import scripts.run_factorial_attribution as factorial
+
+def summary20(values):
+    values = np.asarray(values, dtype=float)
+    mean = float(values.mean())
+    sd = float(values.std(ddof=1))
+    half = 2.093024054 * sd / math.sqrt(len(values))
+    return {"raw_runs": values.tolist(), "mean": mean, "sample_sd": sd,
+            "ci95": [mean - half, mean + half]}
+
+factorial.summary = summary20
 
 protocol = json.loads(factorial.PROTOCOL.read_text(encoding="utf-8"))
 source_path = ROOT / "data/cross_generator_n20/results.json"
