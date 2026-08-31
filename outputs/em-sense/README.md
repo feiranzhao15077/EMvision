@@ -23,6 +23,13 @@ CST单站外验和未收敛的深零点/微小净差结论已撤回。旧论文�
 - [复现环境与门禁运行手册](docs/复现环境与门禁运行手册-2026-08-30.md)
 - [固定预算资源分配结果](docs/研究推进-固定预算资源分配结果-2026-08-31.md)
 - [第三生成器压力测试结果](docs/研究推进-第三生成器压力测试结果-2026-08-31.md)
+- [创新补强证据汇总](docs/研究推进-创新补强证据汇总-2026-08-31.md)
+- [双估计量结果](data/dual_estimand/results.json)
+- [留一生成器结果](data/leave_one_generator/results.json)
+- [信道算子拆分结果](docs/研究推进-信道算子拆分结果-2026-08-31.md)
+- [配对消融结果](data/pairing_ablation/results.json)
+- [特征族消融结果](data/feature_group_ablation/results.json)
+- [SVM 全因子结果](data/svm_factorial/results.json)
 
 ## 运行
 
