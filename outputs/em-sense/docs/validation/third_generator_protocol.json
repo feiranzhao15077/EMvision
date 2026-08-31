@@ -1,0 +1,15 @@
+{
+  "version": "2026-08-31-third-generator-v1",
+  "status": "frozen_before_data",
+  "scope": "Synthetic generator-path stress test only; no measured or physical truth claim.",
+  "generator": "segmented_blade_echo: explicit equal-length midpoint quadrature with 17 segments; independent implementation, no call to rotor_echo or sparse_blade_echo",
+  "seeds": [0, 1, 2, 3, 4, 5],
+  "target": "Existing paired sparse test bank at 9.5 GHz and joint parameter holdout",
+  "training_budget": {"per_class": 200, "classes": [2, 3, 4]},
+  "conditions": ["segmented_source_fixed", "segmented_channel_adapted", "segmented_full_match", "sparse_target_reference"],
+  "pairing": "Share blade count, latent motion/geometry, receiver noise and channel with the locked continuous/sparse bank; segmented quadrature uses no class-conditional parameters.",
+  "model": "MLP inherited from factorial protocol; train-only standardization; no tuning",
+  "primary_metric": "Macro-F1 on fixed sparse target",
+  "interpretation": "Stage increments are path-specific empirical differences. Results do not establish solver independence, physical validity or universal generator ranking.",
+  "formal_output": "data/third_generator"
+}
