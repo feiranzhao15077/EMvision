@@ -1,0 +1,17 @@
+{
+  "version": "2026-08-31-simulation-only-master-v2",
+  "status": "frozen_before_dual_estimand_run",
+  "scope": "Synthetic audit only; no physical, measured, CST or causal claim.",
+  "primary_test": "9.5 GHz sparse generator joint_holdout",
+  "train_per_class": 200,
+  "test_per_class": 50,
+  "seeds": [0, 1, 2, 3, 4, 5],
+  "model": {"kind": "mlp", "hidden": 32, "lr": 0.08, "epochs": 200, "batch": 32},
+  "metric": "macro_f1",
+  "source_protocol": "docs/validation/factorial_attribution_protocol.json",
+  "dual_estimand": {
+    "evaluation": "E(c,g,p)=M(f_000,D_test_cgp), with f_000 frozen",
+    "retraining": "R(c,g,p)=M(f_cgp,D_test_111), using locked factorial predictions"
+  },
+  "formal_output": "data/dual_estimand"
+}
