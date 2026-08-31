@@ -1,0 +1,40 @@
+"""Run a secondary SVM classifier on the locked factorial banks."""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.robustness_diagnostics import classification_metrics
+from src.robustness_generalization import fit_baseline, predict_baseline
+
+OUT = ROOT / "data/svm_factorial"
+CORNERS = ("v000", "v100", "v010", "v110", "v001", "v101", "v011", "v111")
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / "results.json"
+    if path.exists():
+        raise FileExistsError(f"Refusing to overwrite frozen result: {path}")
+    cfg = {"models": {"svm": {"C": 2.0, "gamma": "scale", "kernel": "rbf"}}}
+    runs = []
+    for seed in range(6):
+        with np.load(ROOT / "data/factorial_attribution" / f"seed_{seed}.npz", allow_pickle=False) as d:
+            corners = {"v000": d["p0__continuous_raw"][0], "v100": d["p0__continuous_raw"][1], "v010": d["p0__sparse_raw"][0], "v110": d["p0__sparse_raw"][1], "v001": d["p1__continuous_raw"][0], "v101": d["p1__continuous_raw"][1], "v011": d["p1__sparse_raw"][0], "v111": d["p1__sparse_raw"][1]}
+            y, test_x, test_y = d["p0__y"], d["test_x"], d["test_y"]
+        metrics = {}
+        for corner in CORNERS:
+            fitted = fit_baseline(corners[corner], y, "svm", seed, cfg)
+            metrics[corner] = classification_metrics(test_y, predict_baseline(fitted, test_x))
+        runs.append({"seed": seed, "metrics": metrics})
+        print("svm factorial seed", seed, flush=True)
+    summary = {c: {m: float(np.mean([r["metrics"][c][m] for r in runs])) for m in ("macro_f1", "accuracy")} for c in CORNERS}
+    path.write_text(json.dumps({"status": "complete", "classifier": cfg, "runs": runs, "summary": summary}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("wrote", path)
+
+
+if __name__ == "__main__":
+    main()
