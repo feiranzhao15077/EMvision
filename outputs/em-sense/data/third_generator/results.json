@@ -1,0 +1,711 @@
+{
+  "status": "complete",
+  "protocol": {
+    "version": "2026-08-31-third-generator-v1",
+    "status": "frozen_before_data",
+    "scope": "Synthetic generator-path stress test only; no measured or physical truth claim.",
+    "generator": "segmented_blade_echo: explicit equal-length midpoint quadrature with 17 segments; independent implementation, no call to rotor_echo or sparse_blade_echo",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "target": "Existing paired sparse test bank at 9.5 GHz and joint parameter holdout",
+    "training_budget": {
+      "per_class": 200,
+      "classes": [
+        2,
+        3,
+        4
+      ]
+    },
+    "conditions": [
+      "segmented_source_fixed",
+      "segmented_channel_adapted",
+      "segmented_full_match",
+      "sparse_target_reference"
+    ],
+    "pairing": "Share blade count, latent motion/geometry, receiver noise and channel with the locked continuous/sparse bank; segmented quadrature uses no class-conditional parameters.",
+    "model": "MLP inherited from factorial protocol; train-only standardization; no tuning",
+    "primary_metric": "Macro-F1 on fixed sparse target",
+    "interpretation": "Stage increments are path-specific empirical differences. Results do not establish solver independence, physical validity or universal generator ranking.",
+    "formal_output": "data/third_generator"
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "metrics": {
+        "segmented_source_fixed": {
+          "accuracy": 0.375,
+          "macro_f1": 0.25197999729693205,
+          "recall": [
+            0.98,
+            0.145,
+            0.0
+          ],
+          "confusion_matrix": [
+            [
+              196,
+              4,
+              0
+            ],
+            [
+              171,
+              29,
+              0
+            ],
+            [
+              188,
+              12,
+              0
+            ]
+          ]
+        },
+        "segmented_channel_adapted": {
+          "accuracy": 0.5583333333333333,
+          "macro_f1": 0.4499006983150746,
+          "recall": [
+            0.0,
+            1.0,
+            0.675
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              19,
+              181
+            ],
+            [
+              0,
+              200,
+              0
+            ],
+            [
+              0,
+              65,
+              135
+            ]
+          ]
+        },
+        "segmented_full_match": {
+          "accuracy": 0.3416666666666667,
+          "macro_f1": 0.1839750472976428,
+          "recall": [
+            0.0,
+            0.025,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              200
+            ],
+            [
+              0,
+              5,
+              195
+            ],
+            [
+              0,
+              0,
+              200
+            ]
+          ]
+        },
+        "sparse_target_reference": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              200,
+              0,
+              0
+            ],
+            [
+              0,
+              200,
+              0
+            ],
+            [
+              0,
+              0,
+              200
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "metrics": {
+        "segmented_source_fixed": {
+          "accuracy": 0.21666666666666667,
+          "macro_f1": 0.12240520667859751,
+          "recall": [
+            0.01,
+            0.64,
+            0.0
+          ],
+          "confusion_matrix": [
+            [
+              2,
+              198,
+              0
+            ],
+            [
+              72,
+              128,
+              0
+            ],
+            [
+              0,
+              200,
+              0
+            ]
+          ]
+        },
+        "segmented_channel_adapted": {
+          "accuracy": 0.665,
+          "macro_f1": 0.5535255716955912,
+          "recall": [
+            0.0,
+            1.0,
+            0.995
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              199
+            ],
+            [
+              0,
+              200,
+              0
+            ],
+            [
+              0,
+              1,
+              199
+            ]
+          ]
+        },
+        "segmented_full_match": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.16666666666666666,
+          "recall": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              200
+            ],
+            [
+              0,
+              0,
+              200
+            ],
+            [
+              0,
+              0,
+              200
+            ]
+          ]
+        },
+        "sparse_target_reference": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              200,
+              0,
+              0
+            ],
+            [
+              0,
+              200,
+              0
+            ],
+            [
+              0,
+              0,
+              200
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "metrics": {
+        "segmented_source_fixed": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.16666666666666666,
+          "recall": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "confusion_matrix": [
+            [
+              200,
+              0,
+              0
+            ],
+            [
+              200,
+              0,
+              0
+            ],
+            [
+              200,
+              0,
+              0
+            ]
+          ]
+        },
+        "segmented_channel_adapted": {
+          "accuracy": 0.5716666666666667,
+          "macro_f1": 0.46550644663510715,
+          "recall": [
+            0.0,
+            1.0,
+            0.715
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              6,
+              194
+            ],
+            [
+              0,
+              200,
+              0
+            ],
+            [
+              0,
+              57,
+              143
+            ]
+          ]
+        },
+        "segmented_full_match": {
+          "accuracy": 0.4716666666666667,
+          "macro_f1": 0.3814841646501832,
+          "recall": [
+            0.0,
+            0.415,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              200
+            ],
+            [
+              0,
+              83,
+              117
+            ],
+            [
+              0,
+              0,
+              200
+            ]
+          ]
+        },
+        "sparse_target_reference": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              200,
+              0,
+              0
+            ],
+            [
+              0,
+              200,
+              0
+            ],
+            [
+              0,
+              0,
+              200
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "metrics": {
+        "segmented_source_fixed": {
+          "accuracy": 0.21833333333333332,
+          "macro_f1": 0.11963470319634704,
+          "recall": [
+            0.0,
+            0.655,
+            0.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              200,
+              0
+            ],
+            [
+              69,
+              131,
+              0
+            ],
+            [
+              1,
+              199,
+              0
+            ]
+          ]
+        },
+        "segmented_channel_adapted": {
+          "accuracy": 0.38666666666666666,
+          "macro_f1": 0.2613756613756614,
+          "recall": [
+            0.0,
+            1.0,
+            0.16
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              152,
+              48
+            ],
+            [
+              0,
+              200,
+              0
+            ],
+            [
+              0,
+              168,
+              32
+            ]
+          ]
+        },
+        "segmented_full_match": {
+          "accuracy": 0.3516666666666667,
+          "macro_f1": 0.20374541733992477,
+          "recall": [
+            0.0,
+            0.055,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              200
+            ],
+            [
+              0,
+              11,
+              189
+            ],
+            [
+              0,
+              0,
+              200
+            ]
+          ]
+        },
+        "sparse_target_reference": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              200,
+              0,
+              0
+            ],
+            [
+              0,
+              200,
+              0
+            ],
+            [
+              0,
+              0,
+              200
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "metrics": {
+        "segmented_source_fixed": {
+          "accuracy": 0.355,
+          "macro_f1": 0.26845306770232424,
+          "recall": [
+            0.83,
+            0.235,
+            0.0
+          ],
+          "confusion_matrix": [
+            [
+              166,
+              34,
+              0
+            ],
+            [
+              153,
+              47,
+              0
+            ],
+            [
+              43,
+              157,
+              0
+            ]
+          ]
+        },
+        "segmented_channel_adapted": {
+          "accuracy": 0.49166666666666664,
+          "macro_f1": 0.38758795538219637,
+          "recall": [
+            0.0,
+            1.0,
+            0.475
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              152,
+              48
+            ],
+            [
+              0,
+              200,
+              0
+            ],
+            [
+              0,
+              105,
+              95
+            ]
+          ]
+        },
+        "segmented_full_match": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.16666666666666666,
+          "recall": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              200
+            ],
+            [
+              0,
+              0,
+              200
+            ],
+            [
+              0,
+              0,
+              200
+            ]
+          ]
+        },
+        "sparse_target_reference": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              200,
+              0,
+              0
+            ],
+            [
+              0,
+              200,
+              0
+            ],
+            [
+              0,
+              0,
+              200
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 5,
+      "metrics": {
+        "segmented_source_fixed": {
+          "accuracy": 0.34833333333333333,
+          "macro_f1": 0.19758875148391408,
+          "recall": [
+            1.0,
+            0.045,
+            0.0
+          ],
+          "confusion_matrix": [
+            [
+              200,
+              0,
+              0
+            ],
+            [
+              191,
+              9,
+              0
+            ],
+            [
+              196,
+              4,
+              0
+            ]
+          ]
+        },
+        "segmented_channel_adapted": {
+          "accuracy": 0.53,
+          "macro_f1": 0.4194488563743028,
+          "recall": [
+            0.0,
+            1.0,
+            0.59
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              44,
+              156
+            ],
+            [
+              0,
+              200,
+              0
+            ],
+            [
+              0,
+              82,
+              118
+            ]
+          ]
+        },
+        "segmented_full_match": {
+          "accuracy": 0.42833333333333334,
+          "macro_f1": 0.327312591537445,
+          "recall": [
+            0.0,
+            0.285,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              200
+            ],
+            [
+              0,
+              57,
+              143
+            ],
+            [
+              0,
+              0,
+              200
+            ]
+          ]
+        },
+        "sparse_target_reference": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              200,
+              0,
+              0
+            ],
+            [
+              0,
+              200,
+              0
+            ],
+            [
+              0,
+              0,
+              200
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "segmented_source_fixed": {
+      "macro_f1": 0.18778806550413027,
+      "accuracy": 0.30777777777777776
+    },
+    "segmented_channel_adapted": {
+      "macro_f1": 0.42289086496298894,
+      "accuracy": 0.5338888888888889
+    },
+    "segmented_full_match": {
+      "macro_f1": 0.2383084256930882,
+      "accuracy": 0.3766666666666667
+    },
+    "sparse_target_reference": {
+      "macro_f1": 1.0,
+      "accuracy": 1.0
+    }
+  }
+}

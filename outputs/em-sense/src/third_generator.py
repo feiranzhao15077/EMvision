@@ -8,6 +8,10 @@ generator-sensitivity experiments.
 import numpy as np
 
 from .constants import C0
+from .experiment_protocol import receiver_sigma
+from .recognition_data import extract_features
+from .robustness_diagnostics import channel_gains
+from .cross_generator import sparse_blade_echo
 
 
 def segmented_blade_echo(t, r_n, blade_len, n_blades, f_rot, beta, alpha,
@@ -29,3 +33,44 @@ def segmented_blade_echo(t, r_n, blade_len, n_blades, f_rot, beta, alpha,
             echo += weight * np.exp(-1j * 4.0 * np.pi
                                      * (r_n + blade_len * fraction * p) / lam)
     return echo
+
+
+def generate_paired_third_bank(n_per_class, seed, scatter_seed, config, ranges):
+    """Generate paired segmented/sparse feature banks for the third-path test."""
+    rng = np.random.default_rng(seed)
+    scatter_rng = np.random.default_rng(scatter_seed)
+    fs = float(config["sample_rate_hz"])
+    t = np.arange(0.0, float(config["duration_s"]), 1.0 / fs)
+    gains = channel_gains(config)
+    n = 3 * n_per_class
+    result = {
+        "segmented_raw": np.empty((len(gains), n, 7)),
+        "sparse_raw": np.empty((len(gains), n, 7)),
+        "y": np.repeat(np.arange(3), n_per_class),
+        "latent": np.empty((n, 7)),
+        "noise": np.empty((n, len(t)), dtype=complex),
+    }
+    sigma = receiver_sigma(config["reference_snr_db"])
+    for row, label in enumerate(result["y"]):
+        nb = int(label + 2)
+        rotation = float(rng.uniform(*ranges["rotation_hz"]))
+        length = float(rng.uniform(*ranges["length_m"]))
+        beta = float(rng.uniform(*np.deg2rad(ranges["beta_deg"])))
+        alpha = float(rng.uniform(0, 2 * np.pi))
+        distance = float(rng.uniform(50, 200))
+        phase = float(rng.uniform(0, 360))
+        segmented = segmented_blade_echo(t, distance, length, nb, rotation,
+                                         beta, alpha, config["carrier_hz"], phase)
+        sparse, _, _, _ = sparse_blade_echo(
+            t, distance, length, nb, rotation, beta, alpha,
+            config["carrier_hz"], phase, scatter_rng, config["sparse_generator"])
+        noise = sigma * (rng.standard_normal(len(t)) + 1j * rng.standard_normal(len(t)))
+        result["latent"][row] = nb, rotation, length, beta, alpha, distance, phase
+        result["noise"][row] = noise
+        for ci, gain in enumerate(gains):
+            result["segmented_raw"][ci, row] = extract_features(gain * segmented + noise, fs)
+            result["sparse_raw"][ci, row] = extract_features(gain * sparse + noise, fs)
+    for name, array in result.items():
+        if not np.all(np.isfinite(array)):
+            raise ValueError("nonfinite generated array: " + name)
+    return result
