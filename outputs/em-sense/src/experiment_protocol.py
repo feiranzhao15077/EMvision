@@ -8,7 +8,7 @@ import numpy as np
 PROTOCOL_VERSION = "2026-08-28-fixed-receiver-v1"
 REFERENCE_POWER = 1e-3
 HRRP_REFERENCE_AMPLITUDE = 0.5
-RECORDED_SUMMARIES = []
+RECORDED_SUMMARIES: list[dict[str, object]] = []
 
 
 def receiver_sigma(snr_db, reference_power=REFERENCE_POWER):

@@ -8,10 +8,10 @@ generator-sensitivity experiments.
 import numpy as np
 
 from .constants import C0
+from .cross_generator import sparse_blade_echo
 from .experiment_protocol import receiver_sigma
 from .recognition_data import extract_features
 from .robustness_diagnostics import channel_gains
-from .cross_generator import sparse_blade_echo
 
 
 def segmented_blade_echo(t, r_n, blade_len, n_blades, f_rot, beta, alpha,
@@ -22,6 +22,11 @@ def segmented_blade_echo(t, r_n, blade_len, n_blades, f_rot, beta, alpha,
     if blade_len <= 0 or carrier_hz <= 0 or n_blades < 1:
         raise ValueError("invalid blade or carrier parameters")
     t = np.asarray(t, dtype=float)
+    if not np.all(np.isfinite(t)):
+        raise ValueError("t must contain only finite values")
+    if not np.isfinite([r_n, blade_len, n_blades, f_rot, beta, alpha,
+                        carrier_hz, phase0_deg]).all():
+        raise ValueError("echo parameters must be finite")
     lam = C0 / float(carrier_hz)
     fractions = (np.arange(int(n_segments), dtype=float) + 0.5) / n_segments
     echo = np.zeros(t.shape, dtype=complex)

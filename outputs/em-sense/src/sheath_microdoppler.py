@@ -51,7 +51,7 @@ def sheath_rotor_echo(t, carrier_hz, fp, nu, thickness, r_n, blade_len,
                       amp=1.0, phase0_deg=0.0):
     """单旋翼回波穿过鞘套（T² 往返）。"""
     s = rotor_echo(t, r_n, blade_len, n_blades, f_rot, beta, alpha,
-                   theta_deg, carrier_hz, amp=amp, phase0_deg=phase0)
+                   theta_deg, carrier_hz, amp=amp, phase0_deg=phase0_deg)
     return apply_sheath(s, carrier_hz, fp, nu, thickness)
 
 

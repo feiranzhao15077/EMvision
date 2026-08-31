@@ -8,7 +8,7 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from src.experiment_protocol import PROTOCOL_VERSION, mean_ci95
-CHECKS=[]
+CHECKS: list[dict[str, object]] = []
 def check(name,ok,detail=""):
     CHECKS.append(dict(name=name,passed=bool(ok),detail=detail))
 def read(path): return json.loads((ROOT/path).read_text(encoding="utf-8"))

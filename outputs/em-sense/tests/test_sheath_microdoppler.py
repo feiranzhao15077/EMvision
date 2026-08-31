@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.micro_doppler import estimate_flash_freq, rotor_echo
 from src.sheath_microdoppler import (
-    apply_sheath, round_trip_atten_db, slab_transmission,
+    apply_sheath, round_trip_atten_db, sheath_rotor_echo, slab_transmission,
 )
 from src.constants import C0
 
@@ -29,6 +29,15 @@ def test_vacuum_identity():
     s = rotor_echo(TS, 100.0, 0.060, 2, 100.0, np.pi / 2, 0.0, 0.0, FC)
     s_sh = apply_sheath(s, FC, 0.0, NU, THICK)
     assert np.max(np.abs(s_sh - np.exp(2j * k0 * THICK) * s)) < 1e-9
+
+
+def test_sheath_rotor_echo_honors_phase_argument():
+    t = np.arange(32, dtype=float) / 32000.0
+    out = sheath_rotor_echo(t, FC, 0.0, NU, THICK, 100.0, 0.1,
+                            2, 120.0, 0.2, 0.1, 0.0, phase0_deg=17.0)
+    clean = rotor_echo(t, 100.0, 0.1, 2, 120.0, 0.2, 0.1, 0.0, FC,
+                       phase0_deg=17.0)
+    assert np.allclose(out, apply_sheath(clean, FC, 0.0, NU, THICK))
 
 
 def test_attenuation_increases_with_fp():

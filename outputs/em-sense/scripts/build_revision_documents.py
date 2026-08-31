@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DOCS=ROOT/"docs"
-CLAIMS={}
+CLAIMS: dict[str, dict[str, object]] = {}
 def read(rel): return json.loads((ROOT/rel).read_text(encoding="utf-8"))
 def at(d,path):
     for k in path: d=d[k]
@@ -17,6 +17,10 @@ def pair(key,source,mean_path,sd_path,scale=100,digits=1,suffix="%"):
     return rendered
 def write(rel,text): (ROOT/rel).write_text(text.strip()+"\n",encoding="utf-8")
 def main():
+    current_manuscript = DOCS / "论文初稿-EMVision-2026-08-24.md"
+    if current_manuscript.exists() and "初稿 v9" in current_manuscript.read_text(encoding="utf-8"):
+        print("current v9 manuscript detected; legacy document builder skipped")
+        return
     stats="data/recognition_stats.json";ctrl="data/protocol_controls.json"
     base=pair("blade_mlp",stats,["blade","mlp",0],["blade","mlp",1])
     soft=pair("blade_softmax",stats,["blade","softmax",0],["blade","softmax",1])

@@ -7,7 +7,6 @@ from src.cross_generator import generate_paired_generator_bank, sparse_blade_ech
 from src.micro_doppler import rotor_echo
 from src.third_generator import segmented_blade_echo
 
-
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = ROOT / "docs" / "validation" / "cross_generator_protocol.json"
 
@@ -82,3 +81,12 @@ def test_segmented_generator_converges_with_segment_count():
     coarse = segmented_blade_echo(*args, n_segments=33)
     fine = segmented_blade_echo(*args, n_segments=129)
     assert np.linalg.norm(fine - coarse) / np.linalg.norm(fine) < 0.03
+
+
+def test_segmented_generator_rejects_nonfinite_time_and_parameters():
+    args = (np.array([0.0, np.nan]), 100.0, 0.12, 2, 120.0, 0.2, 0.1, 10e9)
+    with np.testing.assert_raises(ValueError):
+        segmented_blade_echo(*args)
+    args = (np.array([0.0]), np.inf, 0.12, 2, 120.0, 0.2, 0.1, 10e9)
+    with np.testing.assert_raises(ValueError):
+        segmented_blade_echo(*args)

@@ -23,7 +23,7 @@ def accuracy_axis(ax):
     ax.axhline(100/3,color="black",ls=":",lw=1,label="三类均衡机会水平")
     ax.set(xlabel="等离子体频率 fp (GHz)",ylabel="识别率 (%)",ylim=(0,105))
     ax.grid(alpha=.2)
-ENTRIES=[]
+ENTRIES: list[dict[str, object]] = []
 def save(fig,name,sources,caption):
     fig.tight_layout()
     fig.savefig(OUT/(name+".png"),dpi=300,bbox_inches="tight")
