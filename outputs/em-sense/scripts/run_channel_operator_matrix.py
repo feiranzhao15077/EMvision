@@ -8,7 +8,6 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.channel_operators import apply_channel_operator
-from src.constants import C0
 from src.experiment_protocol import receiver_sigma
 from src.micro_doppler import rotor_echo
 from src.recognition_data import extract_features
