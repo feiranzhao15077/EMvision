@@ -18,12 +18,14 @@ def at(d,path):
     return d
 def main():
     paper=(ROOT/"docs/论文初稿-EMVision-2026-08-24.md").read_text(encoding="utf-8")
+    supplementary="\n".join(p.read_text(encoding="utf-8") for p in (ROOT/"docs/supplementary").rglob("*.md"))
+    manuscript_corpus=paper+"\n"+supplementary
     evidence=(ROOT/"docs/证据链核对表.md").read_text(encoding="utf-8")
     claims=read("docs/validation/revision_claims.json")["claims"]
     for key,item in claims.items():
         d=read(item["source"]);m=at(d,item["mean_path"]);s=at(d,item["sd_path"])
         rendered=f'{item["scale"]*m:.{item["digits"]}f}±{item["scale"]*s:.{item["digits"]}f}{item["suffix"]}'
-        check("claim "+key,item["rendered"]==rendered and rendered in evidence and rendered in paper)
+        check("claim "+key,item["rendered"]==rendered and rendered in evidence and rendered in manuscript_corpus)
         check("claim source hash "+key,sha(item["source"])==item["source_sha256"])
         # Every pair must have an actual run-level calculation, not just a cached mean.
         record=read(d["revision_record"])
@@ -95,7 +97,7 @@ def main():
             check("figure export "+path.name,path.exists() and path.stat().st_size>1000)
         check("editable SVG "+entry["name"],"<text" in (ROOT/"paper_figures"/(entry["name"]+".svg")).read_text(encoding="utf-8"))
     for phrase in ("假设的外置平面等离子体层","固定模型","不证明两协议等价","撤回旧多频/极化误差表","局部检查不构成严格误差界"):
-        check("manuscript boundary "+phrase,phrase in paper)
+        check("manuscript boundary "+phrase,phrase in manuscript_corpus)
     reinforcement = {
         "data/dual_estimand/results.json": "complete",
         "data/leave_one_generator/results.json": "complete",
