@@ -1,0 +1,12 @@
+{
+  "version": "2026-08-31-channel-operators-v1",
+  "status": "frozen_before_run",
+  "scope": "Synthetic channel sensitivity only; no physical plasma causality claim.",
+  "operators": ["amplitude_only", "phase_only", "frequency_selective", "time_varying"],
+  "reference": "scalar",
+  "carrier_hz": 9500000000.0,
+  "target_domain": "joint_holdout",
+  "generator": "sparse",
+  "seeds": [0, 1, 2, 3, 4, 5],
+  "metric": "macro_f1"
+}

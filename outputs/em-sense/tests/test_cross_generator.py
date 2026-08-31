@@ -6,6 +6,7 @@ import numpy as np
 from src.cross_generator import generate_paired_generator_bank, sparse_blade_echo
 from src.micro_doppler import rotor_echo
 from src.third_generator import segmented_blade_echo
+from src.channel_operators import apply_channel_operator
 
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = ROOT / "docs" / "validation" / "cross_generator_protocol.json"
@@ -87,6 +88,17 @@ def test_segmented_generator_rejects_nonfinite_time_and_parameters():
     args = (np.array([0.0, np.nan]), 100.0, 0.12, 2, 120.0, 0.2, 0.1, 10e9)
     with np.testing.assert_raises(ValueError):
         segmented_blade_echo(*args)
+
+
+def test_channel_operators_validate_and_preserve_expected_limits():
+    x = np.exp(1j * np.linspace(0, 3, 64))
+    gain = 0.4 + 0.3j
+    assert np.allclose(apply_channel_operator(x, gain, "amplitude_only"), abs(gain) * x)
+    assert np.allclose(apply_channel_operator(x, gain, "phase_only"), np.exp(1j * np.angle(gain)) * x)
+    with np.testing.assert_raises(ValueError):
+        apply_channel_operator(x, gain, "time_varying")
+    with np.testing.assert_raises(ValueError):
+        apply_channel_operator(np.array([np.nan]), gain, "scalar")
     args = (np.array([0.0]), np.inf, 0.12, 2, 120.0, 0.2, 0.1, 10e9)
     with np.testing.assert_raises(ValueError):
         segmented_blade_echo(*args)
