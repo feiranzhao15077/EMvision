@@ -3,10 +3,10 @@ from pathlib import Path
 
 import numpy as np
 
+from src.channel_operators import apply_channel_operator
 from src.cross_generator import generate_paired_generator_bank, sparse_blade_echo
 from src.micro_doppler import rotor_echo
 from src.third_generator import segmented_blade_echo
-from src.channel_operators import apply_channel_operator
 
 ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL = ROOT / "docs" / "validation" / "cross_generator_protocol.json"
