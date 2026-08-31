@@ -1,0 +1,14 @@
+{
+  "status": "planned_and_bound",
+  "main_figure_count": 7,
+  "main_figures": [
+    {"id": "F1", "role": "protocol", "source": "paper_figures/fig01_pipeline.png"},
+    {"id": "F2", "role": "protocol_sensitivity", "source": "paper_figures/rev_fig01_controls.png"},
+    {"id": "F3", "role": "n20_corners_v011", "source": "data/factorial_attribution_n20/results.json"},
+    {"id": "F4", "role": "path_marginals", "source": "docs/figures/fig12_factorial_attribution.png"},
+    {"id": "F5", "role": "interactions", "source": "docs/figures/fig12_factorial_attribution.png"},
+    {"id": "F6", "role": "v011_audit", "source": "docs/validation/v011_n20_logits_features.json"},
+    {"id": "F7", "role": "robustness", "source": "data/channel_operator_matrix/results.json"}
+  ],
+  "supplementary_roles": ["FDTD", "PO", "HRRP", "CST audit", "third generator", "full validation logs"]
+}
