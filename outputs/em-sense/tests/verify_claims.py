@@ -96,6 +96,19 @@ def main():
         check("editable SVG "+entry["name"],"<text" in (ROOT/"paper_figures"/(entry["name"]+".svg")).read_text(encoding="utf-8"))
     for phrase in ("假设的外置平面等离子体层","固定模型","不证明两协议等价","撤回旧多频/极化误差表","局部检查不构成严格误差界"):
         check("manuscript boundary "+phrase,phrase in paper)
+    reinforcement = {
+        "data/dual_estimand/results.json": "complete",
+        "data/leave_one_generator/results.json": "complete",
+        "data/channel_operator_matrix/results.json": "complete",
+        "data/pairing_ablation/results.json": "complete",
+        "data/feature_group_ablation/results.json": "complete",
+        "data/svm_factorial/results.json": "complete",
+    }
+    for path, status in reinforcement.items():
+        payload = read(path)
+        check("reinforcement result " + path, payload.get("status") == status)
+    for path in ("docs/研究推进-创新补强证据汇总-2026-08-31.md", "docs/论文修订-创新补强插入稿-2026-08-31.md"):
+        check("reinforcement document " + path, (ROOT / path).is_file())
     report=dict(passed=sum(x["passed"] for x in CHECKS),failed=sum(not x["passed"] for x in CHECKS),checks=CHECKS,
                 scope="provenance and protocol consistency; not physical validation")
     (ROOT/"docs/validation/claim_verification.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

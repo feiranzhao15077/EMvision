@@ -1,5 +1,5 @@
 {
-  "passed": 450,
+  "passed": 458,
   "failed": 0,
   "checks": [
     {
@@ -2249,6 +2249,46 @@
     },
     {
       "name": "manuscript boundary 局部检查不构成严格误差界",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "reinforcement result data/dual_estimand/results.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "reinforcement result data/leave_one_generator/results.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "reinforcement result data/channel_operator_matrix/results.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "reinforcement result data/pairing_ablation/results.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "reinforcement result data/feature_group_ablation/results.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "reinforcement result data/svm_factorial/results.json",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "reinforcement document docs/研究推进-创新补强证据汇总-2026-08-31.md",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "reinforcement document docs/论文修订-创新补强插入稿-2026-08-31.md",
       "passed": true,
       "detail": ""
     }
