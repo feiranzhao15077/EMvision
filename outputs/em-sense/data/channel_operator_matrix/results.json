@@ -1,0 +1,861 @@
+{
+  "status": "complete",
+  "protocol": {
+    "version": "2026-08-31-channel-operators-v1",
+    "status": "frozen_before_run",
+    "scope": "Synthetic channel sensitivity only; no physical plasma causality claim.",
+    "operators": [
+      "amplitude_only",
+      "phase_only",
+      "frequency_selective",
+      "time_varying"
+    ],
+    "reference": "scalar",
+    "carrier_hz": 9500000000.0,
+    "target_domain": "joint_holdout",
+    "generator": "sparse",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "metric": "macro_f1"
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "metrics": {
+        "scalar": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              50,
+              0,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "amplitude_only": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              50,
+              0,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "phase_only": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.16666666666666666,
+          "recall": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "frequency_selective": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.16666666666666666,
+          "recall": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "time_varying": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              50,
+              0,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "metrics": {
+        "scalar": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              50,
+              0,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "amplitude_only": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              50,
+              0,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "phase_only": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.16666666666666666,
+          "recall": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "frequency_selective": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.16666666666666666,
+          "recall": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "time_varying": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              50,
+              0,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "metrics": {
+        "scalar": {
+          "accuracy": 0.9933333333333333,
+          "macro_f1": 0.9933326665999934,
+          "recall": [
+            0.98,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              49,
+              1,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "amplitude_only": {
+          "accuracy": 0.9933333333333333,
+          "macro_f1": 0.9933326665999934,
+          "recall": [
+            0.98,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              49,
+              1,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "phase_only": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.16666666666666666,
+          "recall": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "frequency_selective": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.16666666666666666,
+          "recall": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "time_varying": {
+          "accuracy": 0.9933333333333333,
+          "macro_f1": 0.9933326665999934,
+          "recall": [
+            0.98,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              49,
+              0,
+              1
+            ],
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "metrics": {
+        "scalar": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              50,
+              0,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "amplitude_only": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              50,
+              0,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "phase_only": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.16666666666666666,
+          "recall": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "frequency_selective": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.16666666666666666,
+          "recall": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "time_varying": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              50,
+              0,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "metrics": {
+        "scalar": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              50,
+              0,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "amplitude_only": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              50,
+              0,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "phase_only": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.16666666666666666,
+          "recall": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "frequency_selective": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.16666666666666666,
+          "recall": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "time_varying": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              50,
+              0,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "seed": 5,
+      "metrics": {
+        "scalar": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              50,
+              0,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "amplitude_only": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              50,
+              0,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "phase_only": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.16666666666666666,
+          "recall": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "frequency_selective": {
+          "accuracy": 0.3333333333333333,
+          "macro_f1": 0.16666666666666666,
+          "recall": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        },
+        "time_varying": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "recall": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "confusion_matrix": [
+            [
+              50,
+              0,
+              0
+            ],
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              0,
+              0,
+              50
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "scalar": {
+      "macro_f1": 0.9988887777666656,
+      "accuracy": 0.9988888888888888
+    },
+    "amplitude_only": {
+      "macro_f1": 0.9988887777666656,
+      "accuracy": 0.9988888888888888
+    },
+    "phase_only": {
+      "macro_f1": 0.16666666666666666,
+      "accuracy": 0.3333333333333333
+    },
+    "frequency_selective": {
+      "macro_f1": 0.16666666666666666,
+      "accuracy": 0.3333333333333333
+    },
+    "time_varying": {
+      "macro_f1": 0.9988887777666656,
+      "accuracy": 0.9988888888888888
+    }
+  }
+}
