@@ -1,5 +1,5 @@
 {
-  "passed": 448,
+  "passed": 449,
   "failed": 0,
   "checks": [
     {
@@ -1924,6 +1924,11 @@
     },
     {
       "name": "tested source src/target_geometry.py",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "tested source src/third_generator.py",
       "passed": true,
       "detail": ""
     },
