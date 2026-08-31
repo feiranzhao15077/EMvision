@@ -259,8 +259,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--seed-count", type=int, help="override formal seed IDs to range(seed-count)")
     args = parser.parse_args()
     config = json.loads(PROTOCOL.read_text(encoding="utf-8"))
+    if args.seed_count is not None:
+        if args.seed_count < 1:
+            raise ValueError("seed-count must be positive")
+        config["seeds"] = list(range(args.seed_count))
     required = {name: importlib.metadata.version(name)
                 for name in ("numpy", "scipy", "scikit-learn", "joblib")}
     if args.smoke:
