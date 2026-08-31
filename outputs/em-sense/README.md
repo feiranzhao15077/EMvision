@@ -31,6 +31,7 @@ python -B scripts/recompute_revision.py 重算本轮实验；
 python -B scripts/revision_local_fdtd.py 补算局部数值敏感性；
 python -B scripts/build_revision_figures.py 和 scripts/build_revision_documents.py 更新图文；
 python -B tests/verify_claims.py 核对当前产物与来源。
+python -B scripts/verify_new_experiments.py 核对新增资源分配与第三生成器结果。
 
 CST旧入口只做证据审计；识别入口拒绝未经核验的观察角扫描。没有自动运行商业求解器。
 每个结果的日志、种子数据和源码哈希位于 docs/validation/revision_20260828。
