@@ -1,0 +1,348 @@
+{
+  "status": "complete",
+  "protocol": {
+    "version": "2026-08-31-resource-allocation-v1",
+    "status": "frozen_before_run",
+    "scope": "Exploratory fixed-budget allocation diagnosis on the locked paired factorial banks; synthetic only.",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "fixed_target": "test_x/test_y from data/factorial_attribution/seed_{seed}.npz",
+    "training_budget": {
+      "records_per_class": 200,
+      "total_records": 600
+    },
+    "strategies": {
+      "channel_priority": "150 records/class from v100 + 50 from v000",
+      "generator_priority": "150 records/class from v010 + 50 from v000",
+      "parameter_priority": "150 records/class from v001 + 50 from v000",
+      "balanced_partial": "67 records/class each from v100, v010 and v001",
+      "all_matched_reference": "200 records/class from v111"
+    },
+    "metric": "Macro-F1 and accuracy on the fixed sparse 9.5-GHz joint-holdout target",
+    "model": "MLP configuration inherited from factorial attribution protocol; train-only per-strategy scaling",
+    "interpretation": "Descriptive utility comparison under equal synthetic training budget; not a causal optimum or universal resource rule.",
+    "formal_output": "data/resource_allocation"
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "source_file": "data\\factorial_attribution\\seed_0.npz",
+      "source_sha256": "b729174ff80597b4d4350ffc403fd5c39b16060146a60761f40e10838fd67191",
+      "strategies": {
+        "channel_priority": {
+          "macro_f1": 0.414228709216226,
+          "accuracy": 0.52,
+          "n_train": 600
+        },
+        "generator_priority": {
+          "macro_f1": 0.3427755819060167,
+          "accuracy": 0.44,
+          "n_train": 600
+        },
+        "parameter_priority": {
+          "macro_f1": 0.16666666666666666,
+          "accuracy": 0.3333333333333333,
+          "n_train": 600
+        },
+        "balanced_partial": {
+          "macro_f1": 0.3361111111111111,
+          "accuracy": 0.41333333333333333,
+          "n_train": 600
+        },
+        "all_matched_reference": {
+          "macro_f1": 0.97346009110715,
+          "accuracy": 0.9733333333333334,
+          "n_train": 600
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "source_file": "data\\factorial_attribution\\seed_1.npz",
+      "source_sha256": "645fbbb543dc6c636227d3e3a9b9ed7a4b320bd5979b3f1fa42c7440cc0e259d",
+      "strategies": {
+        "channel_priority": {
+          "macro_f1": 0.395159865748101,
+          "accuracy": 0.5066666666666667,
+          "n_train": 600
+        },
+        "generator_priority": {
+          "macro_f1": 0.21945074326026706,
+          "accuracy": 0.36,
+          "n_train": 600
+        },
+        "parameter_priority": {
+          "macro_f1": 0.11721611721611723,
+          "accuracy": 0.21333333333333335,
+          "n_train": 600
+        },
+        "balanced_partial": {
+          "macro_f1": 0.21485724677214038,
+          "accuracy": 0.3,
+          "n_train": 600
+        },
+        "all_matched_reference": {
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "n_train": 600
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "source_file": "data\\factorial_attribution\\seed_2.npz",
+      "source_sha256": "1f11362da3565b0c08045dc2e8997a4de49c93f875883503b26e3c5ec30a28df",
+      "strategies": {
+        "channel_priority": {
+          "macro_f1": 0.38094012695144963,
+          "accuracy": 0.4866666666666667,
+          "n_train": 600
+        },
+        "generator_priority": {
+          "macro_f1": 0.30651105651105653,
+          "accuracy": 0.42,
+          "n_train": 600
+        },
+        "parameter_priority": {
+          "macro_f1": 0.16666666666666666,
+          "accuracy": 0.3333333333333333,
+          "n_train": 600
+        },
+        "balanced_partial": {
+          "macro_f1": 0.34510004911696246,
+          "accuracy": 0.4266666666666667,
+          "n_train": 600
+        },
+        "all_matched_reference": {
+          "macro_f1": 0.9933326665999934,
+          "accuracy": 0.9933333333333333,
+          "n_train": 600
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "source_file": "data\\factorial_attribution\\seed_3.npz",
+      "source_sha256": "79fa72143c37a85bd18bf58b8e6c8bc00077b32db00965986620e7714f3afb42",
+      "strategies": {
+        "channel_priority": {
+          "macro_f1": 0.40459122717187235,
+          "accuracy": 0.5066666666666667,
+          "n_train": 600
+        },
+        "generator_priority": {
+          "macro_f1": 0.16666666666666666,
+          "accuracy": 0.3333333333333333,
+          "n_train": 600
+        },
+        "parameter_priority": {
+          "macro_f1": 0.16666666666666666,
+          "accuracy": 0.3333333333333333,
+          "n_train": 600
+        },
+        "balanced_partial": {
+          "macro_f1": 0.37990902684348776,
+          "accuracy": 0.47333333333333333,
+          "n_train": 600
+        },
+        "all_matched_reference": {
+          "macro_f1": 0.9799959587795515,
+          "accuracy": 0.98,
+          "n_train": 600
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "source_file": "data\\factorial_attribution\\seed_4.npz",
+      "source_sha256": "d9c3cf9fc9727b99cd68512194ffd50c2cc2df7dcfd1c43fe2fd74031538e167",
+      "strategies": {
+        "channel_priority": {
+          "macro_f1": 0.28852335034978255,
+          "accuracy": 0.4066666666666667,
+          "n_train": 600
+        },
+        "generator_priority": {
+          "macro_f1": 0.16129032258064516,
+          "accuracy": 0.3,
+          "n_train": 600
+        },
+        "parameter_priority": {
+          "macro_f1": 0.3041037553232675,
+          "accuracy": 0.42,
+          "n_train": 600
+        },
+        "balanced_partial": {
+          "macro_f1": 0.2996855976988428,
+          "accuracy": 0.4,
+          "n_train": 600
+        },
+        "all_matched_reference": {
+          "macro_f1": 0.9933326665999934,
+          "accuracy": 0.9933333333333333,
+          "n_train": 600
+        }
+      }
+    },
+    {
+      "seed": 5,
+      "source_file": "data\\factorial_attribution\\seed_5.npz",
+      "source_sha256": "4d27b857d1cd7b038f259b355531cb660c208843d12dd9d73277aeedbeef1faa",
+      "strategies": {
+        "channel_priority": {
+          "macro_f1": 0.4225108225108225,
+          "accuracy": 0.5133333333333333,
+          "n_train": 600
+        },
+        "generator_priority": {
+          "macro_f1": 0.16666666666666666,
+          "accuracy": 0.3333333333333333,
+          "n_train": 600
+        },
+        "parameter_priority": {
+          "macro_f1": 0.16666666666666666,
+          "accuracy": 0.3333333333333333,
+          "n_train": 600
+        },
+        "balanced_partial": {
+          "macro_f1": 0.26793576793576795,
+          "accuracy": 0.34,
+          "n_train": 600
+        },
+        "all_matched_reference": {
+          "macro_f1": 0.9866666666666667,
+          "accuracy": 0.9866666666666667,
+          "n_train": 600
+        }
+      }
+    }
+  ],
+  "summary": {
+    "channel_priority": {
+      "macro_f1": {
+        "values": [
+          0.414228709216226,
+          0.395159865748101,
+          0.38094012695144963,
+          0.40459122717187235,
+          0.28852335034978255,
+          0.4225108225108225
+        ],
+        "mean": 0.38432568365804237
+      },
+      "accuracy": {
+        "values": [
+          0.52,
+          0.5066666666666667,
+          0.4866666666666667,
+          0.5066666666666667,
+          0.4066666666666667,
+          0.5133333333333333
+        ],
+        "mean": 0.49000000000000005
+      }
+    },
+    "generator_priority": {
+      "macro_f1": {
+        "values": [
+          0.3427755819060167,
+          0.21945074326026706,
+          0.30651105651105653,
+          0.16666666666666666,
+          0.16129032258064516,
+          0.16666666666666666
+        ],
+        "mean": 0.22722683959855317
+      },
+      "accuracy": {
+        "values": [
+          0.44,
+          0.36,
+          0.42,
+          0.3333333333333333,
+          0.3,
+          0.3333333333333333
+        ],
+        "mean": 0.3644444444444444
+      }
+    },
+    "parameter_priority": {
+      "macro_f1": {
+        "values": [
+          0.16666666666666666,
+          0.11721611721611723,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.3041037553232675,
+          0.16666666666666666
+        ],
+        "mean": 0.1813310898676752
+      },
+      "accuracy": {
+        "values": [
+          0.3333333333333333,
+          0.21333333333333335,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.42,
+          0.3333333333333333
+        ],
+        "mean": 0.3277777777777777
+      }
+    },
+    "balanced_partial": {
+      "macro_f1": {
+        "values": [
+          0.3361111111111111,
+          0.21485724677214038,
+          0.34510004911696246,
+          0.37990902684348776,
+          0.2996855976988428,
+          0.26793576793576795
+        ],
+        "mean": 0.30726646657971873
+      },
+      "accuracy": {
+        "values": [
+          0.41333333333333333,
+          0.3,
+          0.4266666666666667,
+          0.47333333333333333,
+          0.4,
+          0.34
+        ],
+        "mean": 0.39222222222222225
+      }
+    },
+    "all_matched_reference": {
+      "macro_f1": {
+        "values": [
+          0.97346009110715,
+          1.0,
+          0.9933326665999934,
+          0.9799959587795515,
+          0.9933326665999934,
+          0.9866666666666667
+        ],
+        "mean": 0.9877980082922257
+      },
+      "accuracy": {
+        "values": [
+          0.9733333333333334,
+          1.0,
+          0.9933333333333333,
+          0.98,
+          0.9933333333333333,
+          0.9866666666666667
+        ],
+        "mean": 0.9877777777777778
+      }
+    }
+  }
+}

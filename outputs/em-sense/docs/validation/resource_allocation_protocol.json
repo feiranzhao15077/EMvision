@@ -1,0 +1,19 @@
+{
+  "version": "2026-08-31-resource-allocation-v1",
+  "status": "frozen_before_run",
+  "scope": "Exploratory fixed-budget allocation diagnosis on the locked paired factorial banks; synthetic only.",
+  "seeds": [0, 1, 2, 3, 4, 5],
+  "fixed_target": "test_x/test_y from data/factorial_attribution/seed_{seed}.npz",
+  "training_budget": {"records_per_class": 200, "total_records": 600},
+  "strategies": {
+    "channel_priority": "150 records/class from v100 + 50 from v000",
+    "generator_priority": "150 records/class from v010 + 50 from v000",
+    "parameter_priority": "150 records/class from v001 + 50 from v000",
+    "balanced_partial": "67 records/class each from v100, v010 and v001",
+    "all_matched_reference": "200 records/class from v111"
+  },
+  "metric": "Macro-F1 and accuracy on the fixed sparse 9.5-GHz joint-holdout target",
+  "model": "MLP configuration inherited from factorial attribution protocol; train-only per-strategy scaling",
+  "interpretation": "Descriptive utility comparison under equal synthetic training budget; not a causal optimum or universal resource rule.",
+  "formal_output": "data/resource_allocation"
+}
