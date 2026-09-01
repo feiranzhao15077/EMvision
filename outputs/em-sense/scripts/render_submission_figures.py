@@ -1,5 +1,6 @@
 """Render seven compact, reproducible submission figures from frozen artifacts."""
 from pathlib import Path
+import shutil
 import json
 import numpy as np
 import matplotlib.pyplot as plt
@@ -29,6 +30,14 @@ for x, title, body, color in [(0.3,"Training domain","C / G / P\n2×2×2 paired 
 for x in (2.4,6.1): ax.add_patch(FancyArrowPatch((x,.0+1.95),(x+1.45,1.95),arrowstyle="->",mutation_scale=16,lw=1.8,color="#444"))
 ax.text(5,3.55,"Strictly paired latent variables, noise and sample order",ha="center",weight="bold")
 save(fig,"submission_F1_protocol")
+# The final Figure 1 is author-supplied artwork; preserve it byte-for-byte
+# while keeping the remaining figures reproducibly rendered below.
+user_f1 = ROOT / "docs/figures/source/figure1_user.png"
+if user_f1.exists():
+    shutil.copyfile(user_f1, OUT / "submission_F1_protocol.png")
+    from PIL import Image
+    with Image.open(user_f1) as im:
+        im.convert("RGB").save(OUT / "submission_F1_protocol.pdf", "PDF", resolution=300.0)
 
 # F2 protocol sensitivity and negative controls
 controls=json.loads((ROOT/"data/protocol_controls.json").read_text(encoding="utf-8"))
