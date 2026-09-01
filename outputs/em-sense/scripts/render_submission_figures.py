@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/figures/submission"
 OUT.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({"font.family":"DejaVu Sans", "font.size":9, "axes.titlesize":10,
-                     "axes.labelsize":9, "figure.dpi":150, "savefig.dpi":450,
+                     "axes.labelsize":9, "legend.fontsize":8, "figure.dpi":150, "savefig.dpi":450,
                      "axes.spines.top":False, "axes.spines.right":False})
 
 def save(fig, name):
@@ -24,38 +24,49 @@ ci = [d["corners"][x]["bootstrap_ci95"] for x in corners]
 
 # F1 protocol schematic
 fig, ax = plt.subplots(figsize=(7.2,3.0)); ax.axis("off"); ax.set_xlim(0,10); ax.set_ylim(0,4)
-for x, title, body, color in [(0.3,"Training domain","C / G / P\n2×2×2 paired corners","#0072B2"),(4.0,"Fixed test domain","sparse generator\nfp=9.5 GHz, joint holdout","#009E73"),(7.6,"Audit outputs","paths • interactions\nMacro-F1","#D55E00")]:
+for x, title, body, color in [(0.3,"Training domain","C / G / P\n2×2×2 paired corners","#0072B2"),(4.0,"Fixed test domain","sparse generator\nf0=10 GHz; fp=9.5 GHz\njoint holdout","#009E73"),(7.6,"Audit outputs","paths • interactions\nMacro-F1","#D55E00")]:
     ax.add_patch(FancyBboxPatch((x,.9),2.1,2.1,boxstyle="round,pad=.08",fc=color,alpha=.15,ec=color,lw=2)); ax.text(x+1.05,2.35,title,ha="center",weight="bold"); ax.text(x+1.05,1.55,body,ha="center",va="center")
 for x in (2.4,6.1): ax.add_patch(FancyArrowPatch((x,.0+1.95),(x+1.45,1.95),arrowstyle="->",mutation_scale=16,lw=1.8,color="#444"))
 ax.text(5,3.55,"Strictly paired latent variables, noise and sample order",ha="center",weight="bold")
 save(fig,"submission_F1_protocol")
 
-# F2 corners / protocol sensitivity
-fig, ax = plt.subplots(figsize=(6.6,3.6)); x=np.arange(8); ax.errorbar(x,means,yerr=np.array(ci).T,fmt="o",capsize=3,color="#0072B2"); ax.plot(x,means,color="#0072B2",alpha=.45); ax.axhline(1/3,color="#777",ls="--",lw=1,label="chance"); ax.set_xticks(x,corners); ax.set_ylabel("Macro-F1"); ax.set_title("F2. n=20 eight-corner performance"); ax.legend(frameon=False); save(fig,"submission_F2_corners")
+# F2 protocol sensitivity and negative controls
+controls=json.loads((ROOT/"data/protocol_controls.json").read_text(encoding="utf-8"))
+fig, ax = plt.subplots(figsize=(6.6,3.6)); fpx=np.array(controls["fp_ghz"])
+for key,color,label in [("fixed_model","#0072B2","fixed model"),("per_condition","#009E73","retrained"),("without_absolute_envelope","#E69F00","without envelope mean/SD")]:
+    v=controls[key]; y=np.array([v[str(f)]["mean"] for f in fpx]); sd=np.array([v[str(f)]["sample_sd"] for f in fpx]); ax.errorbar(fpx,y,yerr=sd,marker="o",markersize=4,capsize=3,lw=1.5,color=color,label=label)
+ax.axhline(1/3,color="#555",ls="--",lw=1,label="chance"); ax.set_xlabel("Plasma frequency fp (GHz)"); ax.set_ylabel("Accuracy"); ax.set_title("F2. Protocol sensitivity and negative control"); ax.legend(frameon=False,ncol=2); save(fig,"submission_F2_protocol_sensitivity")
 
-# F3 path marginals
+# F3 n=20 corners
+fig, ax = plt.subplots(figsize=(6.8,3.8)); x=np.arange(8); ax.errorbar(x,means,yerr=np.array(ci).T,fmt="o",ms=5,capsize=3,lw=1.3,color="#0072B2"); ax.plot(x,means,color="#0072B2",alpha=.35,lw=1); ax.axhline(1/3,color="#555",ls="--",lw=1,label="chance"); ax.set_xticks(x,corners); ax.set_xlabel("C/G/P corner"); ax.set_ylabel("Macro-F1"); ax.set_ylim(0,1.08); ax.set_title("F3. n=20 eight-corner performance"); ax.legend(frameon=False); save(fig,"submission_F3_corners")
+
+# F4 path marginals
 paths=d["paths"]; labels=list(paths); factors=["C","G","P"]; fig,ax=plt.subplots(figsize=(7,3.8)); w=.24; xp=np.arange(len(labels));
 for j,f in enumerate(factors): ax.bar(xp+(j-1)*w,[paths[p][f]["mean"] for p in labels],w,label=f)
-ax.axhline(0,color="#333",lw=.8); ax.set_xticks(xp,labels); ax.set_ylabel("Marginal Macro-F1"); ax.set_title("F3. Path-dependent marginal gains (n=20)"); ax.legend(frameon=False,ncol=3); save(fig,"submission_F3_paths")
+ax.axhline(0,color="#333",lw=.8); ax.set_xticks(xp,labels); ax.set_xlabel("Addition order"); ax.set_ylabel("Marginal Macro-F1"); ax.set_title("F4. Path-dependent marginal gains (n=20)"); ax.legend(frameon=False,ncol=3); save(fig,"submission_F4_paths")
 
-# F4 shapley/interactions
-fig, (a,b)=plt.subplots(1,2,figsize=(7.2,3.3)); a.bar(factors,[d["shapley"][f]["mean"] for f in factors],color=["#0072B2","#E69F00","#009E73"]); a.set_ylabel("Ordered-average allocation"); a.set_title("Shapley summary")
-terms=["CG|P0","CG|P1","CP|G0","CP|G1","GP|C0","GP|C1","CGP"]; keys=["CG_given_P0","CG_given_P1","CP_given_G0","CP_given_G1","GP_given_C0","GP_given_C1","three_way"]; vals=[d["interactions"][k]["mean"] for k in keys]; b.bar(np.arange(7),vals,color=["#0072B2" if v>=0 else "#D55E00" for v in vals]); b.axhline(0,color="#333",lw=.8); b.set_xticks(np.arange(7),terms,rotation=45,ha="right"); b.set_ylabel("Interaction difference"); b.set_title("Conditional / three-way"); fig.suptitle("F4. Ordered-average and interaction audit"); fig.tight_layout(); save(fig,"submission_F4_interactions")
+# F5 Shapley and interactions with 95% CI
+fig, (a,b)=plt.subplots(1,2,figsize=(7.4,3.4));
+sv=[d["shapley"][f]["mean"] for f in factors]; sci=np.array([d["shapley"][f]["bootstrap_ci95"] for f in factors]).T; a.errorbar(factors,sv,yerr=np.vstack([np.array(sv)-sci[0],sci[1]-np.array(sv)]),fmt="o",ms=5,capsize=3,lw=1.3,color="#0072B2"); a.axhline(0,color="#333",lw=.8); a.set_ylabel("Ordered-average marginal"); a.set_title("Shapley summary")
+terms=["CG|P0","CG|P1","CP|G0","CP|G1","GP|C0","GP|C1","CGP"]; keys=["CG_given_P0","CG_given_P1","CP_given_G0","CP_given_G1","GP_given_C0","GP_given_C1","three_way"]; vals=np.array([d["interactions"][k]["mean"] for k in keys]); cis=np.array([d["interactions"][k]["bootstrap_ci95"] for k in keys]).T; b.errorbar(np.arange(7),vals,yerr=np.vstack([vals-cis[0],cis[1]-vals]),fmt="o",ms=4,capsize=3,lw=1.2,color="#D55E00"); b.axhline(0,color="#333",lw=.8); b.set_xticks(np.arange(7),terms,rotation=45,ha="right"); b.set_ylabel("Interaction difference"); b.set_title("Conditional / three-way"); b.annotate("CGP 0.5925 [0.5260, 0.6620]",xy=(6,vals[-1]),xytext=(3.0,.72),arrowprops={"arrowstyle":"->","lw":.8},fontsize=7); fig.suptitle("F5. Path summary and interaction audit"); fig.tight_layout(); save(fig,"submission_F5_interactions")
 
-# F5 v011 audit heatmap
-audit=json.loads((ROOT/"docs/validation/v011_n20_logits_features.json").read_text(encoding="utf-8"))["seeds"]; mats=np.array([r["confusion"] for r in audit]); fig,axes=plt.subplots(2,5,figsize=(8,3.5));
-for ax,m,r in zip(axes.ravel(),mats,audit): im=ax.imshow(m,cmap="Blues",vmin=0,vmax=50); ax.set_title(f"s{r['seed']}"); ax.set_xticks(range(3)); ax.set_yticks(range(3)); ax.set_xlabel("pred"); ax.set_ylabel("true"); [ax.text(j,i,str(m[i,j]),ha="center",va="center") for i in range(3) for j in range(3)]
-fig.suptitle("F5. v011 confusion matrices across 20 seeds"); fig.tight_layout(); save(fig,"submission_F5_v011")
+# F6 v011 concise audit
+audit=json.loads((ROOT/"docs/validation/v011_n20_logits_features.json").read_text(encoding="utf-8"))["seeds"]; mats=np.array([r["confusion"] for r in audit]);
+def macro_f1(cm):
+    cm=np.asarray(cm,float); tp=np.diag(cm); p=tp/(cm.sum(0)+1e-12); q=tp/(cm.sum(1)+1e-12); return float(np.mean(2*p*q/(p+q+1e-12)))
+fig=plt.figure(figsize=(7.4,3.6)); gs=fig.add_gridspec(1,3,wspace=.35); a=fig.add_subplot(gs[0,0]); f1=np.array([macro_f1(r["confusion"]) for r in audit]); a.scatter(np.arange(20),f1,s=22,color="#0072B2"); a.axhline(1/6,color="#555",ls="--",lw=1); a.set_xlabel("seed"); a.set_ylabel("v011 Macro-F1"); a.set_title("17/20 at 0.1667")
+b=fig.add_subplot(gs[0,1]); counts=np.array([r["prediction_counts"] for r in audit]); b.imshow(counts.T,aspect="auto",cmap="Blues"); b.set_xlabel("seed"); b.set_ylabel("predicted class"); b.set_yticks([0,1,2],["0","1","2"]); b.set_title("Prediction counts")
+c=fig.add_subplot(gs[0,2]); c.imshow(mats[0],cmap="Blues",vmin=0,vmax=50); c.set_xticks(range(3)); c.set_yticks(range(3)); c.set_xlabel("pred"); c.set_ylabel("true"); c.set_title("Representative s0"); [c.text(j,i,str(mats[0,i,j]),ha="center",va="center") for i in range(3) for j in range(3)]
+fig.suptitle("F6. v011 seed-dependent collapse audit"); save(fig,"submission_F6_v011")
 
-# F6 logits and z scores
-fig,(a,b)=plt.subplots(1,2,figsize=(7.2,3.2)); lm=np.array([r["logit_mean"] for r in audit]); a.plot(lm,marker="o"); a.axhline(0,color="#777",lw=.8); a.set_xlabel("seed"); a.set_ylabel("mean logit"); a.set_title("Logit means"); a.legend(["class 0","class 1","class 2"],frameon=False,fontsize=8)
-z=[r["max_abs_z"] for r in audit]; b.plot(z,"o-",color="#D55E00"); b.set_xlabel("seed"); b.set_ylabel("max |z| on test"); b.set_title("Standardized feature shift"); fig.suptitle("F6. v011 logits and feature-standardization audit"); fig.tight_layout(); save(fig,"submission_F6_logits_features")
-
-# F7 key robustness operator matrix
-op=json.loads((ROOT/"data/channel_operator_matrix/results.json").read_text(encoding="utf-8")); names=list(op["aggregate"]["macro_f1"].keys()) if "aggregate" in op else []
-if not names: names=["scalar","amplitude_only","phase_only","frequency_selective","time_varying"]
-vals=[op["aggregate"]["macro_f1"][n]["mean"] for n in names] if "aggregate" in op else [0.9989,0.9989,0.1667,0.1667,0.9989]
-fig,ax=plt.subplots(figsize=(6.2,3.3)); ax.bar(np.arange(len(names)),vals,color=["#0072B2","#009E73","#D55E00","#CC79A7","#E69F00"]); ax.axhline(1/3,color="#777",ls="--",lw=1); ax.set_xticks(np.arange(len(names)),[n.replace("_","\n") for n in names]); ax.set_ylim(0,1.08); ax.set_ylabel("Macro-F1"); ax.set_title("F7. Controlled channel-operator sensitivity"); save(fig,"submission_F7_robustness")
+# F7 restrained robustness: operator, feature family, second classifier
+op=json.loads((ROOT/"data/channel_operator_matrix/results.json").read_text(encoding="utf-8"))["summary"]; onames=list(op); ovals=[op[n]["macro_f1"] for n in onames]
+fg=json.loads((ROOT/"data/feature_group_ablation/results.json").read_text(encoding="utf-8"))["summary"]; fgnames=["micro_doppler","amplitude_shape","joint"]; fgvals=[fg[n]["v111"]["macro_f1"] for n in fgnames]
+svm=json.loads((ROOT/"data/svm_factorial/results.json").read_text(encoding="utf-8"))["summary"]; snames=["v000","v110","v111"]; svals=[svm[n]["macro_f1"] for n in snames]
+fig,axes=plt.subplots(1,3,figsize=(8.2,3.2)); axes[0].bar(np.arange(len(onames)),ovals,color=["#0072B2","#009E73","#D55E00","#CC79A7","#E69F00"]); axes[0].axhline(1/3,color="#555",ls="--",lw=1); axes[0].set_xticks(np.arange(len(onames)),[n.replace("_","\n") for n in onames]); axes[0].set_ylim(0,1.08); axes[0].set_ylabel("Macro-F1"); axes[0].set_title("Operators")
+axes[1].bar(np.arange(len(fgnames)),fgvals,color=["#D55E00","#E69F00","#0072B2"]); axes[1].set_ylim(0,1.08); axes[1].set_xticks(np.arange(len(fgnames)),["micro-\nDoppler","amplitude/\nshape","joint"]); axes[1].set_title("Feature families")
+axes[2].plot(snames,svals,"o-",color="#009E73",ms=5); axes[2].set_ylim(0,1.08); axes[2].set_ylabel("Macro-F1"); axes[2].set_title("SVM checkpoints")
+fig.suptitle("F7. Model- and representation-conditional robustness"); fig.tight_layout(); save(fig,"submission_F7_robustness")
 
 (OUT/"manifest.json").write_text(json.dumps({"source":"factorial_attribution_n20/results.json","figures":sorted(p.name for p in OUT.glob("submission_F*.png")),"dpi":450},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print(f"rendered {len(list(OUT.glob('submission_F*.png')))} figures to {OUT}")

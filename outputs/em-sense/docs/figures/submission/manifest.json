@@ -2,11 +2,11 @@
   "source": "factorial_attribution_n20/results.json",
   "figures": [
     "submission_F1_protocol.png",
-    "submission_F2_corners.png",
-    "submission_F3_paths.png",
-    "submission_F4_interactions.png",
-    "submission_F5_v011.png",
-    "submission_F6_logits_features.png",
+    "submission_F2_protocol_sensitivity.png",
+    "submission_F3_corners.png",
+    "submission_F4_paths.png",
+    "submission_F5_interactions.png",
+    "submission_F6_v011.png",
     "submission_F7_robustness.png"
   ],
   "dpi": 450
