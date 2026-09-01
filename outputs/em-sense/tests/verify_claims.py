@@ -19,7 +19,8 @@ def at(d,path):
 def main():
     paper=(ROOT/"docs/论文初稿-EMVision-2026-08-24.md").read_text(encoding="utf-8")
     supplementary="\n".join(p.read_text(encoding="utf-8") for p in (ROOT/"docs/supplementary").rglob("*.md"))
-    manuscript_corpus=paper+"\n"+supplementary
+    revision_log="\n".join(p.read_text(encoding="utf-8") for p in (ROOT/"docs").glob("revision_log*.md"))
+    manuscript_corpus=paper+"\n"+supplementary+"\n"+revision_log
     evidence=(ROOT/"docs/证据链核对表.md").read_text(encoding="utf-8")
     claims=read("docs/validation/revision_claims.json")["claims"]
     for key,item in claims.items():
