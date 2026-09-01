@@ -1,7 +1,7 @@
 """Normalize layout of an author-supplied Word manuscript without editing text."""
 from pathlib import Path
 from docx import Document
-from docx.shared import Mm, Pt
+from docx.shared import Mm, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
 from docx.oxml import OxmlElement
@@ -9,8 +9,8 @@ from docx.oxml.ns import qn
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "docs/submission_word/author_source/EMVision_中文期刊投稿母稿1_原始归档.docx"
-OUT = ROOT / "docs/submission_word/EMVision_中文期刊投稿母稿1_排版修正版.docx"
-REPORT = ROOT / "docs/submission_word/EMVision_中文期刊投稿母稿1_排版报告.md"
+OUT = ROOT / "docs/submission_word/EMVision_中文期刊投稿母稿1_黑白统一版.docx"
+REPORT = ROOT / "docs/submission_word/EMVision_中文期刊投稿母稿1_黑白统一版报告.md"
 
 def all_text(doc):
     vals = [p.text for p in doc.paragraphs]
@@ -19,13 +19,15 @@ def all_text(doc):
             vals.extend(c.text for c in row.cells)
     return vals
 
-def set_fonts(run, east="宋体", latin="Times New Roman", size=10.5):
+def set_fonts(run, east="宋体", latin="Times New Roman", size=10.5, bold=False):
     run.font.name = latin
     run._element.get_or_add_rPr().rFonts.set(qn("w:ascii"), latin)
     run._element.rPr.rFonts.set(qn("w:hAnsi"), latin)
     run._element.rPr.rFonts.set(qn("w:eastAsia"), east)
     run._element.rPr.rFonts.set(qn("w:cs"), latin)
     run.font.size = Pt(size)
+    run.font.color.rgb = RGBColor(0, 0, 0)
+    run.bold = bold
 
 def set_cell_margins(cell, top=80, start=100, bottom=80, end=100):
     tc = cell._tc; tcPr = tc.get_or_add_tcPr()
@@ -63,7 +65,8 @@ for p in doc.paragraphs:
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         for r in p.runs: r.italic = True
     for r in p.runs:
-        set_fonts(r, east="黑体" if style.startswith("Heading") or style == "Title" else "宋体", size=18 if style == "Title" else (14 if style == "Heading 1" else (12 if style == "Heading 2" else 10.5)))
+        heading = style.startswith("Heading") or style == "Title"
+        set_fonts(r, east="黑体" if heading else "宋体", size=18 if style == "Title" else (14 if style == "Heading 1" else (12 if style == "Heading 2" else 10.5)), bold=heading)
 
 for table in doc.tables:
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -75,7 +78,7 @@ for table in doc.tables:
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER if ri == 0 else WD_ALIGN_PARAGRAPH.LEFT
                 p.paragraph_format.space_after = Pt(0); p.paragraph_format.line_spacing = 1.0
                 for r in p.runs:
-                    set_fonts(r, east="黑体" if ri == 0 else "宋体", size=9)
+                    set_fonts(r, east="黑体" if ri == 0 else "宋体", size=9, bold=(ri == 0))
             if ri == 0:
                 tcPr = cell._tc.get_or_add_tcPr(); shd = OxmlElement("w:shd"); shd.set(qn("w:fill"), "D9EAF7"); tcPr.append(shd)
 
