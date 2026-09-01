@@ -47,7 +47,7 @@ for key,color,label in [("fixed_model","#0072B2","fixed model"),("per_condition"
 ax.axhline(1/3,color="#555",ls="--",lw=1,label="chance"); ax.set_xlabel("Plasma frequency fp (GHz)"); ax.set_ylabel("Accuracy"); ax.set_title("F2. Protocol sensitivity and negative control"); ax.legend(frameon=False,ncol=2); save(fig,"submission_F2_protocol_sensitivity")
 
 # F3 n=20 corners
-fig, ax = plt.subplots(figsize=(6.8,3.8)); x=np.arange(8); ax.errorbar(x,means,yerr=np.array(ci).T,fmt="o",ms=5,capsize=3,lw=1.3,color="#0072B2"); ax.plot(x,means,color="#0072B2",alpha=.35,lw=1); ax.axhline(1/3,color="#555",ls="--",lw=1,label="chance"); ax.set_xticks(x,corners); ax.set_xlabel("C/G/P corner"); ax.set_ylabel("Macro-F1"); ax.set_ylim(0,1.08); ax.set_title("F3. n=20 eight-corner performance"); ax.legend(frameon=False); save(fig,"submission_F3_corners")
+fig, ax = plt.subplots(figsize=(6.8,3.8)); x=np.arange(8); ci_arr=np.array(ci); yerr=np.vstack([np.array(means)-ci_arr[:,0],ci_arr[:,1]-np.array(means)]); ax.errorbar(x,means,yerr=yerr,fmt="o",ms=5,capsize=3,lw=1.3,color="#0072B2"); ax.plot(x,means,color="#0072B2",alpha=.35,lw=1); ax.axhline(1/3,color="#555",ls="--",lw=1,label="chance"); ax.set_xticks(x,corners); ax.set_xlabel("C/G/P corner"); ax.set_ylabel("Macro-F1"); ax.set_ylim(0,1.08); ax.set_title("F3. n=20 eight-corner performance"); ax.legend(frameon=False); save(fig,"submission_F3_corners")
 
 # F4 path marginals
 paths=d["paths"]; labels=list(paths); factors=["C","G","P"]; fig,ax=plt.subplots(figsize=(7,3.8)); w=.24; xp=np.arange(len(labels));
