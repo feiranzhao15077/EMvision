@@ -6,10 +6,15 @@ from docx.enum.section import WD_SECTION
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 import re
+import argparse
 
 ROOT = Path(__file__).resolve().parents[1]
-MD = ROOT / 'docs/项目流程与复试问题详解-2026-09-02.md'
-OUT = ROOT / 'docs/项目流程与复试问题详解-2026-09-02.docx'
+parser = argparse.ArgumentParser(description='Render a Markdown interview guide as Word.')
+parser.add_argument('--input', default='docs/项目流程与复试问题详解-2026-09-02.md')
+parser.add_argument('--output', default='docs/项目流程与复试问题详解-2026-09-02.docx')
+args = parser.parse_args()
+MD = ROOT / args.input
+OUT = ROOT / args.output
 
 doc = Document()
 sec = doc.sections[0]
