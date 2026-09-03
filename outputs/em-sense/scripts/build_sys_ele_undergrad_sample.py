@@ -39,7 +39,8 @@ def standalone_text(s):
                '', s, flags=re.S)
     if '本研究仍缺少具有明确物理来源的介质场景' in s:
         s = re.sub(r'本研究仍缺少具有明确物理来源的介质场景.*?不能用更多识别小数位、更多合成器参数或通过单元测试代替物理证据。',
-                   '本研究尚缺少全波模型及实测回波的独立物理验证。上述边界限制结论强度和外推范围；更多小数位、合成器参数扫描和单元测试不能替代物理证据。', s, flags=re.S)
+                   '本研究尚缺少全波模型及实测回波的独立物理验证，这限制了结论强度和外推范围；后续工作将引入全波模型和实测回波，对当前解析合成条件下得到的协议敏感性结论进行独立物理验证。', s, flags=re.S)
+    s = s.replace('这一证据链的有效范围是明确领域化的：', '上述证据链具有明确的适用边界：')
     return s.strip()
 
 md = SRC.read_text(encoding='utf-8')
@@ -83,13 +84,13 @@ def table(rows, widths=None):
 
 # Title and front matter (placeholders are intentional).
 p=para('等离子体衰减场景下旋翼微多普勒识别的域匹配与路径敏感性','Title',WD_ALIGN_PARAGRAPH.CENTER); p.paragraph_format.first_line_indent=None
-para('作者：__________  单位：__________（邮编：______）',align=WD_ALIGN_PARAGRAPH.CENTER)
-para('通信地址：____________________________  E-mail：________________','Normal',WD_ALIGN_PARAGRAPH.CENTER)
-para('中图分类号：__________    文献标志码：A','Normal',WD_ALIGN_PARAGRAPH.CENTER)
-para('摘  要：本文将等离子体层作为受控信道失配场景，研究固定合成测试域上的旋翼微多普勒识别。信道 C、生成器 G 和参数 P 三个二元因素构成 2×2×2 全因子训练域干预，并以 20 个外层种子配对复核。Macro-F1 由 v000 的 0.1864 增至 v111 的 0.9897，端点增益为 0.8033，三阶交互 CGP 为 0.5925；v011 在 17/20 个种子中出现单类塌缩。结果显示域匹配效应具有路径依赖和条件非加性，结论限于当前解析生成器、七维特征、MLP 及固定协议。','Normal')
+para('作者信息待补：姓名；单位；邮编',align=WD_ALIGN_PARAGRAPH.CENTER)
+para('通信地址待补；E-mail 待补','Normal',WD_ALIGN_PARAGRAPH.CENTER)
+para('中图分类号：待核对    文献标志码：A','Normal',WD_ALIGN_PARAGRAPH.CENTER)
+para('摘  要：本文将等离子体层作为受控信道失配场景，研究固定合成测试域上的旋翼微多普勒识别。信道 C、生成器 G 和参数 P 三个二元因素构成 2×2×2 全因子训练域干预，并以 20 个外层种子配对复核。Macro-F1 由 v000 的 0.1864 增至 v111 的 0.9897，端点增益为 0.8033（95% CI：0.7729–0.8299），三阶交互 CGP 为 0.5925（95% CI：0.5260–0.6620）；v011 在 17/20 个种子中出现单类塌缩。结果显示域匹配效应具有路径依赖和条件非加性，结论限于当前解析生成器、七维特征、MLP 及固定协议。','Normal')
 para('关键词：等离子体衰减；旋翼微多普勒；训练域匹配；全因子干预；路径敏感性','Normal')
-para('Domain-Matching Path Sensitivity in Rotor Micro-Doppler Recognition','Title',WD_ALIGN_PARAGRAPH.CENTER)
-para('Author: __________  Affiliation: __________ (Postal code: ______)','Normal',WD_ALIGN_PARAGRAPH.CENTER)
+para('Domain Matching and Path Sensitivity of Rotor Micro-Doppler Recognition under Plasma Attenuation','Title',WD_ALIGN_PARAGRAPH.CENTER)
+para('Author information to be completed: name; affiliation; postal code','Normal',WD_ALIGN_PARAGRAPH.CENTER)
 para('Abstract: This study treats a plasma layer as a controlled channel-mismatch case and examines how training-domain matching changes recognition performance on a fixed synthetic rotor micro-Doppler test domain. Channel matching (C), generator-family matching (G), and parameter-distribution matching (P) are defined as three binary factors in a 2×2×2 factorial intervention, with strict pairing across 20 outer simulation seeds. Macro-F1 increases from 0.1864 at v000 to 0.9897 at v111; the endpoint gain is 0.8033 (paired seed-block bootstrap 95% CI, 0.7729–0.8299), and the third-order interaction CGP is 0.5925 (95% CI, 0.5260–0.6620). The v011 corner shows single-class collapse in 17 of 20 seeds. These results indicate path dependence and conditional non-additivity under the present generator, seven-dimensional representation, MLP and fixed test protocol; they do not establish real-radar or dynamic-plasma performance.','Normal')
 para('Keywords: plasma attenuation; rotor micro-Doppler; training-domain matching; factorial intervention; path sensitivity','Normal')
 
@@ -148,7 +149,7 @@ for block in re.split(r'\n\s*\n', standalone_text(section_text(md,'## 5 结论')
     if block.strip() and not block.startswith('#'): para(block)
 
 heading('作者简介',1)
-para('作者简介：__________，19__年生，性别：____，职称/身份：____，学位：____，主要研究方向：计算电磁学、雷达目标散射与智能识别。E-mail：________________。')
+para('作者简介待补：姓名、出生年份、身份、学位、主要研究方向和 E-mail。')
 heading('参考文献',1)
 refs = section_text(md,'## 参考文献')
 for line in refs.splitlines():
