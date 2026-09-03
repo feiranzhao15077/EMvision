@@ -72,7 +72,7 @@ p=para('旋翼微多普勒识别的域匹配路径敏感性','Title',WD_ALIGN_PA
 para('作者：__________  单位：__________（邮编：______）',align=WD_ALIGN_PARAGRAPH.CENTER)
 para('通信地址：____________________________  E-mail：________________','Normal',WD_ALIGN_PARAGRAPH.CENTER)
 para('中图分类号：__________    文献标志码：A','Normal',WD_ALIGN_PARAGRAPH.CENTER)
-para('摘  要：本文把等离子体层作为受控信道失配案例，研究合成旋翼微多普勒识别中训练域匹配协议如何改变固定测试域性能。针对稀疏点散射生成器、fp=9.5 GHz 等离子体工况和联合参数外推域构成的固定测试域，设置信道匹配 C、生成器家族匹配 G 和参数分布匹配 P 三个二元因素，形成 2×2×2 全因子训练域干预，并用 20 个外层仿真种子进行严格配对复核。八个角点的 MLP Macro-F1 从 v000 的 0.1864 变为 v111 的 0.9897，端点总增益为 0.8033（bootstrap 95% CI：0.7729～0.8299），三阶交互 CGP 为 0.5925（95% CI：0.5260～0.6620）。v011 在 20 个种子中有 17 个出现单类塌缩。结果表明，多重域匹配效应具有路径依赖和条件非加性；结论限定于当前解析生成器、七维特征、MLP 和固定测试协议，不外推为真实雷达或动态等离子体性能。','Normal')
+para('摘  要：本文研究固定合成测试域上的旋翼微多普勒识别，将信道 C、生成器 G 和参数 P 设为三个二元训练因素，构成 2×2×2 全因子干预，并以 20 个外层种子配对复核。Macro-F1 由 v000 的 0.1864 增至 v111 的 0.9897，端点增益为 0.8033，三阶交互 CGP 为 0.5925；v011 在 17/20 个种子中出现单类塌缩。结果显示域匹配效应具有路径依赖和条件非加性，结论限于当前解析生成器、七维特征、MLP 及固定协议。','Normal')
 para('关键词：等离子体衰减；旋翼微多普勒；训练域匹配；全因子干预；路径敏感性','Normal')
 para('Domain-Matching Path Sensitivity in Rotor Micro-Doppler Recognition','Title',WD_ALIGN_PARAGRAPH.CENTER)
 para('Author: __________  Affiliation: __________ (Postal code: ______)','Normal',WD_ALIGN_PARAGRAPH.CENTER)
