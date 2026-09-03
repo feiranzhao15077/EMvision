@@ -28,6 +28,20 @@ def clean(s):
     s = s.replace('–','—')
     return s.strip()
 
+def standalone_text(s):
+    """Keep the sample PDF self-contained while preserving frozen claims."""
+    s = s.replace('相邻工作', '相关工作')
+    s = re.sub(r'\**历史基线移入补充材料。\**\s*n=6 八角点、Shapley 和条件交互完整表已移入 Supplementary Table S1–S3；正文只保留 n=20 主结果。',
+               '原 n=6 结果仅作为历史诊断，不纳入本文主结论。', s)
+    s = s.replace('原 n=6 数值仅保留在 Supplementary Table S1–S3 作为历史基线，不再作为主摘要或主结论依据。',
+                  '原 n=6 结果仅作为历史诊断，不纳入本文主结论。')
+    s = re.sub(r'分支边界和单位映射见 Supplementary S2–S3；.*?估计对象。',
+               '', s, flags=re.S)
+    if '本研究仍缺少具有明确物理来源的介质场景' in s:
+        s = re.sub(r'本研究仍缺少具有明确物理来源的介质场景.*?不能用更多识别小数位、更多合成器参数或通过单元测试代替物理证据。',
+                   '本研究尚缺少全波模型及实测回波的独立物理验证。上述边界限制结论强度和外推范围；更多小数位、合成器参数扫描和单元测试不能替代物理证据。', s, flags=re.S)
+    return s.strip()
+
 md = SRC.read_text(encoding='utf-8')
 doc = Document()
 sec = doc.sections[0]
@@ -68,11 +82,11 @@ def table(rows, widths=None):
     return t
 
 # Title and front matter (placeholders are intentional).
-p=para('旋翼微多普勒识别的域匹配路径敏感性','Title',WD_ALIGN_PARAGRAPH.CENTER); p.paragraph_format.first_line_indent=None
+p=para('等离子体衰减场景下旋翼微多普勒识别的域匹配与路径敏感性','Title',WD_ALIGN_PARAGRAPH.CENTER); p.paragraph_format.first_line_indent=None
 para('作者：__________  单位：__________（邮编：______）',align=WD_ALIGN_PARAGRAPH.CENTER)
 para('通信地址：____________________________  E-mail：________________','Normal',WD_ALIGN_PARAGRAPH.CENTER)
 para('中图分类号：__________    文献标志码：A','Normal',WD_ALIGN_PARAGRAPH.CENTER)
-para('摘  要：本文研究固定合成测试域上的旋翼微多普勒识别，将信道 C、生成器 G 和参数 P 设为三个二元训练因素，构成 2×2×2 全因子干预，并以 20 个外层种子配对复核。Macro-F1 由 v000 的 0.1864 增至 v111 的 0.9897，端点增益为 0.8033，三阶交互 CGP 为 0.5925；v011 在 17/20 个种子中出现单类塌缩。结果显示域匹配效应具有路径依赖和条件非加性，结论限于当前解析生成器、七维特征、MLP 及固定协议。','Normal')
+para('摘  要：本文将等离子体层作为受控信道失配场景，研究固定合成测试域上的旋翼微多普勒识别。信道 C、生成器 G 和参数 P 三个二元因素构成 2×2×2 全因子训练域干预，并以 20 个外层种子配对复核。Macro-F1 由 v000 的 0.1864 增至 v111 的 0.9897，端点增益为 0.8033，三阶交互 CGP 为 0.5925；v011 在 17/20 个种子中出现单类塌缩。结果显示域匹配效应具有路径依赖和条件非加性，结论限于当前解析生成器、七维特征、MLP 及固定协议。','Normal')
 para('关键词：等离子体衰减；旋翼微多普勒；训练域匹配；全因子干预；路径敏感性','Normal')
 para('Domain-Matching Path Sensitivity in Rotor Micro-Doppler Recognition','Title',WD_ALIGN_PARAGRAPH.CENTER)
 para('Author: __________  Affiliation: __________ (Postal code: ______)','Normal',WD_ALIGN_PARAGRAPH.CENTER)
@@ -80,7 +94,7 @@ para('Abstract: This study treats a plasma layer as a controlled channel-mismatc
 para('Keywords: plasma attenuation; rotor micro-Doppler; training-domain matching; factorial intervention; path sensitivity','Normal')
 
 heading('0 引言',1)
-intro = section_text(md,'## 0 引言')
+intro = standalone_text(section_text(md,'## 0 引言'))
 for block in re.split(r'\n\s*\n', intro):
     if block.strip() and not block.lstrip().startswith('#'): para(block)
 
@@ -91,7 +105,7 @@ for block in re.split(r'\n\s*\n', section_text(md,'### 1.2 等离子体传递与
         para(block)
         if 'y(t)' in block: break
 heading('1.2 旋翼微多普勒回波',2)
-para('旋翼回波 s(t) 由叶片积分模型生成，随机化转速、叶长、姿态、距离和初相，类别为 2、3、4 叶。采样率为 200 kHz，观测时长为 0.05 s。点散射子瞬时频率、叶片闪烁频率和频谱梳状间隔构成三条内部一致性检查链。')
+para('旋翼回波 s(t) 由叶片积分模型生成[4]，随机化转速、叶长、姿态、距离和初相，类别为 2、3、4 叶。采样率为 200 kHz，观测时长为 0.05 s。点散射子瞬时频率、叶片闪烁频率和频谱梳状间隔构成三条内部一致性检查链。')
 heading('1.3 特征与分类器',2)
 para('提取七维特征：包络闪烁频率、正频侧谱宽、包络均值、包络标准差、峰度、谱熵和直流能量占比。标准化参数只由训练集估计。主分析采用单隐层 32 单元 MLP，学习率 0.08，批量 32；主二维实验训练 200 轮。')
 para('复噪声实部和虚部相互独立，其标准差为 σn=√[Pref/(2·10^(SNRref/10))]，Pref=10⁻³ 为预先固定的模型幅度平方参考。该噪声协议只描述合成随机性，不代表硬件噪声标定。')
@@ -101,12 +115,13 @@ heading('2.1 固定测试域',2)
 para('测试端固定为稀疏点散射生成器、fp=9.5 GHz 等离子体工况和联合参数外推域。训练端只改变 C、G、P 三个因素，测试样本不参与训练。')
 heading('2.2 三因素八角点',2)
 table([
-    ['因素','0 水平','1 水平'],['C：信道匹配','源信道','匹配 fp=9.5 GHz 工况'],['G：生成器匹配','连续叶片生成器','稀疏点散射生成器'],['P：参数匹配','源参数范围','联合外推参数范围']])
+    ['因素','0 水平','1 水平'],['C：信道匹配','源信道','匹配 fp=9.5 GHz 工况'],['G：生成器匹配','连续叶片生成器','稀疏点散射生成器'],['P：参数匹配','转速 60–100 Hz、叶长 0.05–0.10 m、俯仰角 30–70°','转速 105–120 Hz、叶长 0.105–0.120 m、俯仰角 75–90°']])
+para('P 因素涉及转速、叶长和俯仰角的联合参数域；0 水平采用源域范围，1 水平采用联合外推范围。')
 para('每个种子包含 v000、v100、v010、v110、v001、v101、v011、v111 八个角点。各角点共享类别、样本顺序、随机分位数、接收噪声和稀疏散射随机量，仅按冻结因素水平改变训练库。')
 add_fig(FIG/'图1_研究问题与C-G-P全因子协议.png','图1  研究问题与 C/G/P 严格配对全因子协议。',6.3)
 heading('2.3 六路径与交互统计',2)
 para('三因素加入顺序共有六种：C→G→P、C→P→G、G→C→P、G→P→C、P→C→G、P→G→C。相邻角点差值为路径边际，六条路径顺序平均作为 Shapley 辅助摘要；条件二阶差分为 CG|P、CP|G、GP|C；三阶交互 CGP 为八角点交替差分。主分析使用 n=20 外层种子和 50 000 次配对种子块百分位 bootstrap。')
-add_fig(FIG/'图2_信道回波特征识别链.png','图2  等离子体信道—旋翼回波—特征识别链。',6.3)
+add_fig(FIG/'图2_信道回波特征识别链.png','图2  等离子体信道—旋翼回波—特征识别链。',6.6)
 
 heading('3 结果与分析',1)
 heading('3.1 训练协议与负对照',2)
@@ -125,11 +140,11 @@ para('v011 在 20 个种子中有 17 个为 Macro-F1=0.1667，预测计数为 [1
 add_fig(FIG/'图6_v011异常审计.png','图6  v011 异常审计：20 个种子的 Macro-F1、预测类别比例和代表性混淆矩阵。',6.3)
 
 heading('4 讨论',1)
-for block in re.split(r'\n\s*\n', section_text(md,'## 4 讨论')):
+for block in re.split(r'\n\s*\n', standalone_text(section_text(md,'## 4 讨论'))):
     if block.strip() and not block.startswith('#'): para(block)
 
 heading('5 结论',1)
-for block in re.split(r'\n\s*\n', section_text(md,'## 5 结论')):
+for block in re.split(r'\n\s*\n', standalone_text(section_text(md,'## 5 结论'))):
     if block.strip() and not block.startswith('#'): para(block)
 
 heading('作者简介',1)
@@ -139,7 +154,8 @@ refs = section_text(md,'## 参考文献')
 for line in refs.splitlines():
     if re.match(r'^\[\d+\]', line.strip()): para(line.strip())
 
-doc.core_properties.title='旋翼微多普勒识别的域匹配路径敏感性'
+doc.core_properties.title='等离子体衰减场景下旋翼微多普勒识别的域匹配与路径敏感性'
 doc.core_properties.subject='本科阶段科研论文样稿'
-doc.save(OUT/'旋翼微多普勒识别的域匹配路径敏感性.docx')
-print(OUT/'旋翼微多普勒识别的域匹配路径敏感性.docx')
+out_path = OUT/'等离子体衰减场景下旋翼微多普勒识别的域匹配与路径敏感性.docx'
+doc.save(out_path)
+print(out_path)
