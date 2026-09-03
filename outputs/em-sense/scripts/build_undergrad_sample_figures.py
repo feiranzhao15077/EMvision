@@ -43,12 +43,12 @@ for x1,x2 in [(2.3,3.0),(5.0,5.7),(7.7,8.4),(10.4,10.65)]:
 ax.text(6.0,2.75,'图2  等离子体信道—旋翼回波—特征识别链',ha='center',fontproperties=zh_b,color='#173d67')
 ax.text(6.0,0.25,'主链路用于构造受控合成识别任务；FDTD、PO、HRRP 和 CST 为辅助边界诊断',ha='center',fontproperties=zh,size=9,color='#555')
 fig.tight_layout()
-for ext,kwargs in [('png',{'dpi':600}),('pdf',{}),('svg',{}),('tiff',{'dpi':600})]:
+for ext,kwargs in [('png',{'dpi':600}),('pdf',{}),('svg',{})]:
     fig.savefig(OUT / f'图2_信道回波特征识别链.{ext}', bbox_inches='tight', **kwargs)
 # Explicit vector/raster exports retained for static publication preflight.
 fig.savefig(OUT / '图2_信道回波特征识别链.svg', bbox_inches='tight')
 fig.savefig(OUT / '图2_信道回波特征识别链.pdf', bbox_inches='tight')
-fig.savefig(OUT / '图2_信道回波特征识别链.tiff', dpi=600, bbox_inches='tight')
+fig.savefig(OUT / '图2_信道回波特征识别链.tiff', dpi=600, bbox_inches='tight', pil_kwargs={'compression':'tiff_lzw'})
 plt.close(fig)
 
 # Copy the five quantitative submission figures with a stable sample-package name.
