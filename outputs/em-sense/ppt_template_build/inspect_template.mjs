@@ -1,0 +1,3 @@
+import {FileBlob, PresentationFile} from "@oai/artifact-tool";
+const p=await PresentationFile.importPptx(await FileBlob.load("D:\\ppt模板\\_template_extract\\毕业答辩.pptx"));
+console.log("slides keys", Object.keys(p.slides)); console.log("slide count",p.slides.count); console.log("items",Array.isArray(p.slides.items), p.slides.items?.length); console.log("methods",Object.getOwnPropertyNames(Object.getPrototypeOf(p.slides))); const s=p.slides.getItem(0); console.log("slide proto",Object.getOwnPropertyNames(Object.getPrototypeOf(s))); console.log("slide keys",Object.keys(s)); console.log("masters",Object.keys(p.masters),p.masters.items?.length); console.log("layouts",Object.keys(p.layouts||{}));

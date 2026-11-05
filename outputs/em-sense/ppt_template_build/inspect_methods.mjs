@@ -1,0 +1,2 @@
+import {FileBlob, PresentationFile} from "@oai/artifact-tool";
+const p=await PresentationFile.importPptx(await FileBlob.load("D:\\ppt模板\\_template_extract\\毕业答辩.pptx")); const s=p.slides.getItem(3); console.log("images methods",Object.getOwnPropertyNames(Object.getPrototypeOf(s.images))); console.log("elements methods",Object.getOwnPropertyNames(Object.getPrototypeOf(s.elements))); console.log("placeholders methods",Object.getOwnPropertyNames(Object.getPrototypeOf(s.placeholders)));
