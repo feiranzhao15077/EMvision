@@ -1,5 +1,6 @@
 {
-  "status": "current_revision_figures_only",
+  "status": "historical_revision_figures_only",
+  "canonical_current_figure_map": "docs/validation/submission_figure_manifest.json",
   "dpi": 300,
   "backend": "Python/matplotlib",
   "data_kind": "synthetic numerical experiments; no measured samples",

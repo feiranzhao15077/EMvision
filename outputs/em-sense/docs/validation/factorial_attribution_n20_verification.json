@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "checks": 2945,
+  "failures": [],
+  "results_sha256": "ca9258efb480ebf113e2a174cf200cc7da3f65f99b79606194424106efb5b552",
+  "protocol_sha256": "bcb733d0362157ac5490a2a875d99caa44e41844b7c2b72cfcafb946d433ea37",
+  "verifier_sha256": "c208d8077b8a7d85b22d8901e187a576b9da00a3d2215367dbb2abd5ad7c7555",
+  "mode": "frozen_full_n20",
+  "results_path": "D:\\\u7535\u78c1\u6167\u773c\\outputs\\em-sense\\data\\factorial_attribution_n20\\results.json",
+  "provenance_note": "Post hoc replay audit. The n20 runner does not store runner source hashes. This audit cannot establish prospective n20 preregistration or unchanged runner code. Original n6 protocol hash is retained and checked.",
+  "scope": "Independent saved-model replay, strict paired-library audit, eight-corner metrics, six-path Shapley attribution, interactions, paired seed-block bootstrap and hashes; simulation only."
+}

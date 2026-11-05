@@ -1,0 +1,35 @@
+{
+  "purpose": "Retrospective record of the effective n=20 factorial execution; not prospective preregistration",
+  "mode": "frozen_full_n20",
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+  "classes_blades": [2, 3, 4],
+  "train_per_class_per_corner": 200,
+  "fixed_test_per_class_per_seed": 50,
+  "training_records_per_corner_per_seed": 600,
+  "shared_test_records_per_seed": 150,
+  "feature_count": 7,
+  "carrier_hz": 10000000000.0,
+  "plasma_frequency_ghz": [0.0, 9.5, 14.0],
+  "collision_frequency_hz": 2400000000.0,
+  "layer_thickness_m": 0.02,
+  "sample_rate_hz": 200000.0,
+  "duration_s": 0.05,
+  "reference_snr_db": 10.0,
+  "source_ranges": {
+    "rotation_hz": [60.0, 100.0],
+    "blade_length_m": [0.05, 0.10],
+    "beta_deg": [30.0, 70.0]
+  },
+  "joint_holdout_ranges": {
+    "rotation_hz": [105.0, 120.0],
+    "blade_length_m": [0.105, 0.12],
+    "beta_deg": [75.0, 90.0]
+  },
+  "model": {"type": "single-hidden-layer MLP", "hidden": 32, "lr": 0.08, "epochs": 200, "batch": 32},
+  "primary_metric": "Macro-F1 on the fixed sparse-generator, 9.5-GHz, joint-holdout target bank",
+  "uncertainty_unit": "complete seed block",
+  "bootstrap_repetitions": 50000,
+  "cross_generator_n20_source_results_sha256": "7615ecce1b76a2a2017f4c3c8e1960b8f8dd97fa70f622833dac64b6bc05de69",
+  "factorial_n20_results_sha256": "ca9258efb480ebf113e2a174cf200cc7da3f65f99b79606194424106efb5b552",
+  "protocol_sha256": "bcb733d0362157ac5490a2a875d99caa44e41844b7c2b72cfcafb946d433ea37"
+}

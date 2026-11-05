@@ -58,6 +58,7 @@ mapping = {
     'submission_F4_paths.png':'图5_六路径边际.png',
     'submission_F5_interactions.png':'图5_六路径与条件交互.png',
     'submission_F6_v011.png':'图6_v011异常审计.png',
+    'submission_F7_robustness.png':'图7_稳健性诊断.png',
 }
 for src_name, dst_name in mapping.items():
     src = SRC / src_name

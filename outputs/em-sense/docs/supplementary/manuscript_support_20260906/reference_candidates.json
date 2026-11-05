@@ -1,0 +1,1303 @@
+[
+  {
+    "number": 1,
+    "original": "田鹤, 王吉儿, 殷红成, 等. 基于RCS特性统计分布的编队无人机群目标运动状态识别[J]. 信号处理, 2025, 41(5): 949-957.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 2,
+    "original": "黄勇, 孙嗣良, 张鑫鹏. 无人机动态RCS测量及数据统计分析[J]. 飞行器测控学报, 2011, 30(1): 35-37.",
+    "crossref_candidates": [
+      {
+        "title": [
+          "基于无人机数据的林分冠幅面积提取数据库"
+        ],
+        "author": [
+          {
+            "given": "张苏",
+            "family": "张苏",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "周小成",
+            "family": "周小成",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "黄洪宇",
+            "family": "黄洪宇",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "冯芝清",
+            "family": "冯芝清",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "DOI": "10.11922/sciencedb.693",
+        "published": null,
+        "container-title": [
+          "Science Data Bank Datasets"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article-number": null,
+        "URL": "https://doi.org/10.11922/sciencedb.693",
+        "score": 76.17141
+      },
+      {
+        "title": [
+          "无人机空中激光扫描测绘系统的设计与实现分析"
+        ],
+        "author": [
+          {
+            "given": "贵平",
+            "family": "孙",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "DOI": "10.26549/xdchgc.v2i2.3280",
+        "published": {
+          "date-parts": [
+            [
+              2020,
+              3,
+              18
+            ]
+          ]
+        },
+        "container-title": [
+          "现代测绘工程"
+        ],
+        "volume": "2",
+        "issue": "2",
+        "page": "13",
+        "article-number": null,
+        "URL": "https://doi.org/10.26549/xdchgc.v2i2.3280",
+        "score": 76.08386
+      },
+      {
+        "title": [
+          "无人机航测数据处理分析"
+        ],
+        "author": [
+          {
+            "family": "张天祚",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "family": "宋新龙",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "DOI": "10.37155/2717-5197-0703-24",
+        "published": {
+          "date-parts": [
+            [
+              2025
+            ]
+          ]
+        },
+        "container-title": [
+          "机械与电子控制工程"
+        ],
+        "volume": "7",
+        "issue": "3",
+        "page": "70-72",
+        "article-number": null,
+        "URL": "https://doi.org/10.37155/2717-5197-0703-24",
+        "score": 75.781044
+      }
+    ],
+    "status": "CANDIDATES_ONLY_NOT_VERIFIED"
+  },
+  {
+    "number": 3,
+    "original": "王瑶瑶. 低速小型无人机气动特性和RCS计算分析[D]. 哈尔滨: 哈尔滨工程大学, 2016.",
+    "crossref_candidates": [
+      {
+        "title": [
+          "浅析饿了么企业客户个性化服务"
+        ],
+        "author": [
+          {
+            "given": "徐",
+            "family": "瑶",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "鲍",
+            "family": "正德",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "李",
+            "family": "晨曦",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "DOI": "10.18686/jsjxt.v1i1.100",
+        "published": {
+          "date-parts": [
+            [
+              2019,
+              2,
+              23
+            ]
+          ]
+        },
+        "container-title": [
+          "计算机系统网络和电信"
+        ],
+        "volume": "1",
+        "issue": "1",
+        "page": null,
+        "article-number": null,
+        "URL": "https://doi.org/10.18686/jsjxt.v1i1.100",
+        "score": 66.049355
+      },
+      {
+        "title": [
+          "面向低噪声需求的工频变压器振动特性分析及减振结构优化设计"
+        ],
+        "author": [
+          {
+            "family": "廖志丹",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "DOI": "10.37155/2717-5170-0708-38",
+        "published": {
+          "date-parts": [
+            [
+              2025
+            ]
+          ]
+        },
+        "container-title": [
+          "电子通信与计算机科学"
+        ],
+        "volume": "7",
+        "issue": "8",
+        "page": "113-115",
+        "article-number": null,
+        "URL": "https://doi.org/10.37155/2717-5170-0708-38",
+        "score": 62.339943
+      },
+      {
+        "title": [
+          "基于计算机视觉的无人超市原理及可行性分析"
+        ],
+        "author": [
+          {
+            "given": "园莉",
+            "family": "张",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "DOI": "10.32629/mef.v3i7.2623",
+        "published": {
+          "date-parts": [
+            [
+              2020,
+              11,
+              3
+            ]
+          ]
+        },
+        "container-title": [
+          "现代教育论坛"
+        ],
+        "volume": "3",
+        "issue": "7",
+        "page": "82",
+        "article-number": null,
+        "URL": "https://doi.org/10.32629/mef.v3i7.2623",
+        "score": 62.15136
+      }
+    ],
+    "status": "CANDIDATES_ONLY_NOT_VERIFIED"
+  },
+  {
+    "number": 4,
+    "original": "刘鲁涛, 谢良正, 莫禹涵. 旋翼无人机雷达回波特征分析与参数估计方法[J]. 国防科技大学学报, 2025, 47(2): 202-211.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 5,
+    "original": "何佳婕. 基于微多普勒效应的多旋翼无人机检测与跟踪技术研究[D]. 哈尔滨: 哈尔滨工业大学, 2022.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 6,
+    "original": "姚璐, 柴晓飞, 任哲毅, 等. 基于多普勒调制的无人机目标识别[J]. 火控雷达技术, 2026, 55(2): 22-28.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 7,
+    "original": "董畅. 电磁波在等离子体鞘套中的传输特性研究[D]. 西安: 西安电子科技大学, 2023.",
+    "crossref_candidates": [
+      {
+        "title": [
+          "等离子体波导中电磁波传输理论"
+        ],
+        "author": null,
+        "DOI": "10.1360/ze1996-26-4-348",
+        "published": {
+          "date-parts": [
+            [
+              1996
+            ]
+          ]
+        },
+        "container-title": [
+          "Science in China Series E-Technological Sciences (in Chinese)"
+        ],
+        "volume": null,
+        "issue": null,
+        "page": null,
+        "article-number": null,
+        "URL": "https://doi.org/10.1360/ze1996-26-4-348",
+        "score": 92.469894
+      },
+      {
+        "title": [
+          "磁流波在部分电离等离子体内的传播"
+        ],
+        "author": [
+          {
+            "family": "石长和",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "DOI": "10.7498/aps.21.227",
+        "published": {
+          "date-parts": [
+            [
+              1965
+            ]
+          ]
+        },
+        "container-title": [
+          "Acta Physica Sinica"
+        ],
+        "volume": "21",
+        "issue": "1",
+        "page": "227",
+        "article-number": null,
+        "URL": "https://doi.org/10.7498/aps.21.227",
+        "score": 89.30141
+      },
+      {
+        "title": [
+          "空气中激光等离子体冲击波的传输特性研究"
+        ],
+        "author": [
+          {
+            "family": "Bian Bao-min",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "family": "Chen Jian-ping",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "family": "Yang Ling",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "family": "Ni Xiao-wu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "family": "Lu Jian",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "DOI": "10.7498/aps.49.445",
+        "published": {
+          "date-parts": [
+            [
+              2000
+            ]
+          ]
+        },
+        "container-title": [
+          "Acta Physica Sinica"
+        ],
+        "volume": "49",
+        "issue": "3",
+        "page": "445",
+        "article-number": null,
+        "URL": "https://doi.org/10.7498/aps.49.445",
+        "score": 86.900085
+      }
+    ],
+    "status": "CANDIDATES_ONLY_NOT_VERIFIED"
+  },
+  {
+    "number": 8,
+    "original": "曹伯威. 高超声速飞行器等离子体鞘套包覆雷达回波特性研究[D]. 西安: 西安电子科技大学, 2023.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 9,
+    "original": "王召迎. 等离子体鞘套中的电磁波传播与参数反演问题研究[D]. 西安: 西安电子科技大学, 2023.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 10,
+    "original": "欧阳文冲. 动态再入等离子体鞘套及太赫兹波传输特性理论与实验研究[D]. 合肥: 中国科学技术大学, 2023.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 11,
+    "original": "陈婷. 结合辅助信息的高分辨距离像目标识别方法研究[D]. 西安: 西安电子科技大学, 2025.",
+    "crossref_candidates": [
+      {
+        "title": [
+          "A New Method Based on Complex Gaussian Models for Radar High Resolution Range Profile Target Recognition"
+        ],
+        "author": [
+          {
+            "given": "王鹏辉",
+            "family": "Wang Penghui",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "杜兰",
+            "family": "Du Lan",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "刘宏伟",
+            "family": "Liu Hongwei",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "DOI": "10.3788/aos201434.0228004",
+        "published": {
+          "date-parts": [
+            [
+              2014
+            ]
+          ]
+        },
+        "container-title": [
+          "Acta Optica Sinica"
+        ],
+        "volume": "34",
+        "issue": "2",
+        "page": "0228004",
+        "article-number": null,
+        "URL": "https://doi.org/10.3788/aos201434.0228004",
+        "score": 87.75791
+      },
+      {
+        "title": [
+          "基于复数高分辨距离像特征提取的雷达自动目标识别"
+        ],
+        "author": [
+          {
+            "given": "宏伟",
+            "family": "刘",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "军英",
+            "family": "张",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "铮",
+            "family": "保",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "兰",
+            "family": "杜",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "DOI": "10.1360/zf2009-39-7-731",
+        "published": {
+          "date-parts": [
+            [
+              2009,
+              7,
+              1
+            ]
+          ]
+        },
+        "container-title": [
+          "Science in China Series F-Information Sciences (in Chinese)"
+        ],
+        "volume": "39",
+        "issue": "7",
+        "page": "731-741",
+        "article-number": null,
+        "URL": "https://doi.org/10.1360/zf2009-39-7-731",
+        "score": 83.52982
+      },
+      {
+        "title": [
+          "多摄像头协同下的跨域目标重识别方法研究"
+        ],
+        "author": [
+          {
+            "family": "章丰明",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "DOI": "10.37155/2717-5170-0805-5",
+        "published": {
+          "date-parts": [
+            [
+              2026
+            ]
+          ]
+        },
+        "container-title": [
+          "电子通信与计算机科学"
+        ],
+        "volume": "8",
+        "issue": "5",
+        "page": "13-15",
+        "article-number": null,
+        "URL": "https://doi.org/10.37155/2717-5170-0805-5",
+        "score": 81.797485
+      }
+    ],
+    "status": "CANDIDATES_ONLY_NOT_VERIFIED"
+  },
+  {
+    "number": 12,
+    "original": "董行. 基于稀疏信号恢复的高速目标高分辨距离像重建与微动参数估计方法研究[D]. 西安: 西安电子科技大学, 2025.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 13,
+    "original": "张艳艳. 等离子体包覆目标电磁散射特性研究[D]. 西安: 西安电子科技大学, 2019.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 14,
+    "original": "李岳锋, 杨青真, 高翔, 等. 基于迭代物理光学和等效边缘电流方法的S形进气道雷达散射截面研究[J]. 推进技术, 2013, 34(5): 577-582.",
+    "crossref_candidates": [
+      {
+        "title": [
+          "基于激光雷达的地形测绘精度提升方法研究"
+        ],
+        "author": [
+          {
+            "family": "李　杨",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "DOI": "10.37155/2717-5189-0713-58",
+        "published": {
+          "date-parts": [
+            [
+              2025
+            ]
+          ]
+        },
+        "container-title": [
+          "工程管理与技术探讨"
+        ],
+        "volume": "7",
+        "issue": "13",
+        "page": "172-174",
+        "article-number": null,
+        "URL": "https://doi.org/10.37155/2717-5189-0713-58",
+        "score": 101.35563
+      },
+      {
+        "title": [
+          "Land-Cover Classification Based on Dealing with Shadows and Fusing Lidar Data"
+        ],
+        "author": [
+          {
+            "given": "梁小伟",
+            "family": "Liang Xiaowei",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "杨风暴",
+            "family": "Yang Fengbao",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "卫红",
+            "family": "Wei Hong",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "李大威",
+            "family": "Li Dawei",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "DOI": "10.3788/lop51.041006",
+        "published": {
+          "date-parts": [
+            [
+              2014
+            ]
+          ]
+        },
+        "container-title": [
+          "Laser &amp; Optoelectronics Progress"
+        ],
+        "volume": "51",
+        "issue": "4",
+        "page": "041006",
+        "article-number": null,
+        "URL": "https://doi.org/10.3788/lop51.041006",
+        "score": 91.72823
+      },
+      {
+        "title": [
+          "面向极化的圆柱曲面多光子量子雷达散射截面的理论研究"
+        ],
+        "author": [
+          {
+            "given": "扈洁",
+            "family": "Hu Jie",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "夏召强",
+            "family": "Xia Zhaoqiang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          },
+          {
+            "given": "李会方",
+            "family": "Li Huifang",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "role": "author",
+                "vocabulary": "crossref"
+              }
+            ]
+          }
+        ],
+        "DOI": "10.3788/aos251009",
+        "published": {
+          "date-parts": [
+            [
+              2025
+            ]
+          ]
+        },
+        "container-title": [
+          "Acta Optica Sinica"
+        ],
+        "volume": "45",
+        "issue": "19",
+        "page": "1927001",
+        "article-number": null,
+        "URL": "https://doi.org/10.3788/aos251009",
+        "score": 90.9616
+      }
+    ],
+    "status": "CANDIDATES_ONLY_NOT_VERIFIED"
+  },
+  {
+    "number": 15,
+    "original": "QIAN B, XIA Z. Simulation of scattering by a rotating hypersonic object with plasma sheath[C]//2015 IEEE International Conference on Computational Electromagnetics (ICCEM). Hong Kong: IEEE, 2015: 258-260.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 16,
+    "original": "BIAN Z, LI J, GUO L. Simulation and feature extraction of the dynamic electromagnetic scattering of a hypersonic vehicle covered with plasma sheath[J]. Remote Sensing, 2020, 12(17): 2740.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 17,
+    "original": "WANG W T, TANG Z Y, CHEN Y C, SUN Y J. Parity recognition of blade number and manoeuvre intention classification algorithm of rotor target based on micro-Doppler features using CNN[J]. Journal of Systems Engineering and Electronics, 2020, 31(5): 884-889.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 18,
+    "original": "SHELEG A, VOVCHUK D, GEYMAN S, et al. Artificial micro-Doppler flashes for aerial vehicle identification: drone vehicle identification number via blade coding[J]. IEEE Transactions on Radar Systems, 2026.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 19,
+    "original": "PETERVARI R, KARL S, WAGNER A, et al. Radar characterization of hypersonic wake plasma in a high-enthalpy shock-tunnel flow: RCS, micro-doppler and electron-density analysis[J]. Aerospace Science and Technology, 2026, 172: 111682.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 20,
+    "original": "XIE Y, LI X, SHEN F, et al. Analysis of inverse synthetic aperture radar imaging in the presence of time-varying plasma sheath[J]. Plasma Science and Technology, 2022, 24(3): 035002.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 21,
+    "original": "CHEN X, et al. Modeling method for intra-pulse radar echo of time-varying plasma sheath[J]. Plasma Science and Technology, 2026, 28(5): 055301.",
+    "crossref_candidates": [
+      {
+        "title": [
+          "Modeling method for intra-pulse radar echo of time-varying plasma sheath"
+        ],
+        "author": [
+          {
+            "given": "Xuyang 旭阳",
+            "family": "CHEN 陈",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Xidian University"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Peng 鹏",
+            "family": "ZHAO 赵",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Xidian University"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Xingang 新岗",
+            "family": "FENG 冯",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Ltd."
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Fangfang 方芳",
+            "family": "SHEN 沈",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Xidian University"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Bowen 博文",
+            "family": "BAI 白",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Xidian University"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "DOI": "10.1088/2058-6272/ae5b51",
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              5,
+              1
+            ]
+          ]
+        },
+        "container-title": [
+          "Plasma Science and Technology"
+        ],
+        "volume": "28",
+        "issue": "5",
+        "page": "055301",
+        "article-number": null,
+        "URL": "https://doi.org/10.1088/2058-6272/ae5b51",
+        "score": 61.716873
+      },
+      {
+        "title": [
+          "Study of the influence of time-varying plasma sheath on radar echo signal"
+        ],
+        "author": [
+          {
+            "ORCID": "https://orcid.org/0000-0003-3142-5338",
+            "authenticated-orcid": false,
+            "given": "Xu-Yang",
+            "family": "Chen",
+            "sequence": "first",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ke-Xin",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Yan-Yan",
+            "family": "Liu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ya-Gang",
+            "family": "Zhou",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Xiao-Ping",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Yan-Ming",
+            "family": "Liu",
+            "sequence": "additional",
+            "affiliation": [],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "DOI": "10.1109/tps.2017.2766786",
+        "published": {
+          "date-parts": [
+            [
+              2017,
+              12
+            ]
+          ]
+        },
+        "container-title": [
+          "IEEE Transactions on Plasma Science"
+        ],
+        "volume": "45",
+        "issue": "12",
+        "page": "3166-3176",
+        "article-number": null,
+        "URL": "https://doi.org/10.1109/tps.2017.2766786",
+        "score": 41.74406
+      },
+      {
+        "title": [
+          "Investigating Intra-Pulse Doppler Frequency Coupled in the Radar Echo Signal of a Plasma Sheath-Enveloped Target"
+        ],
+        "author": [
+          {
+            "given": "Bowen",
+            "family": "Bai",
+            "sequence": "first",
+            "affiliation": [
+              {
+                "name": "Key Laboratory of Equipment Efficiency in Extreme Environment, Ministry of Education, Xidian University, Xi’an 710071, China"
+              },
+              {
+                "name": "School of Aerospace Science and Technology, Xidian University, Xi’an 710071, China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Bailiang",
+            "family": "Pu",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Key Laboratory of Equipment Efficiency in Extreme Environment, Ministry of Education, Xidian University, Xi’an 710071, China"
+              },
+              {
+                "name": "School of Aerospace Science and Technology, Xidian University, Xi’an 710071, China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Ke",
+            "family": "Zhang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Key Laboratory of Equipment Efficiency in Extreme Environment, Ministry of Education, Xidian University, Xi’an 710071, China"
+              },
+              {
+                "name": "School of Aerospace Science and Technology, Xidian University, Xi’an 710071, China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Yilin",
+            "family": "Yang",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Key Laboratory of Equipment Efficiency in Extreme Environment, Ministry of Education, Xidian University, Xi’an 710071, China"
+              },
+              {
+                "name": "School of Aerospace Science and Technology, Xidian University, Xi’an 710071, China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Xiaoping",
+            "family": "Li",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Key Laboratory of Equipment Efficiency in Extreme Environment, Ministry of Education, Xidian University, Xi’an 710071, China"
+              },
+              {
+                "name": "School of Aerospace Science and Technology, Xidian University, Xi’an 710071, China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          },
+          {
+            "given": "Yanming",
+            "family": "Liu",
+            "sequence": "additional",
+            "affiliation": [
+              {
+                "name": "Key Laboratory of Equipment Efficiency in Extreme Environment, Ministry of Education, Xidian University, Xi’an 710071, China"
+              },
+              {
+                "name": "School of Aerospace Science and Technology, Xidian University, Xi’an 710071, China"
+              }
+            ],
+            "role": [
+              {
+                "vocabulary": "crossref",
+                "role": "author"
+              }
+            ]
+          }
+        ],
+        "DOI": "10.3390/rs16152811",
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              7,
+              31
+            ]
+          ]
+        },
+        "container-title": [
+          "Remote Sensing"
+        ],
+        "volume": "16",
+        "issue": "15",
+        "page": "2811",
+        "article-number": null,
+        "URL": "https://doi.org/10.3390/rs16152811",
+        "score": 41.188618
+      }
+    ],
+    "status": "CANDIDATES_ONLY_NOT_VERIFIED"
+  },
+  {
+    "number": 22,
+    "original": "李小平, 杨敏, 刘浩岩, 等. 动态等离子鞘套信道相干时间估计算法与实验验证[J]. 航空学报, 2025, 46(22): 331613.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 23,
+    "original": "赵东生, 沈铖武, 李建荣, 王永伟. 等离子鞘套包覆目标雷达探测假目标抑制技术[J/OL]. 电子科技, 2026-04-27（网络首发）.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 24,
+    "original": "董文双, 黄方超, 苏运哲. 雷达探测等离子体鞘套目标仿真研究[J/OL]. 现代雷达, 2026-07-21（网络首发）.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 25,
+    "original": "张海峰, 李江挺, 卞政, 郭立新. 等离子体鞘套包覆钝锥一维距离像研究[C]//第十七届全国电波传播年会会议论文集. 延安, 2022.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 26,
+    "original": "LANG Y, WANG Q, YANG Y, et al. Unsupervised domain adaptation for micro-Doppler human motion classification via feature fusion[J]. IEEE Geoscience and Remote Sensing Letters, 2019, 16(3): 392-396..",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 27,
+    "original": "DU H, JIN T, SONG Y, DAI Y. Unsupervised adversarial domain adaptation for micro-Doppler based human activity classification[J]. IEEE Geoscience and Remote Sensing Letters, 2020, 17(1): 62-66. ",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 28,
+    "original": "SVENNINGSSON P, FIORANELLI F, YAROVOY A. Domain adaptation for target classification using micro-Doppler spectra in radar networks[C]//2021 IEEE 24th International Conference on Information Fusion. IEEE, 2021: 1-8. Article 9626930.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 29,
+    "original": "EL HAIL R, MEHRJOUSERESHT P, SCHREURS D M M P, KARSMAKERS P. Radar-based human activity recognition: a study on cross-environment robustness[J]. Electronics, 2025, 14(5): 875.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 30,
+    "original": "ZHANG H, SINGH H, GHASSEMI M, JOSHI S. “Why did the model fail?”: attributing model performance changes to distribution shifts[C]//Proceedings of the 40th International Conference on Machine Learning. PMLR, 2023, 202: 41550-41578.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 31,
+    "original": "OJALA M, GARRIGA G C. Permutation tests for studying classifier performance[J]. Journal of Machine Learning Research, 2010, 11: 1833-1863.",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "number": 32,
+    "original": "EROL B, GURBUZ S Z, AMIN M G. Motion classification using kinematically sifted ACGAN-synthesized radar micro-Doppler signatures[J]. IEEE Transactions on Aerospace and Electronic Systems, 2020, 56(4): 3197-3213. ",
+    "status": "LOOKUP_FAILED",
+    "error": "HTTP Error 429: Too Many Requests"
+  }
+]

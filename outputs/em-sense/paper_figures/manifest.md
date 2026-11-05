@@ -1,4 +1,6 @@
-# 当前论文图件（2026-08-28 修订）
+# 历史修订图件（2026-08-28）
+
+> 本清单对应 2026-08-28 的旧版六图修订资产。当前 Word 稿《样稿--改改.docx》的正文图号以 `docs/validation/submission_figure_manifest.json` 和 `docs/paper/figure_role_audit.md` 为准；本文件不作为当前 Word 投稿图号依据。
 
 仅 rev_fig01–06 为当前稿件图。原 fig01–13 保留作历史资产，不能作为本轮有效结果。
 

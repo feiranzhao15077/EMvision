@@ -7,553 +7,553 @@
       "file": "test_adaptation_gap_decomposition.py",
       "test": "test_decomposition_uses_conservative_baseline_and_paired_differences",
       "status": "passed",
-      "elapsed_s": 0.00030890000925865024
+      "elapsed_s": 0.00018259999342262745
     },
     {
       "file": "test_adaptation_gap_decomposition.py",
       "test": "test_recovery_is_undefined_for_small_oracle_gap",
       "status": "passed",
-      "elapsed_s": 6.89999433234334e-06
+      "elapsed_s": 7.299997378140688e-06
     },
     {
       "file": "test_adaptation_gap_decomposition.py",
       "test": "test_recovery_is_not_clipped",
       "status": "passed",
-      "elapsed_s": 8.000002708286047e-06
+      "elapsed_s": 7.199996616691351e-06
     },
     {
       "file": "test_adaptation_gap_decomposition.py",
       "test": "test_nullable_summary_preserves_invalid_runs",
       "status": "passed",
-      "elapsed_s": 4.0000013541430235e-06
+      "elapsed_s": 3.3999676816165447e-06
     },
     {
       "file": "test_bessel.py",
       "test": "test_j",
       "status": "passed",
-      "elapsed_s": 0.00018599999020807445
+      "elapsed_s": 0.00021540001034736633
     },
     {
       "file": "test_bessel.py",
       "test": "test_y",
       "status": "passed",
-      "elapsed_s": 0.1474473999987822
+      "elapsed_s": 0.11780319997342303
     },
     {
       "file": "test_bessel.py",
       "test": "test_wronskian",
       "status": "passed",
-      "elapsed_s": 0.08437379999668337
+      "elapsed_s": 0.06470479996642098
     },
     {
       "file": "test_convergence.py",
       "test": "test_pec_error_bounded",
       "status": "passed",
-      "elapsed_s": 0.9137708999915048
+      "elapsed_s": 0.8368257000111043
     },
     {
       "file": "test_convergence.py",
       "test": "test_plasma_error_bounded",
       "status": "passed",
-      "elapsed_s": 5.308463599998504
+      "elapsed_s": 7.2387368000345305
     },
     {
       "file": "test_convergence.py",
       "test": "test_stage3_discretization_formula",
       "status": "passed",
-      "elapsed_s": 8.400005754083395e-06
+      "elapsed_s": 1.8099963199347258e-05
     },
     {
       "file": "test_convergence.py",
       "test": "test_stage3_angular_metrics_backscatter_index",
       "status": "passed",
-      "elapsed_s": 0.00023020000662654638
+      "elapsed_s": 0.002353499992750585
     },
     {
       "file": "test_cross_generator.py",
       "test": "test_sparse_echo_is_deterministic_and_distinct",
       "status": "passed",
-      "elapsed_s": 0.0375456000037957
+      "elapsed_s": 0.10662370000500232
     },
     {
       "file": "test_cross_generator.py",
       "test": "test_sparse_parameters_obey_frozen_class_independent_rules",
       "status": "passed",
-      "elapsed_s": 0.07147760000952985
+      "elapsed_s": 0.16096880001714453
     },
     {
       "file": "test_cross_generator.py",
       "test": "test_paired_bank_reproduces_latent_noise_and_scatter_streams",
       "status": "passed",
-      "elapsed_s": 0.20432659999642055
+      "elapsed_s": 0.4222813999513164
     },
     {
       "file": "test_cross_generator.py",
       "test": "test_segmented_generator_is_deterministic_and_independent_path",
       "status": "passed",
-      "elapsed_s": 0.0021850999910384417
+      "elapsed_s": 0.004374600015580654
     },
     {
       "file": "test_cross_generator.py",
       "test": "test_segmented_generator_converges_with_segment_count",
       "status": "passed",
-      "elapsed_s": 0.0033339999936288223
+      "elapsed_s": 0.007918299990706146
     },
     {
       "file": "test_cross_generator.py",
       "test": "test_segmented_generator_rejects_nonfinite_time_and_parameters",
       "status": "passed",
-      "elapsed_s": 4.460000491235405e-05
+      "elapsed_s": 9.50000248849392e-05
     },
     {
       "file": "test_cross_generator.py",
       "test": "test_channel_operators_validate_and_preserve_expected_limits",
       "status": "passed",
-      "elapsed_s": 0.00018020000425167382
+      "elapsed_s": 0.0004070000140927732
     },
     {
       "file": "test_drone.py",
       "test": "test_drone_rcs",
       "status": "passed",
-      "elapsed_s": 4.699774199994863
+      "elapsed_s": 8.735471900028642
     },
     {
       "file": "test_drone.py",
       "test": "test_drone_yaw_symmetry",
       "status": "passed",
-      "elapsed_s": 8.58102769999823
+      "elapsed_s": 14.020115500024986
     },
     {
       "file": "test_drone3d_recognition.py",
       "test": "test_pipeline_recognizes_clean_sequences",
       "status": "passed",
-      "elapsed_s": 0.08427999999548774
+      "elapsed_s": 0.23795920005068183
     },
     {
       "file": "test_drone3d_recognition.py",
       "test": "test_mc_seed_reproducible",
       "status": "passed",
-      "elapsed_s": 0.0019167999998899177
+      "elapsed_s": 0.004854300001170486
     },
     {
       "file": "test_drone3d_recognition.py",
       "test": "test_mc_run_count",
       "status": "passed",
-      "elapsed_s": 1.1999945854768157e-06
+      "elapsed_s": 2.200016751885414e-06
     },
     {
       "file": "test_drone3d_recognition.py",
       "test": "test_fluctuation_models",
       "status": "passed",
-      "elapsed_s": 0.000746000005165115
+      "elapsed_s": 0.003648800018709153
     },
     {
       "file": "test_drone3d_recognition.py",
       "test": "test_gen_dataset_fluct_shapes",
       "status": "passed",
-      "elapsed_s": 0.0038592999917455018
+      "elapsed_s": 0.014275500026997179
     },
     {
       "file": "test_drone3d_recognition.py",
       "test": "test_cst_rejects_observation_scan_as_monostatic",
       "status": "passed",
-      "elapsed_s": 0.0014531000051647425
+      "elapsed_s": 0.0030981999589130282
     },
     {
       "file": "test_drone3d_recognition.py",
       "test": "test_carrier_is_used_for_plasma_factor",
       "status": "passed",
-      "elapsed_s": 0.0003146999952150509
+      "elapsed_s": 0.0009475999977439642
     },
     {
       "file": "test_drone_plasma.py",
       "test": "test_dilate_mask",
       "status": "passed",
-      "elapsed_s": 0.0003541000041877851
+      "elapsed_s": 0.000591500021982938
     },
     {
       "file": "test_drone_plasma.py",
       "test": "test_plasma_shell_fp0_equals_bare",
       "status": "passed",
-      "elapsed_s": 6.5208081000018865
+      "elapsed_s": 10.397393400024157
     },
     {
       "file": "test_fdtd1d.py",
       "test": "test_pml",
       "status": "passed",
-      "elapsed_s": 0.04257409999263473
+      "elapsed_s": 0.13650339999003336
     },
     {
       "file": "test_fdtd1d.py",
       "test": "test_dielectric",
       "status": "passed",
-      "elapsed_s": 0.02712609998707194
+      "elapsed_s": 0.08045630005653948
     },
     {
       "file": "test_fusion.py",
       "test": "test_fusion_pairing_and_reproducibility",
       "status": "passed",
-      "elapsed_s": 0.2508722000056878
+      "elapsed_s": 0.5779979999642819
     },
     {
       "file": "test_hr_profile.py",
       "test": "test_single_scatterer_pslr",
       "status": "passed",
-      "elapsed_s": 0.000251600009505637
+      "elapsed_s": 0.000394199974834919
     },
     {
       "file": "test_hr_profile.py",
       "test": "test_sheath_peak_attenuation_matches_round_trip",
       "status": "passed",
-      "elapsed_s": 0.0007103999960236251
+      "elapsed_s": 0.0012704000109806657
     },
     {
       "file": "test_hr_profile.py",
       "test": "test_count_peaks_clean",
       "status": "passed",
-      "elapsed_s": 0.0004678000113926828
+      "elapsed_s": 0.0006974000134505332
     },
     {
       "file": "test_hr_profile.py",
       "test": "test_hrrp_feature_shape",
       "status": "passed",
-      "elapsed_s": 0.0001897999900393188
+      "elapsed_s": 0.000513100007083267
     },
     {
       "file": "test_hr_timevarying.py",
       "test": "test_timevarying_ghost_degradation",
       "status": "passed",
-      "elapsed_s": 0.0006458000134443864
+      "elapsed_s": 0.0020391999860294163
     },
     {
       "file": "test_hr_timevarying.py",
       "test": "test_fp_per_freq_constant_equals_static",
       "status": "passed",
-      "elapsed_s": 0.0005089000042062253
+      "elapsed_s": 0.0018262999947182834
     },
     {
       "file": "test_hr_timevarying.py",
       "test": "test_hrrp_fmod_dataset_pairing_and_reproducibility",
       "status": "passed",
-      "elapsed_s": 0.04885099999955855
+      "elapsed_s": 0.14362660003826022
     },
     {
       "file": "test_layered_plasma.py",
       "test": "test_single_layer_matches_airly",
       "status": "passed",
-      "elapsed_s": 0.00013590000162366778
+      "elapsed_s": 0.0017924000276252627
     },
     {
       "file": "test_layered_plasma.py",
       "test": "test_uniform_stack_matches_single_layer",
       "status": "passed",
-      "elapsed_s": 0.00024810001195874065
+      "elapsed_s": 0.0005899000097997487
     },
     {
       "file": "test_layered_plasma.py",
       "test": "test_peak_approximation_overestimates_attenuation",
       "status": "passed",
-      "elapsed_s": 0.0002533999941078946
+      "elapsed_s": 0.0005905999569222331
     },
     {
       "file": "test_layered_plasma.py",
       "test": "test_vacuum_stack_phase",
       "status": "passed",
-      "elapsed_s": 0.00014099999680183828
+      "elapsed_s": 0.0002834000042639673
     },
     {
       "file": "test_layered_recognition.py",
       "test": "test_layered_less_attenuation_than_peak",
       "status": "passed",
-      "elapsed_s": 0.00024249999842140824
+      "elapsed_s": 0.0006433000089600682
     },
     {
       "file": "test_layered_recognition.py",
       "test": "test_layered_recognition_above_peak",
       "status": "passed",
-      "elapsed_s": 5.47925010000472
+      "elapsed_s": 11.404618899978232
     },
     {
       "file": "test_micro_doppler.py",
       "test": "test_point_scatterer_max_doppler",
       "status": "passed",
-      "elapsed_s": 0.001474800010328181
+      "elapsed_s": 0.0039502999861724675
     },
     {
       "file": "test_micro_doppler.py",
       "test": "test_blade_flash_freq",
       "status": "passed",
-      "elapsed_s": 0.001825200000894256
+      "elapsed_s": 0.003925699973478913
     },
     {
       "file": "test_micro_doppler.py",
       "test": "test_comb_spacing",
       "status": "passed",
-      "elapsed_s": 0.016106900002341717
+      "elapsed_s": 0.03381499997340143
     },
     {
       "file": "test_micro_doppler.py",
       "test": "test_quadrotor_and_stft",
       "status": "passed",
-      "elapsed_s": 0.046813699998892844
+      "elapsed_s": 0.08588450000388548
     },
     {
       "file": "test_mie3d.py",
       "test": "test_optical_theorem",
       "status": "passed",
-      "elapsed_s": 0.00030180001340340823
+      "elapsed_s": 0.0005695000290870667
     },
     {
       "file": "test_mie3d.py",
       "test": "test_backscatter_around_pia2",
       "status": "passed",
-      "elapsed_s": 0.00023720000172033906
+      "elapsed_s": 0.00061039999127388
     },
     {
       "file": "test_mie_coated.py",
       "test": "test_vacuum_shell_equals_bare_pec",
       "status": "passed",
-      "elapsed_s": 0.011841999992611818
+      "elapsed_s": 0.030348200001753867
     },
     {
       "file": "test_mie_coated.py",
       "test": "test_thin_shell_equals_bare_pec",
       "status": "passed",
-      "elapsed_s": 0.004284599999664351
+      "elapsed_s": 0.01019339996855706
     },
     {
       "file": "test_mie_coated.py",
       "test": "test_energy_conservation_lossy_shell",
       "status": "passed",
-      "elapsed_s": 0.009169900004053488
+      "elapsed_s": 0.021615999983623624
     },
     {
       "file": "test_mie_coated.py",
       "test": "test_plasma_shell_sigma_finite",
       "status": "passed",
-      "elapsed_s": 0.011255999997956678
+      "elapsed_s": 0.024962700030300766
     },
     {
       "file": "test_plasma.py",
       "test": "test_plasma_slab",
       "status": "passed",
-      "elapsed_s": 0.07299780000175815
+      "elapsed_s": 0.1684567999909632
     },
     {
       "file": "test_po3d.py",
       "test": "test_po_sphere_matches_mie",
       "status": "passed",
-      "elapsed_s": 0.18515209999168292
+      "elapsed_s": 0.5056374000268988
     },
     {
       "file": "test_po3d.py",
       "test": "test_po_mesh_convergence",
       "status": "passed",
-      "elapsed_s": 0.06222959999286104
+      "elapsed_s": 0.2261043000034988
     },
     {
       "file": "test_po3d.py",
       "test": "test_po_flat_plate",
       "status": "passed",
-      "elapsed_s": 0.0014653999969596043
+      "elapsed_s": 0.00514710001880303
     },
     {
       "file": "test_po3d.py",
       "test": "test_triangle_quadrature_domain_and_moments",
       "status": "passed",
-      "elapsed_s": 0.0005196999991312623
+      "elapsed_s": 0.0017469000304117799
     },
     {
       "file": "test_po3d.py",
       "test": "test_oblique_plate_quadrature_converges",
       "status": "passed",
-      "elapsed_s": 0.0017801999929361045
+      "elapsed_s": 0.0047342999605461955
     },
     {
       "file": "test_po3d.py",
       "test": "test_plasma_roundtrip_factor",
       "status": "passed",
-      "elapsed_s": 3.270000161137432e-05
+      "elapsed_s": 8.569995407015085e-05
     },
     {
       "file": "test_rcs.py",
       "test": "test_empty_domain",
       "status": "passed",
-      "elapsed_s": 0.33340960000350606
+      "elapsed_s": 0.6599230000283569
     },
     {
       "file": "test_rcs.py",
       "test": "test_cylinder_rcs",
       "status": "passed",
-      "elapsed_s": 0.4046758999902522
+      "elapsed_s": 0.7547605999861844
     },
     {
       "file": "test_rcs.py",
       "test": "test_dielectric_cylinder_rcs",
       "status": "passed",
-      "elapsed_s": 0.4330340000014985
+      "elapsed_s": 0.7936953000025824
     },
     {
       "file": "test_rcs.py",
       "test": "test_plasma_cylinder_rcs",
       "status": "passed",
-      "elapsed_s": 2.53805009998905
+      "elapsed_s": 3.670796699996572
     },
     {
       "file": "test_recognition.py",
       "test": "test_dataset_split_standardize",
       "status": "passed",
-      "elapsed_s": 0.22182589999283664
+      "elapsed_s": 0.38799429999198765
     },
     {
       "file": "test_recognition.py",
       "test": "test_mlp_classifies_blade_count",
       "status": "passed",
-      "elapsed_s": 0.38493250000465196
+      "elapsed_s": 0.744386599981226
     },
     {
       "file": "test_recognition.py",
       "test": "test_softmax_baseline",
       "status": "passed",
-      "elapsed_s": 0.304406299997936
+      "elapsed_s": 0.5629256999818608
     },
     {
       "file": "test_recognition.py",
       "test": "test_receiver_noise_is_independent_of_signal_power",
       "status": "passed",
-      "elapsed_s": 0.0003704999980982393
+      "elapsed_s": 0.0008407999994233251
     },
     {
       "file": "test_recognition.py",
       "test": "test_stratified_split_no_overlap",
       "status": "passed",
-      "elapsed_s": 0.0001571000029798597
+      "elapsed_s": 0.0004208000027574599
     },
     {
       "file": "test_recognition.py",
       "test": "test_run_uncertainty_uses_sample_sd_and_t",
       "status": "passed",
-      "elapsed_s": 0.0001247999898623675
+      "elapsed_s": 0.00036909995833411813
     },
     {
       "file": "test_recognition.py",
       "test": "test_rms_normalization_uses_only_observation_and_handles_zero",
       "status": "passed",
-      "elapsed_s": 0.0020031000021845102
+      "elapsed_s": 0.004573200014419854
     },
     {
       "file": "test_recognition.py",
       "test": "test_diagnostic_bank_matches_legacy_and_pairs_noise",
       "status": "passed",
-      "elapsed_s": 0.1855099000094924
+      "elapsed_s": 0.3627396000083536
     },
     {
       "file": "test_recognition.py",
       "test": "test_frozen_diagnostic_model_does_not_fit_test_statistics",
       "status": "passed",
-      "elapsed_s": 0.000865099995280616
+      "elapsed_s": 0.001819700002670288
     },
     {
       "file": "test_recognition.py",
       "test": "test_macro_f1_distinguishes_single_class_collapse",
       "status": "passed",
-      "elapsed_s": 0.00027709999994840473
+      "elapsed_s": 0.0006781999836675823
     },
     {
       "file": "test_recognition.py",
       "test": "test_generalization_domains_preserve_pairing_and_holdout_ranges",
       "status": "passed",
-      "elapsed_s": 0.6445899999962421
+      "elapsed_s": 1.4129208999802358
     },
     {
       "file": "test_recognition_3d.py",
       "test": "test_surface_extremes",
       "status": "passed",
-      "elapsed_s": 2.163946999993641
+      "elapsed_s": 4.414470599964261
     },
     {
       "file": "test_sheath_microdoppler.py",
       "test": "test_vacuum_identity",
       "status": "passed",
-      "elapsed_s": 0.0011098999966634437
+      "elapsed_s": 0.003105200012214482
     },
     {
       "file": "test_sheath_microdoppler.py",
       "test": "test_sheath_rotor_echo_honors_phase_argument",
       "status": "passed",
-      "elapsed_s": 0.00012830000196117908
+      "elapsed_s": 0.00039119995199143887
     },
     {
       "file": "test_sheath_microdoppler.py",
       "test": "test_attenuation_increases_with_fp",
       "status": "passed",
-      "elapsed_s": 1.3800003216601908e-05
+      "elapsed_s": 5.5100012104958296e-05
     },
     {
       "file": "test_sheath_microdoppler.py",
       "test": "test_flash_freq_preserved",
       "status": "passed",
-      "elapsed_s": 0.0010608000011416152
+      "elapsed_s": 0.0032059000222943723
     },
     {
       "file": "test_sheath_microdoppler.py",
       "test": "test_transmission_bounded",
       "status": "passed",
-      "elapsed_s": 1.819999306462705e-05
+      "elapsed_s": 0.00011180003639310598
     },
     {
       "file": "test_sheath_microdoppler.py",
       "test": "test_sideband_vacuum_response_has_only_return_path_frequency_shift",
       "status": "passed",
-      "elapsed_s": 0.018400299988570623
+      "elapsed_s": 0.044293200015090406
     },
     {
       "file": "test_sweep.py",
       "test": "test_sheath_three_regimes",
       "status": "passed",
-      "elapsed_s": 12.829032499997993
+      "elapsed_s": 15.838486699969508
     },
     {
       "file": "test_target3d.py",
       "test": "test_mesh_structure",
       "status": "passed",
-      "elapsed_s": 0.0017592999938642606
+      "elapsed_s": 0.002897700003813952
     },
     {
       "file": "test_target3d.py",
       "test": "test_normals_outward",
       "status": "passed",
-      "elapsed_s": 0.0011897999938810244
+      "elapsed_s": 0.0032868999987840652
     },
     {
       "file": "test_target3d.py",
       "test": "test_rcs_yaw_90_symmetry",
       "status": "passed",
-      "elapsed_s": 0.019743700002436526
+      "elapsed_s": 0.051597500045318156
     },
     {
       "file": "test_target3d.py",
       "test": "test_fixed_wing_mesh",
       "status": "passed",
-      "elapsed_s": 0.0003257000062149018
+      "elapsed_s": 0.0010362999746575952
     },
     {
       "file": "test_time_varying_sheath.py",
       "test": "test_static_limit",
       "status": "passed",
-      "elapsed_s": 0.001899099996080622
+      "elapsed_s": 0.005732399993576109
     },
     {
       "file": "test_time_varying_sheath.py",
       "test": "test_transmission_bounded_and_varying",
       "status": "passed",
-      "elapsed_s": 0.0015442000003531575
+      "elapsed_s": 0.0049079000018537045
     },
     {
       "file": "test_time_varying_sheath.py",
       "test": "test_coherence_time",
       "status": "passed",
-      "elapsed_s": 1.5999976312741637e-06
+      "elapsed_s": 4.799978341907263e-06
     }
   ],
   "source_sha256": {
@@ -607,13 +607,18 @@
     "tests/test_sweep.py": "2dd0a52cda877969b45f4e98df1c4e08977eac81dcb20095b9b892c6b106206c",
     "tests/test_target3d.py": "4219b1b40a3547e07a55c5bf001c42624e5e966a9a086979ed3039d80a6292e3",
     "tests/test_time_varying_sheath.py": "d5d903189e7421906841987d40e95a9de0470a0fe5f255635a4fd930600d735b",
-    "tests/verify_claims.py": "08e99d388fdf069fa639240ad842ddf17eb3e68448a6333f6899af0ed4851f3d",
+    "tests/verify_claims.py": "f54420c95bd5c590e40e049998a7b6b31cfa1f24126c604d78eb327e3a4e1912",
+    "scripts/audit_term_drift.py": "9b8ba82f53e4bb7fb18ad3cc7918200611be09c6f1c4f19694ab7fe6cc5cb6c6",
     "scripts/audit_v011_collapse.py": "99cf9c340bcf4dd3f17ebe98a0fe95ec0a84cab0eb89535193bd11409f523a44",
+    "scripts/audit_v011_n20.py": "1b80b0f84b30b3a8d2abc248b218b4e1e4110dca3a410eaba79cc4204f5cb3e5",
     "scripts/build_adaptation_gap_figures.py": "442bdb540ab80fdeba5e54a68ae1a80a2e91be2558bb4844b2533e4991478993",
     "scripts/build_cross_generator_figures.py": "9c48e455071011c51f43a4664cbcacafafb5b4335fd02a8bf88b0cf5cb9e10fc",
     "scripts/build_cross_generator_sensitivity_figure.py": "b6b06fa88545ff55599dfe65cf8ebad8a5a24a6cb5f4cae03e54b406cdb22150",
     "scripts/build_cst_paper_figures.py": "62870a3c865d2d46fb5ee3827229ee80ce3e14d80cacffadef474d16752accb9",
     "scripts/build_factorial_attribution_figure.py": "e69845a0900e66cc6d9e61760749778fa84e86a6e3a71cc1917caeb355ee0d0d",
+    "scripts/build_interview_guide_docx.py": "6588868cba4fb8abd56364143a71d1bece6a4ac2008008350b75bbaf55d88a72",
+    "scripts/build_jsee_style_sample.py": "7e70699b0ef32cb6c5b7dcf947c1e3c6c72c3af455e057663c8cabf3fbcea8e5",
+    "scripts/build_narrative_layout.py": "b3f7be8e15e8588024e3be2aaa3696d5bc85993ccd4b86bcc762c20507301f70",
     "scripts/build_paper_figures.py": "62870a3c865d2d46fb5ee3827229ee80ce3e14d80cacffadef474d16752accb9",
     "scripts/build_revision_documents.py": "c3b67daf5e2dc118d49e38379f36ff5047892f3a354d1cdbaace2c74fb175f89",
     "scripts/build_revision_figures.py": "9e49bd26646b92bec2c29f759d35f6e581a1e2953384a7343e8371508d88fd26",
@@ -622,7 +627,11 @@
     "scripts/build_robustness_stage2_report.py": "3ed999478dd1247c2ac8b9a0ffc90b56724ab6eeabc061d82c534f59d4f0235c",
     "scripts/build_stage3_nfff_diagnostic_report.py": "c5b68a47ccb23103dd5f411697310de8103b3ca3486d0c9f8e246d944f43a4cf",
     "scripts/build_stage3_wp3a_report.py": "534af4537f9394cbed605a09a52e4344c65692ff04024a5259249aba9580659b",
+    "scripts/build_sys_ele_undergrad_sample.py": "3865d90a7b072281ff2527d5a76ed96de7eb9df179e207ad57281ff0390a0a4c",
     "scripts/build_third_generator_figure.py": "69efdd91a41dd98583153b2c07eb2f314d583bdf02f4af7dcfb089b4f925e4ed",
+    "scripts/build_undergrad_intro.py": "6d311724ecd6791492c1e25b628ab6e378244b7239e407f79aa6ae7b5544738b",
+    "scripts/build_undergrad_sample_figures.py": "6378a69fde23cbe4b5649cd4ee164be5d3fe7726f8157049b9a81d0518c19237",
+    "scripts/build_word_submission.py": "d712ff900242b0d3c2f75e1af9cdbf4cb86fd9979c068a22873d60ca3c5f6f25",
     "scripts/check_sideband_flatness.py": "faf12f38f95a2a2612294b86743b1d655ddfea5e41b66e4c2be4334e30a0c625",
     "scripts/cst_3d_recognition.py": "2800aa071ded668a6b45f73b47f85d72ba34f26f6154f9a2a52398c6a9b93154",
     "scripts/cst_multi_freq_crosscheck.py": "4419f2f34ca61578244db2e07600286fb0f2be64e8f26bcb89ee982edc3081ff",
@@ -663,7 +672,12 @@
     "scripts/drone_refined_viz.py": "f1df8a2cad94f8f1df513b1c6d5548214d41112112210507c0d7b3b701471afa",
     "scripts/extract_paper_text.py": "77861ba85f7a84a8b71bfd6d7a86819f4b41149bac3fbe6adca84101d8ff5845",
     "scripts/extract_paper_text_new.py": "090e00b71e7b05edc5efbbf7bfa1744cfa74e35c1e3a3b2bea125fe531837f6a",
+    "scripts/final_word_text_cleanup.py": "e6a90726148bd2a373309e65bcfafb2739851613de52e2299e2d62f62d5646ef",
+    "scripts/fix_word_term_drift.py": "43214578e524003d101a7745d6202737c95f3a58585242e58995e7c3418e4790",
+    "scripts/normalize_author_word.py": "414d1c7f365ab632d15b4ee61179d89b75dab4a6fa2b6011f3b80fabb7a94ef1",
     "scripts/recompute_revision.py": "ffe5861ee6ebbaaaa7378a0ca0d9df2736a37e2cb79a78fcf094a975bc0f2f52",
+    "scripts/render_submission_figures.py": "0673fe322f114acfab349924052e12549e3d82368829131182fa48dbf7e0a147",
+    "scripts/restore_word_technical_semantics.py": "65a0ecf9e3a90911c9ce4d8ef200eb79fb9078795b533c4c66ec9779f38e8089",
     "scripts/revision_cst_comparison.py": "a00ce0fc38c64a8708fd6d824338744e0bb3333773536e0b1c384ed2b2e9667e",
     "scripts/revision_local_fdtd.py": "538278eb4ee8c6016b8f6775300ad4c97c58f3e4b961da40f0bd1f551b13b34a",
     "scripts/revision_protocol_controls.py": "9dc6db10468075ac262d74bb7ff9758727db807896b1cbbe553b5519e35011b9",
@@ -672,7 +686,7 @@
     "scripts/run_cross_generator_sensitivity.py": "2888365309b7c69489c0b1dbacf0b01a9b58cf9fa8669e50c28a3d600b792c71",
     "scripts/run_cross_generator_stress.py": "75d78ce8383e98e3ea4236001780c7db05832ac7bcedd85c5d8a6995f7b1a317",
     "scripts/run_factorial_attribution.py": "b9bb6bab2768ed19907912cbfb537317313d2ef6264588f4bad2724676e57d04",
-    "scripts/run_factorial_n20.py": "446e736b4968b73b9dcd3a514525b6d6f2418d6a42cf4d060a3fd8f60b457918",
+    "scripts/run_factorial_n20.py": "f1dc2574188d767a4618167dd48f992158df1dbe9b080cbb01f7239f5011634d",
     "scripts/run_feature_group_ablation.py": "0d63c74f4868bbecc6f604f2f14d9966afe72ea470bd75d86b1b4ca26ef1e7f1",
     "scripts/run_frozen_eval_attribution.py": "0aa8691cdb95dfcd25980202c02509cec71bdc5c9d0c62f7ad575b123793eb28",
     "scripts/run_leave_one_generator.py": "763e76099244bf1eb603e8c20483442a3249582bdc2be05a9c37dc63128e564f",

@@ -1,14 +1,50 @@
 {
-  "status": "planned_and_bound",
+  "status": "current_word_figure_map",
+  "canonical_basis": "Current Word manuscript: C:\\Users\\15077\\Desktop\\样稿--改改.docx (Word captions are authoritative)",
   "main_figure_count": 7,
   "main_figures": [
-    {"id": "F1", "role": "protocol", "source": "paper_figures/fig01_pipeline.png"},
-    {"id": "F2", "role": "protocol_sensitivity", "source": "paper_figures/rev_fig01_controls.png"},
-    {"id": "F3", "role": "n20_corners_v011", "source": "data/factorial_attribution_n20/results.json"},
-    {"id": "F4", "role": "path_marginals", "source": "docs/figures/fig12_factorial_attribution.png"},
-    {"id": "F5", "role": "interactions", "source": "docs/figures/fig12_factorial_attribution.png"},
-    {"id": "F6", "role": "v011_audit", "source": "docs/validation/v011_n20_logits_features.json"},
-    {"id": "F7", "role": "robustness", "source": "data/channel_operator_matrix/results.json"}
+    {
+      "id": "F1",
+      "role": "recognition_chain",
+      "source": "docs/figures/submission/submission_F1_recognition_chain.png"
+    },
+    {
+      "id": "F2",
+      "role": "factorial_protocol",
+      "source": "docs/figures/submission/submission_F2_factorial_protocol.png"
+    },
+    {
+      "id": "F3",
+      "role": "n20_corners",
+      "source": "docs/figures/submission/submission_F3_n20_corners.png"
+    },
+    {
+      "id": "F4",
+      "role": "paths_shapley_interactions",
+      "source": "docs/figures/submission/submission_F4_paths_shapley_interactions.png"
+    },
+    {
+      "id": "F5",
+      "role": "protocol_sensitivity_controls",
+      "source": "docs/figures/submission/submission_F5_protocol_sensitivity_controls.png"
+    },
+    {
+      "id": "F6",
+      "role": "v011_audit",
+      "source": "docs/figures/submission/submission_F6_v011_audit.png"
+    },
+    {
+      "id": "F7",
+      "role": "robustness",
+      "source": "docs/figures/submission/submission_F7_robustness.png"
+    }
   ],
-  "supplementary_roles": ["FDTD", "PO", "HRRP", "CST audit", "third generator", "full validation logs"]
+  "supplementary_roles": [
+    "FDTD",
+    "PO",
+    "HRRP",
+    "CST audit",
+    "third generator",
+    "full validation logs"
+  ]
 }
